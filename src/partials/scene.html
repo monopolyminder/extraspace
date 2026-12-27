@@ -46,6 +46,11 @@
       <stop offset=".1" stop-color="#606060"/><stop offset=".3" stop-color="#202020"/>
       <stop offset=".8" stop-color="#000"/><stop offset=".98" stop-color="#5a5a5a"/>
     </linearGradient>
+    <linearGradient id="red-enamel" x2=".16" y2="1">
+      <stop stop-color="#ff9d87"/><stop offset=".08" stop-color="#ff4933"/>
+      <stop offset=".3" stop-color="#ed2616"/><stop offset=".85" stop-color="#c00f09"/>
+      <stop offset="1" stop-color="#840b07"/>
+    </linearGradient>
     <clipPath id="doorway">
       <path d="M414 370 1184 475 1198 863 1193 1052 386 1080Z"/>
     </clipPath>
@@ -98,19 +103,16 @@
     <path d="M379 350H1210V1092H379Z" fill="url(#lintel-shade)"/>
   </g>
 
-  <!-- Overdue notice rides down with the shutter. -->
-  <g class="due-travel">
-    <g transform="translate(475 460) rotate(6)">
-      <g class="notice due" opacity="0">
-        <use href="#notice-paper"/>
-        <text x="21" y="136" fill="#ca1c10" font-size="93" textLength="322" lengthAdjust="spacingAndGlyphs">{{late}}</text>
-        <use href="#tape" transform="translate(194 3) rotate(-5) scale(.7)"/>
-      </g>
+  <g transform="translate(475 649) rotate(3.3)">
+    <g class="notice due" opacity="0">
+      <use href="#notice-paper"/>
+      <text x="21" y="136" fill="#ca1c10" font-size="93" textLength="322" lengthAdjust="spacingAndGlyphs">{{late}}</text>
+      <use href="#tape" transform="translate(194 3) rotate(-5) scale(.7)"/>
     </g>
   </g>
 
   <!-- The bolt slides into the side wall before the lock is fastened. -->
-  <g transform="translate(426 838)">
+  <g transform="translate(429 838) scale(.84)">
     <g class="hasp" opacity="0">
       <rect x="-84" y="-36" width="162" height="77" rx="7" stroke="#151515" stroke-width="6" fill="url(#chrome)"/>
       <g class="bolt">
@@ -128,12 +130,13 @@
       </g>
       <g class="lock-body">
         <rect x="-67" y="77" width="192" height="146" rx="16" fill="#161106" opacity=".47"/>
-        <rect x="-73" y="68" width="187" height="143" rx="14" fill="#101010" stroke="#111" stroke-width="6"/>
-        <rect x="-72" y="67" width="173" height="132" rx="10" fill="url(#steel)" stroke="url(#chrome)" stroke-width="8"/>
-        <path d="M-60 92H90M-61 99H90M-61 181H90" stroke="#aaa" stroke-width="3"/>
+        <rect x="-73" y="68" width="187" height="143" rx="14" fill="#750b07" stroke="#21100d" stroke-width="6"/>
+        <rect x="-72" y="67" width="173" height="132" rx="10" fill="url(#red-enamel)" stroke="#910f07" stroke-width="5"/>
+        <path d="M-60 86H90M-61 181H90" stroke="#ff9881" stroke-width="3"/>
+        <path d="M-60 92H90M-61 187H90" stroke="#941007" stroke-width="4"/>
         <circle cx="16" cy="141" r="33" fill="url(#chrome)" stroke="#000" stroke-width="5"/>
         <path d="M11 141a11 11 0 1 1 10 0L26 161H6Z"/>
-        <rect x="-72" y="67" width="183" height="139" rx="10" fill="url(#toner)" opacity=".45"/>
+        <rect x="-72" y="67" width="183" height="139" rx="10" fill="url(#toner)" opacity=".3"/>
       </g>
     </g>
   </g>

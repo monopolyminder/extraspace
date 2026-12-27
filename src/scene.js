@@ -53,29 +53,31 @@ function makeTimeline(scene) {
       { opacity: 1, transform: 'none' },
     ], 'ease-out');
   }
-  post('.due', 3670, -13);
 
-  // Travel 219 units at the near rail and 181 at the far rail. The paper
-  // attached to the door travels the corresponding intermediate distance.
-  cue('.roller', 4950, 130, { opacity: [0, 1] });
+  // Travel 219 units at the near rail and 181 at the far rail.
+  const closeAt = 4320;
+  const closeDuration = 1110;
+  const settledAt = closeAt + closeDuration;
+  const impact = .73;
+  cue('.roller', closeAt - 70, 130, { opacity: [0, 1] });
   const travel = [
     { offset: 0, distance: 0, easing: 'cubic-bezier(.44,0,.8,.64)' },
-    { offset: .73, distance: 1, easing: 'ease-out' },
+    { offset: impact, distance: 1, easing: 'ease-out' },
     { offset: .82, distance: .946, easing: 'ease-in' },
     { offset: .93, distance: 1 },
     { offset: .96, distance: .988 },
     { offset: 1, distance: 1 },
   ];
-  for (const [part, drop, tilt] of [['.curtain', 219, -2.7], ['.due-travel', 211, -2.7]]) {
-    cue(part, 5020, 1110, travel.map(({ distance, ...timing }) => ({
-      ...timing, transform: `translateY(${distance * drop}px) skewY(${distance * tilt}deg)`,
-    })));
-  }
+  cue('.curtain', closeAt, closeDuration, travel.map(({ distance, ...timing }) => ({
+    ...timing, transform: `translateY(${distance * 219}px) skewY(${distance * -2.7}deg)`,
+  })));
 
-  // Bolt, shackle and lock body move independently before swinging together.
-  cue('.hasp', 5980, 90, { opacity: [0, 1] });
-  cue('.bolt', 6040, 200, { transform: ['translateX(42px)', 'translateX(0)'] }, 'ease-in');
-  cue('.padlock', 6200, 960, [
+  // Once the shutter settles, slide the bolt and bring in the notice and lock together.
+  const lockAt = settledAt + 260;
+  cue('.hasp', settledAt, 90, { opacity: [0, 1] });
+  cue('.bolt', settledAt + 60, 200, { transform: ['translateX(42px)', 'translateX(0)'] }, 'ease-in');
+  post('.due', lockAt, -13);
+  cue('.padlock', lockAt, 960, [
     { opacity: 0, transform: 'translate(32px, 85px) rotate(-23deg)' },
     { opacity: 1, transform: 'translate(0, 0) rotate(0deg)', offset: .32 },
     { opacity: 1, transform: 'rotate(0deg)', offset: .47 },
@@ -84,7 +86,7 @@ function makeTimeline(scene) {
     { opacity: 1, transform: 'rotate(2deg)', offset: .92 },
     { opacity: 1, transform: 'rotate(-2deg)' },
   ]);
-  cue('.lock-body', 6530, 155, {
+  cue('.lock-body', lockAt + 330, 155, {
     transform: ['translateY(45px)', 'translateY(-5px)', 'translateY(0)'],
     offset: [0, .8, 1],
   }, 'ease-in');
@@ -99,11 +101,12 @@ function makeTimeline(scene) {
   cue('.flecks', 8785, 390, {
     opacity: [0, 1, 0], transform: ['scale(.82)', 'scale(1.08)', 'scale(1.35)'],
   });
+  const impactAt = closeAt + impact * closeDuration;
   const clock = cue(scene, 0, duration, [
     { offset: 0, transform: 'none' },
-    { offset: .581, transform: 'none' },
-    { offset: .585, transform: 'translateY(3px)' },
-    { offset: .595, transform: 'none' },
+    { offset: impactAt / duration, transform: 'none' },
+    { offset: (impactAt + 40) / duration, transform: 'translateY(3px)' },
+    { offset: (impactAt + 140) / duration, transform: 'none' },
     { offset: .878, transform: 'none' },
     { offset: .881, transform: 'translate(-3px, 3px)' },
     { offset: .885, transform: 'translate(2px, -2px)' },
