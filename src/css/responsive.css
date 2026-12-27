@@ -126,10 +126,10 @@
   .story-cta-actions .cta-btn { font-size: 14px; padding: 13px; }
   .footer-bottom { flex-direction: column; align-items: start; gap: 16px; }
 }
-@media (max-width: 590px) {
-  .nav-inner { gap: 4px; }
-  .site-wordmark { font-size: clamp(18px, 4.65vw, 24px); }
-  .nav-tools { gap: 6px; }
+@media (max-width: 640px) {
+  .nav-inner { gap: 8px; width: calc(100% - 24px); }
+  .nav-tools { flex-shrink: 0; gap: 6px; }
+  .nav-logo { font-size: clamp(.82rem, 3.5vw, 1.25rem); }
   .lang-switch { font-size: 13px; }
   .lang-switch svg { display: none; }
   .theme-toggle { width: 32px; }
@@ -137,6 +137,8 @@
   .nav-toggle { margin: 0; width: 30px; }
   .take-action { font-size: 13px; gap: 7px; padding: 11px 12px; margin: 0; }
   .take-action svg { display: none; }
+}
+@media (max-width: 590px) {
   .hero-ctas { gap: 14px; }
   .hero-ctas .cta-btn { gap: 6px; padding-inline: 12px; }
   .hero-ctas :is(.cta-btn, .watch) { font-size: 14px; }
@@ -149,16 +151,21 @@
   .story-cta-actions { width: 100%; }
   .totals { font-size: 12px; }
 }
-@media (max-width: 385px) {
+@media (max-width: 405px) {
   .nav-tools { gap: 2px; }
   .take-action { padding: 10px 8px; font-size: 12px; }
   .nav-toggle { width: 26px; }
+}
+@media (max-width: 385px) {
   .hero-ctas { gap: 6px 12px; }
   .hero-ctas :is(.cta-btn,.watch) { font-size: 13px; }
   .hero-ctas .cta-btn { padding: 13px 10px; }
   .hero-copy .section-label { letter-spacing: 0; }
   .rates input { padding: 8px; }
 }
+@media (max-width: 365px) {
+  .take-action { width: min-content; white-space: normal; text-align: center; padding: 5px 7px; }
+}
 @media (max-width: 355px) {
-  .watch-verb, .nav-logo .unit-mark { display: none; }
+  .watch-verb { display: none; }
 }

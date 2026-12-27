@@ -26,4 +26,4 @@
 }
 .footer-bottom p { margin: 0; }
 .footer-title { display: block; }
-.footer-title .site-wordmark { font-size: 23px; color: white; }
+.footer-title .site-wordmark { color: white; --text-muted: #c9cac4; }

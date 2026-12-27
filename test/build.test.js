@@ -16,6 +16,12 @@ test('both editions expose the corresponding social card, story index and reader
     const main = doc.querySelector('main');
     assert.equal(doc.querySelector('.skip').getAttribute('href'), '#' + main.id);
     assert.equal(doc.querySelector('.nav-toggle').getAttribute('aria-controls'), doc.querySelector('.nav-links').id);
+    for (const selector of ['.nav-logo', '.footer-title']) {
+      const logo = doc.querySelector(selector);
+      assert.equal(logo.querySelector('.site-wordmark-strike').textContent, 'Storage');
+      assert.equal(logo.querySelector('.wm-fallback').textContent, 'Scam');
+      assert.equal(logo.querySelectorAll('.wm-hand path').length, 4);
+    }
     const image = doc.querySelector('meta[property="og:image"]').content;
     assert(image.endsWith('/img/share-' + lang + '.jpg'));
     assert.equal(doc.querySelector('meta[name="twitter:image"]').content, image);
@@ -86,7 +92,7 @@ test('a broken build fails validation before publication', async t => {
   }
 
   await reject('duplicate id', 'index.html', 'id="main"', 'id="top"', /duplicate.*top/);
-  await reject('missing SVG filter', 'index.html', '<svg ', '<svg filter="url(#missing)" ', /missing anchor/);
+  await reject('missing SVG filter', 'index.html', 'url(#wmink-nav)', 'url(#missing)', /missing anchor/);
   await reject('cross-page anchor', 'es/about.html', '</body>', '<a href="index.html#absent"></a></body>', /missing anchor/);
   await reject('broken image candidate', 'index.html', 'srcset="', 'srcset="/missing.png 1w, ', /missing local target/);
   await reject('broken social image', 'es/index.html', '/img/share-es.jpg', '/img/absent.jpg', /missing local target/);

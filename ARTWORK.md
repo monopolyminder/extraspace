@@ -5,7 +5,7 @@ The homepage illustration and the four section illustrations were generated with
 - [Small](src/img/storage-640.webp), [medium](src/img/storage-1040.webp) and [large](src/img/storage-1402.webp) versions show the same Harlem rent example from [paragraph 57 of the NYC complaint](https://www.nyc.gov/assets/dca/downloads/pdf/media/Complaint-DCWP-v-Extra-Space-Storage-2026.pdf#page=17). The prices are part of the artwork. If this example changes, update the images and both share cards alongside `facts.json`.
 - [The illustration sheet](src/img/illustrations.webp) holds four spots for How It Works, Stories, About and Sources. CSS selects each quadrant with `background-position`.
 - [English](src/img/share-en.jpg) and [Spanish](src/img/share-es.jpg) social cards are 1200 × 630 JPEG compositions using the homepage artwork, the local Anton typeface and the SVG textures.
-- The storage mark, favicon, icons, highlight and paper grain are SVGs. [Anton](src/fonts/anton-LICENSE.txt) is distributed under the SIL Open Font License.
+- The [original wordmark](src/partials/wordmark.html) uses SVG pen strokes and a Kalam fallback. The favicon, icons, highlight and paper grain are SVGs. [Anton](src/fonts/anton-LICENSE.txt) is distributed under the SIL Open Font License.
 
 ## Homepage prompt
 

@@ -2,6 +2,8 @@
 .hero, .page-head, .record, .calculator, .page-return.band-green {
   background-image: url('/img/paper.svg');
 }
+.hero { overflow-x: clip; }
+.hero h1 > span { display: block; }
 .hero-layout {
   display: grid;
   grid-template-columns: 47% 53%;

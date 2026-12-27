@@ -31,7 +31,7 @@ export function renderPage(edition, css) {
   const how = page.slug === 'how-it-works';
   const current = ' aria-current="page"';
   const nav = render(partial(prefix + 'nav'), {
-    wordmark,
+    wordmark: render(wordmark, { filterId: 'wmink-nav' }),
     langHref: pagePath(page, lang === 'en' ? 'es' : 'en'),
     logoHref: home ? '#top' : 'index.html',
     homePrefix: home ? '' : 'index.html',
@@ -40,7 +40,7 @@ export function renderPage(edition, css) {
     aboutAttr: page.slug === 'about' ? current : '',
   });
   const footer = render(partial(prefix + 'footer'), {
-    wordmark,
+    wordmark: render(wordmark, { filterId: 'wmink-footer' }),
     updated: formatDate(lastUpdated, lang, 'month'),
   });
 
