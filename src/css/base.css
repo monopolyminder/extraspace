@@ -92,7 +92,7 @@ p + p, h3 + p, h3 + ul, p + ul { margin-top: 14px; }
 main ul { padding-left: 1.25em; }
 li + li { margin-top: .5em; }
 main li::marker { color: var(--accent); }
-.section-label, .recourse-label, .case-badge, .story-file-id, .loop-kicker, .chain-kicker {
+.section-label, .recourse-label, .case-badge, .story-file-id, .loop-kicker {
   display: block;
   font: 700 13px/1.35 var(--mono);
   text-transform: uppercase;
@@ -114,7 +114,7 @@ main li::marker { color: var(--accent); }
   margin-left: 3px;
   background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 8px);
 }
-.recourse-label, .case-badge, .loop-kicker, .chain-kicker { color: var(--accent); }
+.recourse-label, .case-badge, .loop-kicker { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
 }

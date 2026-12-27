@@ -112,6 +112,42 @@ test('both editions expose the corresponding social card, story index and reader
   }
 });
 
+test('How It Works keeps chapter links, rent examples and story excerpts in sync', () => {
+  const full = readFileSync('dist/llms-full.txt', 'utf8');
+  const amount = value => Number(value.slice(1));
+  assert.equal(amount(facts.nycIncreasedRent) - amount(facts.nycOriginalRent), amount(facts.nycMonthlyDifference));
+  for (const prefix of ['', 'es/']) {
+    const read = slug => createDocument(readFileSync('dist/' + prefix + slug + '.html', 'utf8'));
+    const home = read('index');
+    const article = read('how-it-works');
+    const stories = read('stories');
+    const chapters = [...article.querySelectorAll('section.chapter')];
+    assert.equal(chapters.length, 6);
+    assert.deepEqual([...home.querySelectorAll('.chapter-matrix a')].map(a =>
+      [a.getAttribute('href'), a.querySelector('h3').textContent]),
+      chapters.map(section => ['how-it-works.html#' + section.id, section.querySelector('h2').textContent]));
+    assert.equal(article.querySelectorAll('.move-story > li').length, 6);
+    const steps = article.querySelectorAll('.playbook-steps > li');
+    assert.equal(steps.length, 4);
+    for (const example of [article.querySelector('.rate-postcard'), steps[2]]) {
+      assert.deepEqual(example.textContent.match(/\$\d+/g),
+        [facts.nycOriginalRent, facts.nycIncreasedRent, facts.nycMonthlyDifference]);
+    }
+    assert.equal(steps[2].querySelector('a').getAttribute('href'),
+      article.querySelector('.rate-postcard + figcaption a').getAttribute('href'));
+    const listing = article.querySelector('.price-check');
+    for (const price of listing.textContent.match(/\$\d+/g)) {
+      assert(stories.querySelector('#story-003 .story-file-body').textContent.includes(price));
+    }
+    for (const link of article.querySelectorAll('[data-reader-account] a')) {
+      const story = stories.querySelector(link.getAttribute('href').split('.html')[1]);
+      assert(story.classList.contains('story-file'));
+      assert(!full.includes(story.querySelector('.story-file-byline').textContent.split(' ')[0]));
+    }
+    assert.equal(article.querySelector('.moving-costs output').getAttribute('for'), 'move-cost move-savings');
+  }
+});
+
 test('FAQ schema preserves inline text and escapes closing script tags', () => {
   const doc = createDocument(`<details class="faq-item">
     <summary class="faq-q">A &amp; B?</summary>

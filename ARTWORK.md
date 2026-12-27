@@ -45,3 +45,11 @@ TOP RIGHT: vintage black typewriter with white paper sheet sticking out, red und
 BOTTOM LEFT: a black and white megaphone pointed upward towards the right with three red handdrawn sound rays.
 BOTTOM RIGHT: a messy stack of court document pages with small illegible black redaction bars, a big black binder clip on the top and a red marker circle.
 ```
+
+## How It Works
+
+The built-in ImageGen tool generated the moving truck. The [small](src/img/moving-truck-600.webp) and [large](src/img/moving-truck-1100.webp) WebP files preserve its transparent background. The [neighborhood diagram](src/img/storage-map.svg) is a fictional map with a separate HTML legend in each language.
+
+```text
+Create one original illustration for the top of a bilingual investigative consumer magazine feature about the cost of moving everything twice. Transparent background, wide 5:4 cut-paper photocollage with a lively irregular silhouette. The hero is an American box moving truck, rear cargo door wide open facing toward the viewer at a dramatic three-quarter angle. Cab at the far right. The side of the truck is vivid fluorescent yellow-green with black rivets and deep black tires, the white cab and everything else are high-contrast black and white photocopied cutouts. Inside the dark cargo bay are stacked cardboard moving boxes, a small wooden chair, and a floor lamp. A short loading ramp leads down to the lower left. In the foreground an open moving carton on a hand truck has a small recognizable plush teddy bear peeking out of it. One rough red marker circle around the bear. Behind the truck a few angular scraps of torn newsprint with illegible tiny print and a black halftone xerox city skyline. Crisp, very bold, tactile analog photo montage with rough torn paper edges, visible screen print halftone dots, deep shadows, irregular white outlines and a few scattered ink flecks, like an underground investigative zine. Make it read well at small scale. Palette strictly black, grayscale, warm white, electric lime (#bef536) and the red circle. No words, no numbers, no logos, no people, no background rectangle or border. Keep all the cutouts inside the canvas, small clear margins on all sides.
+```

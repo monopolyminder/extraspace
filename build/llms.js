@@ -29,8 +29,10 @@ turndown.remove(['script', 'style']);
 function pageMarkdown({ doc, url }) {
   // Work on a copy of the exact article used to generate the page.
   const body = doc.body.cloneNode(true);
-  for (const node of body.querySelectorAll('svg, img, button, span.section-label, dialog, nav, .calculator')) node.remove();
-  for (const label of body.querySelectorAll('span.recourse-label')) {
+  // Keep the text export free of reader accounts, including excerpts on How It Works.
+  const omit = 'svg, img, button, span.section-label, dialog, nav, .calculator, .moving-costs, .moving-list, [data-reader-account]';
+  for (const node of body.querySelectorAll(omit)) node.remove();
+  for (const label of body.querySelectorAll('span.recourse-label, span.loop-kicker')) {
     const paragraph = doc.createElement('p');
     paragraph.textContent = label.textContent;
     label.parentNode.replaceChild(paragraph, label);

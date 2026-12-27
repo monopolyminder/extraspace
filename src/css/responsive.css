@@ -13,9 +13,7 @@
   .record a { gap: 9px 12px; }
   .record a:last-child { padding: 0; }
   .case-lead, .calculator .container { gap: 5%; }
-  .money-loop { padding: 24px; gap: 12px; }
-  .complaint-grid, .protect-grid, .response-grid { gap: 20px; }
-  .machine-grid { grid-template-columns: repeat(3, 1fr); }
+  .complaint-grid, .protect-grid { gap: 20px; }
 }
 @media (max-width: 1010px) {
   .nav-toggle { display: grid; width: 34px; margin-left: 6px; }
@@ -50,8 +48,8 @@
   .record svg { width: 27px; }
   .record span { max-width: 18ch; text-wrap: balance; }
   .calculator .container { grid-template-columns: .9fr 1.1fr; }
-  .complaint-grid, .protect-grid, .response-grid, .cases-grid--archive { grid-template-columns: 1fr; }
-  .complaint-card, .protect-card, .response-card { padding-bottom: 12px; }
+  .complaint-grid, .protect-grid, .cases-grid--archive { grid-template-columns: 1fr; }
+  .complaint-card, .protect-card { padding-bottom: 12px; }
   .story-file, .reveal-card, #sources .case-card { column-gap: 5%; }
   .footer-disclaimer { grid-template-columns: 1fr; }
   .footer-disclaimer p { max-width: 86ch; }
@@ -82,7 +80,7 @@
   .record strong { text-align: left; font-size: 34px; }
   .record span { margin: auto; font-size: 13px; }
   .case-lead, .calculator .container, .reveal-card, #sources .case-card,
-  .story-file, .timeline-item, .prep-note ul, .two-col, .steps-grid, .action-matrix, .cases-grid {
+  .story-file, .timeline-item, .prep-note ul, .two-col, .action-matrix, .cases-grid {
     grid-template-columns: 1fr;
     gap: 22px;
   }
@@ -115,11 +113,23 @@
   h2 { font-size: clamp(38px, 9.5vw, 54px); }
   .chapter-index { justify-content: start; }
   .chapter-index a { font-size: 15px; }
-  .step-card, .action-cell, .cases-grid .case-card { padding-bottom: 8px; }
-  .money-loop { flex-direction: column; }
-  .loop-arrow { transform: rotate(90deg); }
-  .chain-stage { display: block; }
-  .stats-row, .machine-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .how-it-works .container, .chapter-columns, .move-story > li, .playbook-steps, .lease-note { grid-template-columns: 1fr; }
+  .how-it-works h1 { font-size: clamp(32px, 8.7vw, 52px); }
+  .how-it-works img { justify-self: center; max-width: min(85vw, 410px); }
+  .move-story { --rail: 32px; }
+  .move-story > li { padding: 32px 4px 24px calc(var(--rail) + 14px); }
+  .move-story > li::before { top: 28px; font-size: 18px; }
+  .move-story .unit-art { max-width: 195px; }
+  .moving-list { font-size: 17px; padding: 14px; }
+  .price-check p { padding: 12px; }
+  .price-pair p { font-size: 14px; }
+  .rate-postcard > p { font-size: 19px; }
+  .moving-costs .rates { gap: 8px; }
+  .moving-costs .rates input { padding: 8px; font-size: 18px; }
+  .money-loop { flex-direction: column; padding: 22px; gap: 52px; }
+  .money-loop li + li::before { left: -6px; top: -35px; transform: rotate(90deg); }
+  #machine .cta-btn { width: 100%; }
+  .action-cell, .cases-grid .case-card { padding-bottom: 8px; }
   .story-file-foot { grid-column: auto; margin: 0; }
   .story-cta-actions { gap: 10px; }
   .story-cta-actions .cta-btn { font-size: 14px; padding: 13px; }
@@ -145,7 +155,6 @@
   .hero-ctas .watch svg { width: 23px; }
   .hero-copy .section-label { font-size: 11px; }
   .hero-copy .section-label::before { width: 27px; height: 12px; }
-  .machine-grid { grid-template-columns: 1fr; }
   .story-cta-actions .cta-btn { width: 100%; }
   .story-cta-actions { width: 100%; }
   .totals { font-size: 12px; }

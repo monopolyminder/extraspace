@@ -1,731 +1,313 @@
   <!-- include nav -->
 
-  <header class="page-head illustrated how-it-works">
+  <header class="page-head how-it-works">
     <div class="container">
-      <span class="section-label">Deep Dive &middot; The Business Model</span>
-      <h1>How It Works</h1>
-      <p class="section-intro">What happens after you move in? Follow the money from the introductory rate and insurance premium to the software that sets your next rent, then read the company’s response.</p>
+      <div>
+        <span class="section-label">How it works · Extra Space Storage</span>
+        <h1>How a "cheap" storage unit becomes an <mark>expensive mistake.</mark></h1>
+        <p class="section-intro">Maybe you’re between apartments. Maybe your mom just passed away and you’re not ready to sort through her things. Either way, you need somewhere to put them by Saturday.</p>
+      </div>
+      <img src="/img/moving-truck-1100.webp" srcset="/img/moving-truck-600.webp 600w, /img/moving-truck-1100.webp 1100w"
+        sizes="(max-width: 760px) min(85vw, 410px), min(41vw, 555px)"
+        width="1100" height="880" fetchpriority="high" alt="">
     </div>
   </header>
-  <nav class="chapter-index container" aria-label="Section navigation">
-    <a href="#model">The Model</a>
-    <a href="#insurance">The Insurance</a>
-    <a href="#algorithm">The Algorithm</a>
-    <a href="#platform">The Platform</a>
-    <a href="#monopoly">The Monopoly</a>
-    <a href="#response">Their Side</a>
-    <a href="#machine">The Machine</a>
+  <nav class="chapter-index container" aria-label="On this page">
+    <a href="#model">Moving in</a>
+    <a href="#insurance">Insurance</a>
+    <a href="#algorithm">Rent increases</a>
+    <a href="#platform">Management</a>
+    <a href="#monopoly">Shopping around</a>
+    <a href="#response">Their response</a>
+    <a href="#machine">What you can do</a>
   </nav>
 
-  <!-- ─── SECTION 1: THE BUSINESS MODEL ─── -->
-  <section id="model" class="section">
+  <section id="model" class="section chapter">
     <div class="container">
-      <span class="section-label">Step by Step</span>
-      <h2>The Bait &amp; Switch Playbook</h2>
+      <span class="section-label">Chapter 1 · The cost of leaving</span>
+      <h2>Why does the price change after I move in?</h2>
       <p class="section-intro">
-        A city lawsuit and multiple class actions describe the same model:
-        get you in the door cheap, then raise the price once moving out costs
-        more than staying. This is how that playbook works.
+        An introductory rate can get you through the door. A month-to-month agreement gives Extra Space room to raise it later.
+        By then, even if you find a better price, you have to pay for another move to get it.
       </p>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Advertise a Low "No Contract" Rate</h3>
-          <p>
-            Units are advertised at low introductory rates on a
-            month-to-month agreement. "No long-term contract" sounds like
-            it's for your benefit, but a lease that renews every month is a
-            lease <strong>they can reprice every month</strong>, and they will.
-            A real lease would lock in your rate. "No contract" just means
-            you have no protection.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Lock You In with Friction</h3>
-          <p>
-            You pay non-refundable admin fees, buy a lock, rent a truck,
-            and spend a day hauling your stuff in. Now moving it all back out
-            would cost you almost as much as the first few months of rent.
-            They're counting on that.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Raise the Rate. Fast.</h3>
-          <p>
-            Within months, your rate starts climbing. NYC's Department of
-            Consumer and Worker Protection (DCWP) documented a
-            case where a customer's rent went <strong>from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year</strong>, an increase of about {{fact.nycRentIncrease}}.
-            According to NYC's lawsuit, these increases "have no correlation to any
-            market conditions or costs." They come from a pricing algorithm whose
-            stated goal, in the company's own published paper, is revenue growth
-            per store.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>Trap You in a Lose-Lose</h3>
-          <p>
-            Now you're stuck. You can keep paying a rate that might be more than
-            your stuff is even worth. You can spend the time and money to move
-            everything out, possibly to another facility they also own. Or you
-            can just abandon your belongings. Many customers describe paying the
-            inflated rate for months before eventually giving up.
-          </p>
-        </div>
-      </div>
-
-      <div class="section-aside">
-        <h4>Month-to-Month Is the Point</h4>
-        <p>
-          Extra Space explains the design to its investors, not to you. Its
-          2025 annual report says its roughly {{fact.tenantsMillions}} million tenants rent
-          "primarily on a month-to-month basis, providing the flexibility to
-          increase rental rates over time as market conditions permit," and
-          that "existing tenants generally receive rate increases at least
-          annually." In plain language: because the contract renews every
-          month, each new month can legally come with a new price, limited
-          only by your state's notice rules, commonly around 30 days. The
-          month-to-month lease isn't a convenience they offer you. It's the
-          legal machinery that makes everything on this page possible.
-        </p>
-      </div>
-
-      <p class="section-source">
-        Sources:
-        <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">NYC DCWP press release on the bait-and-switch lawsuit &rarr;</a>
-        &middot;
-        <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">2025 annual report &amp; Form 10-K, SEC (month-to-month leases &amp; rate increases) &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── SECTION 2: THE INSURANCE ─── -->
-  <section id="insurance" class="section band-alt">
-    <div class="container">
-      <span class="section-label">The Second Business</span>
-      <h2>The Insurance Is Theirs Too</h2>
-      <p class="section-intro">
-        The rate isn't the only thing sold at that counter. At sign-up,
-        you're encouraged to buy a "protection plan" for your stored
-        belongings, presented as a policy from an outside insurance company.
-        In its SEC filings, Extra Space reports the rest of the arrangement:
-        tenant insurance is the company's entire second business segment,
-        and by profit margin it beats the storage itself. Before your first
-        rate increase ever arrives, the extraction has already started.
-      </p>
-
-      <div class="money-loop" aria-label="Where the protection-plan premium goes">
-        <div class="loop-step">
-          <span class="loop-kicker">The Counter</span>
-          <p class="loop-text">You pay the "protection plan" premium along with your rent.</p>
-          <span class="loop-figure">{{fact.insurancePremiumsMillions}}M <em>collected from tenants in 2025</em></span>
-        </div>
-        <div class="loop-arrow" aria-hidden="true">&rarr;</div>
-        <div class="loop-step">
-          <span class="loop-kicker">The Label</span>
-          <p class="loop-text">A "non-affiliated" insurer writes the policy, then passes the premium through as reinsurance.</p>
-          <span class="loop-figure">&asymp;100% <em>of premiums passed back, per the 10-K</em></span>
-        </div>
-        <div class="loop-arrow" aria-hidden="true">&rarr;</div>
-        <div class="loop-step loop-step--end">
-          <span class="loop-kicker">Back Home</span>
-          <p class="loop-text">A wholly-owned Extra Space subsidiary keeps the money, and the risk.</p>
-          <span class="loop-figure">{{fact.insuranceNetMillions}}M <em>kept as net income &mdash; ~{{fact.insuranceMargin}}&cent; of every dollar</em></span>
-        </div>
-      </div>
-
-      <div class="algo-detail">
-        <h3>How the Premium Loops Back</h3>
-        <p>
-          The policy is written by what the annual report calls a
-          "non-affiliated insurance company," so the paperwork looks
-          independent. The same report then explains what happens next: a
-          wholly-owned Extra Space subsidiary "fully reinsures such policies
-          and thereby assumes all risk of losses" and "receives reinsurance
-          premiums, substantially equal to the premiums collected from our
-          tenants." Follow the money. You pay the premium, the outside
-          insurer passes it through, and it lands back at Extra Space.
-          The "non-affiliated" insurer is a label on the box.
-          <strong>The insurance is theirs.</strong>
-        </p>
-        <p>
-          The 2025 numbers show what that loop is worth: {{fact.insurancePremiumsMillions}} million
-          collected in premiums, {{fact.insuranceNetMillions}} million kept after claims and
-          expenses. Roughly {{fact.insuranceMargin}} cents of every dollar tenants paid for
-          "protection" stayed with the company. That only works if very
-          little goes back out the door as paid claims.
-        </p>
-        <p>
-          Which is exactly what the NYC lawsuit describes from the other
-          side of the counter. Per the Department of Consumer and Worker
-          Protection (DCWP) complaint, customers who filed
-          claims for damaged or destroyed property were pointed to
-          liability-limitation clauses, including reports of more than
-          {{fact.nycDamage}} in damage from rats and water with little or nothing
-          recovered. An {{fact.insuranceMargin}}% margin and a record of denied claims are not
-          two separate facts. One is how you get the other.
-        </p>
-        <p class="section-source">
-          Sources:
-          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">2025 annual report &amp; Form 10-K, SEC (tenant-reinsurance structure &amp; segment results) &rarr;</a>
-          &middot;
-          <a href="{{cite.nycComplaint}}" class="source-link" target="_blank" rel="noopener">NYC DCWP verified complaint (PDF) &rarr;</a>
-        </p>
-      </div>
-
-      <div class="section-aside">
-        <h4>Before You Buy Theirs</h4>
-        <p>
-          Many renter's and homeowner's policies already cover belongings in
-          a storage unit, often at no extra cost. Check your existing policy
-          before paying for theirs, and if you do consider their plan, ask
-          for the coverage limits and exclusions in writing first, especially
-          for water, vermin, and mold, the damage types that show up most in
-          the complaint record.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SECTION 3: THE ALGORITHM ─── -->
-  <section id="algorithm" class="section">
-    <div class="container">
-      <span class="section-label">Behind the Curtain</span>
-      <h2>The Pricing Algorithm</h2>
-      <p class="section-intro">
-        Extra Space Storage doesn't set prices the way a normal business does.
-        They use what they call <strong>"Adaptive Dynamic Pricing and Discounting
-        Management" (DPDM)</strong>. Their own team described its goal in print:
-        grow store revenue while keeping units full. In practice, that means
-        finding the highest price you'll tolerate before you leave.
-      </p>
-
-      <div class="two-col">
-        <div class="info-block">
-          <h3>The Usual Justifications</h3>
-          <ul class="claim-list">
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Rate increases simply reflect market conditions</span>
-            </li>
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Facilities are almost always at full capacity</span>
-            </li>
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Prices stay competitive with the local market</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="info-block">
-          <h3>What the Evidence Shows</h3>
-          <ul class="claim-list">
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>NYC's lawsuit states increases "have no correlation to any market conditions or costs"</span>
-            </li>
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>"We're nearly full" isn't evidence of market scarcity, it's that the algorithm is programmed to hold occupancy constant while pushing rates up</span>
-            </li>
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>They buy up competitors to <em>become</em> the local market</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="algo-detail">
-        <h3>How the Algorithm Works Against You</h3>
-        <p>
-          In a 2009 academic paper published in the <em>International Journal of
-          Revenue Management</em>, Extra Space Storage's own team described their
-          pricing system at the time. The paper explains how the algorithm
-          "dynamically adjust[s]" pricing policy based on "store performance,"
-          not on costs or market rates. The stated goal is to "improve store
-          revenue growth" while "maintain[ing] high occupancy."
-        </p>
-        <p>
-          That was the early version. Seventeen years later, on the company's
-          April 2026 earnings call, CEO Joe Margolis described the current one
-          to investors: "We have several proprietary algorithms that were built
-          with our extensive data set that price every unit type in every
-          building every night." That repricing runs, in his words, "for 2.8
-          million units every night." No person decides your rate. Data
-          scientists watch the machine and step in only when something in the
-          environment looks unfamiliar. On the same call, Margolis said the
-          company monitors the customer turnover caused by its in-place rate
-          increases, and that the program is "working as designed."
-        </p>
-        <p>
-          Translation: the algorithm figures out the highest price each
-          location can charge before enough people leave to hurt occupancy. It
-          doesn't respond to market conditions. It calculates <strong>how much
-          customers will put up with</strong> before they walk. NYC's 2026
-          lawsuit describes the same machinery from the customer's side:
-          increases that "have no correlation to any market conditions or
-          costs."
-        </p>
-        <p>
-          The increase itself has an in-house name: <strong>"ECRI,"
-          short for Existing Customer Rate Increase</strong>. On earnings
-          calls it's discussed as routine machinery. Asked about the program
-          in early 2025, Margolis explained the target: "If we bring someone
-          in at a discounted rate, an introductory rate, we'll try to get
-          them through ECRI to street rate&hellip; in a reasonable period of
-          time." He also described how closely the fallout is watched: "We
-          track move-outs in response to ECRI every month. And we see that
-          that's been very steady with no increase in move-outs." A quarter
-          later, the same message: "Customers are accepting ECRI at the same
-          rate that they have previously. So there's really no sign of
-          weakness or danger with existing customer behavior." The rate hike
-          that lands in your mailbox as a shock is, inside the company, a
-          scheduled program with its own acronym and a monthly dashboard
-          measuring how much of it you'll absorb.
-        </p>
-        <p class="section-source">
-          Sources:
-          <a href="{{cite.pricingPaper}}" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC," International Journal of Revenue Management (2009) &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ12026}}" class="source-link" target="_blank" rel="noopener">Extra Space Q1 2026 earnings call transcript (The Motley Fool) &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ12025}}" class="source-link" target="_blank" rel="noopener">Q1 2025 earnings call transcript (Insider Monkey) &mdash; ECRI program &amp; move-out tracking &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ22025}}" class="source-link" target="_blank" rel="noopener">Q2 2025 earnings call transcript (The Motley Fool) &mdash; ECRI acceptance &rarr;</a>
-          &middot;
-          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">NYC Department of Consumer and Worker Protection (DCWP) press release &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SECTION 4: THE PLATFORM ─── -->
-  <section id="platform" class="section band-alt">
-    <div class="container">
-      <span class="section-label">The Algorithm at Scale</span>
-      <h2>The Platform Behind the Sign</h2>
-      <p class="section-intro">
-        Through <strong>ManagementPlus</strong>, independent owners keep
-        their buildings while Extra Space handles marketing, answers calls
-        and sets prices. As of {{date.storeReport}}, the program covered
-        <strong>{{fact.managedStores}} stores</strong>.
-      </p>
-
-      <div class="platform-chain">
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>01</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">The Pitch</span>
-            <h3>Recruit the Independents</h3>
-            <blockquote class="chain-quote">
-              "We don't differentiate between our own facilities and yours."
-              <cite>ManagementPlus recruitment page</cite>
-            </blockquote>
-            <p>
-              The recruitment page advertises a "4th Gen Revenue Management
-              System" and promises owners higher revenue. Their VP of
-              third-party management is explicit about what's being sold: "We
-              manage third-party properties exactly the same way we manage the
-              properties we own... The same revenue management and pricing
-              models are applied."
-            </p>
+      <ol class="move-story" role="list">
+        <li>
+          <div>
+            <h3>You need storage</h3>
+            <p>Imagine it’s Friday night. You’ve got three tabs open on your phone. One place closes too early. Another is halfway across town. Extra Space has a unit five minutes away, the price fits your budget, and you can rent it a month at a time.</p>
+            <p>You reserve it. One less thing to worry about.</p>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>02</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">The Sign</span>
-            <h3>Make the Independent Disappear</h3>
-            <blockquote class="chain-quote">
-              "Customers have no idea who owns the site."
-              <cite>Spencer Kirk, then-CEO, when the program was smaller</cite>
-            </blockquote>
-            <p>
-              The managed store is reflagged with Extra Space branding. Neither
-              you nor the call center agent quoting your rate knows who owns
-              it. From the street, an independent business has vanished.
-              Inside, nothing about your rate is decided locally anymore.
-            </p>
+          <img class="unit-art" src="/img/lockup-640.webp" width="640" height="512" alt="" loading="lazy">
+        </li>
+        <li>
+          <div>
+            <h3>There goes your Saturday</h3>
+            <p>Your friend takes one end of the dresser. You take the other. By the time you slide the last box in, snap the lock shut and get the truck back, it’s almost dark.</p>
+            <p>On the drive home, you both say the same thing. <em>Thank God we don’t have to do that again.</em></p>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>03</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">The Data</span>
-            <h3>Feed the Machine</h3>
-            <blockquote class="chain-quote">
-              "...data sophistication and scale with little capital investment."
-              <cite>2025 annual report, on what the platform buys them</cite>
-            </blockquote>
-            <p>
-              Every managed store pours its rentals, move-outs, and payments
-              into the same data pool that reprices {{fact.unitsMillions}} million units every
-              night. More stores make the algorithm sharper. A sharper
-              algorithm extracts more from every store, including the one
-              you're standing in.
-            </p>
+          <div class="moving-list" aria-hidden="true">
+            <b>Saturday</b>
+            <span>Pick up the truck</span>
+            <span>Take the drawers out</span>
+            <span>Return the keys</span>
+            <span>Buy my friend dinner</span>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>04</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">The Exit</span>
-            <h3>Close the Loop</h3>
-            <blockquote class="chain-quote">
-              "...a potential future acquisition pipeline."
-              <cite>2025 annual report, describing the managed stores</cite>
-            </blockquote>
-            <p>
-              Extra Space reported {{fact.managementFeesMillions}} million in management fees and other income in 2025 and
-              lends the owners money ({{fact.bridgeLoansBillions}} billion in bridge loans
-              outstanding). Owners who joined to compete better often end up
-              selling to the company that already runs their store.
-              <strong>Consolidation without an acquisition.</strong>
-            </p>
+        </li>
+        <li>
+          <div>
+            <h3>A postcard turns up in the mail</h3>
+            <p>Three months later, you almost toss it with the junk mail. It’s a rent increase. Same door, same lock, same dresser. Now you have to find room in your budget for a bigger bill.</p>
+            <p><strong>That Saturday you spent moving in has become Extra Space’s biggest advantage.</strong></p>
+            <p>The <a href="about.html#story">site founder got a postcard</a> 90 days after moving in. The amounts shown here come from a separate case in Harlem.</p>
           </div>
-        </div>
-
-        <div class="chain-return">
-          <span class="chain-return-arrow" aria-hidden="true">&#8634;</span>
-          Every store the loop absorbs makes the pitch to the next owner
-          stronger: more data, sharper pricing, one less competitor.
-        </div>
-      </div>
-
-      <div class="monopoly-note">
-        <h4>What You're Walking Into</h4>
-        <p>
-          When you shop for storage, you are often not choosing between
-          competitors. You are choosing between doors priced by the same
-          nightly algorithm, drawing on the same pooled data. Whichever one
-          you pick, the same system quotes your move-in rate, and the same
-          system raises it later. So the question that matters isn't who owns
-          the building. It's <strong>who sets the price</strong>. Ask it
-          before you sign: who manages this facility, and who decides my rate
-          increases? If the answer is Extra Space, the "competitor" down the
-          street may be no such thing.
-        </p>
-        <p class="section-source">
-          Sources:
-          <a href="{{cite.managementPlus}}" class="source-link" target="_blank" rel="noopener">Extra Space, "Why ManagementPlus" (recruitment page) &rarr;</a>
-          &middot;
-          <a href="{{cite.managementBenefits}}" class="source-link" target="_blank" rel="noopener">Extra Space, third-party management benefits (VP quote) &rarr;</a>
-          &middot;
-          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Q3 2026 Form 10-Q, SEC (store counts) &rarr;</a>
-          &middot;
-          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">2025 annual report &amp; Form 10-K, SEC (fees, data scale, bridge loans) &rarr;</a>
-          &middot;
-          <a href="{{cite.kirkInterview}}" class="source-link" target="_blank" rel="noopener">Inside Self-Storage interview with Spencer Kirk &rarr;</a>
-        </p>
-      </div>
-
-      <div class="section-aside">
-        <h4>Regulators Have Started Asking About This</h4>
-        <p>
-          In 2024 the U.S. Department of Justice sued RealPage, whose software
-          let competing apartment landlords pool confidential data and set
-          rents through one shared algorithm. The government's theory was
-          blunt: prices that look like competition but come out of one system
-          are not competing prices. RealPage settled, and on May 19, 2026 the
-          court entered a final judgment that bars its software from using
-          competitors' nonpublic data to set rents, under a court-appointed
-          monitor.
-        </p>
-        <p>
-          While a direct comparison cannot be made since Extra Space does not
-          sell pricing software to rivals, there is still a parallel here.
-          They run the stores themselves, which the law may treat differently,
-          but the result is the same. The arrangement the DOJ spent years
-          digging out of RealPage's conduct, one algorithm, fed with pooled
-          data, pricing thousands of "competing" properties, is the
-          arrangement Extra Space describes openly on its own recruitment
-          page. So the same question fits here word for word: <strong>when one
-          algorithm prices thousands of "competing" locations, is the number
-          you're quoted a market price at all?</strong> New York has started
-          treating the answer as something you're owed. A state law effective November
-          2025 requires companies that set prices with algorithms using
-          personal data to disclose it, next to the price, in capital
-          letters.
-        </p>
-        <p class="section-source">
-          Sources:
-          <a href="{{cite.realPage}}" class="source-link" target="_blank" rel="noopener">DOJ, U.S. v. RealPage — consent decree and final judgment (entered May 2026) &rarr;</a>
-          &middot;
-          <a href="{{cite.nyPricingLaw}}" class="source-link" target="_blank" rel="noopener">N.Y. General Business Law &sect; 349-a (algorithmic pricing disclosure) &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SECTION 5: THE MONOPOLY ─── -->
-  <section id="monopoly" class="section">
-    <div class="container">
-      <span class="section-label">Market Control</span>
-      <h2>Buy the Competition, Own the Price</h2>
-      <p class="section-intro">
-        The platform is how "competitors" end up running on Extra Space's
-        pricing. This is the other half: whatever the platform didn't
-        absorb, they bought. Through years of acquisitions, Extra Space has
-        become the largest self-storage operator in the country. In many
-        neighborhoods, they own or manage enough of the nearby options that
-        real competition is hard to find.
-      </p>
-
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-number">{{fact.stores}}</div>
-          <div class="stat-label">Stores across {{fact.states}} states &amp; D.C. ({{date.storeReport.abbr}})</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.lifeStorageBillions}}B</div>
-          <div class="stat-label">Life Storage merger (2023)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.nycLocations}}</div>
-          <div class="stat-label">NYC locations &mdash; more Department of Consumer and Worker Protection (DCWP) complaints than any other storage operator</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.managedStores}}</div>
-          <div class="stat-label">Stores managed for third-party owners</div>
-        </div>
-      </div>
-
-      <div>
-        <h3>The Acquisition Timeline</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-year">2005</div>
-            <div class="timeline-text">
-              <strong>Acquired Storage USA.</strong> The fourth-largest operator
-              at the time &mdash; 458 properties &mdash; absorbed in a $2.3 billion
-              deal, the largest in the industry to that point.
+          <figure>
+            <div class="rate-postcard">
+              <strong>Monthly rent</strong>
+              <div class="price-pair">
+                <p>At move-in <b>{{fact.nycOriginalRent}}</b></p>
+                <p>Within a year <b>{{fact.nycIncreasedRent}}</b></p>
+              </div>
+              <p>{{fact.nycMonthlyDifference}} more every month</p>
             </div>
+            <figcaption>Illustrated example · Harlem renter in <a href="{{cite.nycComplaint}}#page=17">NYC’s complaint, ¶ 57 (PDF)</a></figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>You look up the price again</h3>
+            <p>The website still has a good deal. Can you get it if your things are already inside?</p>
+            <p data-reader-account>Roman says he was told online and in-store prices were different. “But the only reason I ever walked into that office was the ad I saw online.”</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2015</div>
-            <div class="timeline-text">
-              <strong>Acquired SmartStop Self Storage.</strong> A $1.4 billion deal
-              that added 122 owned stores to the portfolio.
+          <figure data-reader-account>
+            <div class="price-pair price-check">
+              <p>Roman’s bill <b>$308</b></p>
+              <p>Online listing <b>$202</b></p>
             </div>
+            <figcaption>Monthly prices for units of the same size, according to <a href="stories.html#story-003">Roman’s account</a>.</figcaption>
+          </figure>
+        </li>
+        <li id="moving-costs">
+          <div>
+            <h3>“I’ll pay it just this month.”</h3>
+            <p>Say another place saves you $50 a month. If the truck, help and move-in fees cost $300, you need six months at that lower rate just to break even.</p>
+            <p>And you still have to ask your friend what they’re doing Saturday.</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2023</div>
-            <div class="timeline-text">
-              <strong>Merged with Life Storage.</strong> A roughly {{fact.lifeStorageBillions}} billion deal
-              that made them the single largest self-storage operator in the
-              country, with over 3,500 combined locations.
+          <div class="moving-costs comparison" role="group" aria-labelledby="break-even" hidden>
+            <h4 id="break-even">When would moving pay off?</h4>
+            <div class="rates">
+              <label>Cost to move ($)
+                <input id="move-cost" inputmode="decimal" value="300">
+              </label>
+              <label>Monthly savings ($)
+                <input id="move-savings" inputmode="decimal" value="50">
+              </label>
             </div>
+            <output for="move-cost move-savings" aria-live="polite"></output>
+            <p>Try your own numbers. Assumes both rents stay the same.</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2025</div>
-            <div class="timeline-text">
-              <strong>{{fact.acquisitions2025}} more stores acquired.</strong> {{fact.acquisitionCost2025Millions}} million spent,
-              plus hundreds of millions more in joint ventures.
-            </div>
+        </li>
+        <li>
+          <div>
+            <h3>What if you can’t keep paying?</h3>
+            <p>When you fall behind, late fees can pile up. If the facility locks you out, how are you supposed to empty the unit and stop the next bill?</p>
+            <p data-reader-account>Tanya says her rent doubled to $400 after she and her son lost their home. She describes lockouts, late fees and lien fees. In July 2026, she says, the contents went to auction.</p>
+            <a class="source-link" href="index.html#action">See what to document and where to file a complaint →</a>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2026</div>
-            <div class="timeline-text">
-              <strong>{{fact.acquisitions2026}} more stores through September.</strong> {{fact.acquisitionCost2026Millions}} million
-              spent, including buying out a joint-venture partner. Still buying.
-            </div>
-          </div>
-        </div>
+          <figure class="excerpt" data-reader-account>
+            <blockquote>“I was late every month, so I could never get in to retrieve anything.”</blockquote>
+            <figcaption><a href="stories.html#story-002">Tanya’s account</a> · New Jersey</figcaption>
+          </figure>
+        </li>
+      </ol>
 
-        <div class="monopoly-note">
-          <h4>Why This Matters to You</h4>
-          <p>
-            When Extra Space raises your rate, your first thought is to shop
-            around. But in a lot of neighborhoods, the "competing" facility
-            down the road is also Extra Space, sometimes under another of its
-            brands, like Life Storage or Storage Express. You might have
-            options and you might not. The
-            problem is you won't know until you've already moved in and
-            the rate hikes start. And it cuts the other way too: where the
-            sign says Extra Space, the building often belongs to an
-            independent owner who handed them the pricing, exactly as the
-            last chapter showed.
-          </p>
-          <p>
-            Behind the one brand there are actually three kinds of stores.
-            Per the company's {{date.storeReport.month}} quarterly filing, of its {{fact.stores}}
-            locations, <strong>{{fact.ownedStores}} are wholly owned</strong> by Extra Space,
-            <strong>{{fact.jointVentures}} sit in joint ventures</strong> where it shares
-            ownership with investment partners ({{fact.consolidated}} consolidated, {{fact.unconsolidated}}
-            unconsolidated), and <strong>{{fact.managedStores}} belong to independent
-            third-party owners</strong> who pay Extra Space to run them. You
-            can't tell which is which from the sign, and for your rate it
-            makes no difference: the same platform prices all of them. What
-            the breakdown shows is reach. Nearly half the buildings wearing
-            the name aren't even theirs, and the pricing power extends to
-            every one.
-          </p>
-          <p>
-            Extra Space Storage is a publicly traded real estate investment
-            trust (NYSE: EXR). Their primary incentive is generating returns
-            for shareholders, not giving you a fair deal on storage. Every
-            rate hike shows up as revenue growth in their quarterly earnings
-            reports. Your rent increase is their stock performance.
-          </p>
-        </div>
+      <div class="playbook">
+        <h3>The bait-and-switch playbook</h3>
+        <p>New York City <a href="{{cite.nycPress}}">accused Extra Space of bait-and-switch pricing</a>. The company <a href="#response">disputed the allegations</a>. Here’s why the order of events matters.</p>
 
-        <p class="section-source">
-          Sources:
-          <a href="{{cite.storageUSA}}" class="source-link" target="_blank" rel="noopener">Storage USA acquisition, SEC filing (2005) &rarr;</a>
-          &middot;
-          <a href="{{cite.smartStop}}" class="source-link" target="_blank" rel="noopener">SmartStop acquisition close, SEC filing (2015) &rarr;</a>
-          &middot;
-          <a href="{{cite.lifeStorage}}" class="source-link" target="_blank" rel="noopener">Life Storage merger close (2023) &rarr;</a>
-          &middot;
-          <a href="{{cite.results2025}}" class="source-link" target="_blank" rel="noopener">2025 year-end results (portfolio &amp; 2025 acquisitions) &rarr;</a>
-          &middot;
-          <a href="{{cite.resultsQ32026}}" class="source-link" target="_blank" rel="noopener">Q3 2026 results (2026 acquisitions) &rarr;</a>
-          &middot;
-          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Q3 2026 Form 10-Q, SEC (owned / joint-venture / managed store counts) &rarr;</a>
-          &middot;
-          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">NYC DCWP press release (NYC locations) &rarr;</a>
-        </p>
+        <ol class="playbook-steps" role="list">
+          <li>
+            <h4>Win you over with a low price</h4>
+            <p>Imagine two identical units across the street from each other. One costs $20 less a month. That’s $240 a year if the prices hold. <strong>Which one would you rent?</strong></p>
+          </li>
+          <li>
+            <h4>Let the cost of moving do the work</h4>
+            <p>Now your furniture is inside. The place across the street runs a special. It’s $20 a month cheaper than yours. <strong>Would you rent another truck and haul everything back out for that same $20?</strong></p>
+          </li>
+          <li>
+            <h4>Raise the rent once you’re in</h4>
+            <p>According to <a href="{{cite.nycComplaint}}#page=17">the city’s complaint</a>, one Harlem renter’s bill went <strong>from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year</strong>. That’s {{fact.nycMonthlyDifference}} more every month. Extra Space calls this kind of hike an <a href="#algorithm">Existing Customer Rate Increase</a>, or ECRI.</p>
+          </li>
+          <li>
+            <h4>Count on “just one more month”</h4>
+            <p>Say you find a unit for $50 less a month. You can scrape together the extra $50 to stay. You can’t come up with <a href="#moving-costs">$300 to move</a> by Saturday.</p>
+            <p><strong>Six months later, you’ve paid $300 extra. The dresser hasn’t moved an inch.</strong></p>
+            <p class="section-source">“We track move-outs in response to ECRI every month.” <a href="{{cite.earningsQ12025}}">CEO Joe Margolis, 2025</a></p>
+          </li>
+        </ol>
+
+        <div class="lease-note">
+          <div>
+            <h4>Month-to-month is the point</h4>
+            <p>You hear “month-to-month” and think, <em>I can leave when I want.</em> Extra Space tells investors that existing renters generally get at least one increase a year.</p>
+          </div>
+          <figure>
+            <blockquote>“…primarily on a month-to-month basis, providing the flexibility to increase rental rates over time as market conditions permit.”</blockquote>
+            <figcaption><a href="{{cite.annualReport2025}}">Extra Space Storage · 2025 annual report</a></figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── SECTION 6: THEIR SIDE ─── -->
-  <section id="response" class="section band-alt">
+  <section id="insurance" class="section chapter band-alt">
     <div class="container">
-      <h2>What Extra Space Has Said</h2>
-
-      <div class="response-grid">
-        <div class="response-card">
-          <blockquote>
-            "We disagree with the claims being made. We are confident that we
-            operate fully within the bounds of the law and remain committed to
-            continuing to do so."
-          </blockquote>
-          <p class="response-context">
-            Statement to KSL News regarding the NYC Department of Consumer and
-            Worker Protection (DCWP) lawsuit, February 2026.
-            The company also noted the {{fact.nycComplaints}} complaints came from properties that
-            have served over {{fact.nycCustomers}} customers.
-          </p>
-          <a href="{{cite.ksl}}" class="source-link" target="_blank" rel="noopener">Source: KSL.com &rarr;</a>
+      <span class="section-label">Chapter 2 · The protection plan</span>
+      <h2>Who gets my insurance money?</h2>
+      <p class="section-intro">If you bought coverage at the counter, look for the insurance charge on your bill. The name on the policy may be unfamiliar. Follow that payment and you get back to Extra Space.</p>
+      <ol class="money-loop" role="list">
+        <li>
+          <span class="loop-kicker">Your bill</span>
+          You pay a premium along with your rent to cover the belongings inside your unit.
+        </li>
+        <li>
+          <span class="loop-kicker">The insurer</span>
+          An outside insurer issues the policy. It pays almost the same amount to an Extra Space subsidiary to take on the risk.
+        </li>
+        <li>
+          <span class="loop-kicker">Extra Space</span>
+          That subsidiary takes on the risk of losses covered by the policy. This arrangement is called reinsurance.
+        </li>
+      </ol>
+      <div class="chapter-columns">
+        <div>
+          <h3>What if water ruins the dresser?</h3>
+          <p>Ask for the limits, deductible and exclusions in writing. Would the policy cover a roof leak? What about mold or rodents? Check whether your current renters or homeowners policy covers stored belongings, too.</p>
+          <p>One renter in <a href="{{cite.nycComplaint}}#page=10">New York City’s complaint (PDF)</a> said rats ruined electronics he intended to sell, along with his children’s clothes and toys. He estimated losses of at least {{fact.nycDamage}}.</p>
         </div>
-
-        <div class="response-card">
-          <blockquote>
-            "Our web customers want and respond to an initially discounted
-            rate, and we'll offer customers what they want as long as it's
-            fully disclosed that it may change upon notice."
-          </blockquote>
-          <p class="response-context">
-            CEO Joe Margolis, defending the company's promotional pricing
-            model. He has claimed Extra Space's disclosures comply with
-            California's SB709 requirements for font and color specifications.
-          </p>
-          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Source: Modern Storage Media &rarr;</a>
-        </div>
-
-        <div class="response-card">
-          <blockquote>
-            "[We are] aware of the complaint and actively conducting a
-            comprehensive internal review to accurately assess the claims
-            mentioned in the complaint."
-          </blockquote>
-          <p class="response-context">
-            Company statement following the filing of the NYC DCWP lawsuit,
-            February 2026.
-          </p>
-          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Source: Modern Storage Media &rarr;</a>
-        </div>
+        <figure class="excerpt">
+          <span class="recourse-label">Tenant reinsurance · 2025</span>
+          <p><strong>{{fact.insuranceNetMillions}} million</strong> in net operating income on {{fact.insurancePremiumsMillions}} million in revenue. That’s about {{fact.insuranceMargin}} cents per dollar after the segment’s operating expenses.</p>
+          <figcaption><a href="{{cite.annualReport2025}}">Extra Space’s 2025 annual report</a> · Segment results</figcaption>
+        </figure>
       </div>
-
-      <div class="response-rebuttal">
-        <h4>The Problem With That</h4>
-        <p>
-          Extra Space says customers "want" discounted introductory rates and
-          that changes are "fully disclosed." But the NYC DCWP's complaint
-          alleges the opposite: that rate increases were made without proper
-          notice, that they "have no correlation to any market conditions or
-          costs," and that customers were threatened with property auctions when
-          they pushed back. The company points to {{fact.nycComplaints}} complaints out of {{fact.nycCustomers}}
-          customers as a low ratio. But those are only the customers who filed
-          formal complaints with one city agency, and the same pattern shows up
-          everywhere complaints are collected: {{fact.bbbComplaints}}+ at the Better Business
-          Bureau in three years, more DCWP complaints than any other
-          self-storage provider in New York City, and multiple class actions.
-          In {{date.settled.month}}, DCWP and Extra Space reached a {{fact.settlementMillions}} million settlement
-          ({{fact.restitutionMillions}} million in restitution, {{fact.penalties}} in penalties) with no admission
-          of liability.
-        </p>
-      </div>
-
     </div>
   </section>
 
-  <section id="machine" class="section">
+  <section id="algorithm" class="section chapter">
     <div class="container">
-      <span class="section-label">Conclusion</span>
-      <h2>The Whole Machine, End to End</h2>
-      <p class="section-intro">
-        Set the company's answers next to everything above and the shape is
-        hard to miss. Five mechanisms, each one built to make the next land
-        harder.
-      </p>
-
-      <div class="machine-grid">
-        <div class="machine-step">
-          <span class="machine-num">01</span>
-          <h3>The Lease</h3>
-          <p>Month-to-month exists, in the company's own words to investors, to provide "flexibility to increase rental rates."</p>
+      <span class="section-label">Chapter 3 · The pricing algorithm</span>
+      <h2>How do they decide how much more I’ll pay?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>You call the office about your increase. The manager says the price reflects the market. So why does the website still show a lower price?</p>
+          <p><strong>There are two prices to ask about.</strong> The website may show an introductory offer. CEO Joe Margolis <a href="{{cite.earningsQ12025}}">told investors</a> the company uses increases for existing customers to bring discounted rents toward the regular asking price. It also tracks how many customers leave after increases.</p>
+          <p>Ask the office how long the online price lasts and what rate applies afterward. Save the listing and your notice with the dates visible.</p>
         </div>
-        <div class="machine-step">
-          <span class="machine-num">02</span>
-          <h3>The Add-On</h3>
-          <p>A "protection plan" sold at the same counter routes roughly {{fact.insuranceMargin}} cents of every premium dollar back to the company.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">03</span>
-          <h3>The Escalator</h3>
-          <p>A scheduled program with its own acronym, ECRI, walks your discounted rate toward street rate while a monthly dashboard tracks how much you absorb.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">04</span>
-          <h3>The Algorithm</h3>
-          <p>One nightly algorithm prices every door, including {{fact.managedStores}} "independent" stores running under someone else's name.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">05</span>
-          <h3>The Map</h3>
-          <p>In many neighborhoods, years of acquisitions bought whatever competition remained.</p>
-        </div>
+        <figure class="excerpt">
+          <blockquote>“We have several proprietary algorithms that were built with our extensive data set that price every unit type in every building every night.”</blockquote>
+          <figcaption>Joe Margolis, CEO · <a href="{{cite.earningsQ12026}}">Q1 2026 earnings call</a></figcaption>
+        </figure>
       </div>
-
-      <p class="machine-verdict">
-        None of these pieces works alone. Each one reinforces the prior. This machine runs on people who don't see it
-        coming, and it prices your unit based on what you'll tolerate, not the cost or the market.
-      </p>
+      <details>
+        <summary>What the software does and what we still don’t know</summary>
+        <p>In a <a href="{{cite.pricingPaper}}">2009 paper</a>, Extra Space’s team described how it adjusted discounts to grow revenue while keeping units occupied. In 2026, Margolis described nightly pricing across {{fact.unitsMillions}} million units, with data scientists reviewing the results.</p>
+        <p>He discussed <a href="{{cite.earningsQ22025}}">how existing renters responded to increases</a> separately. Those disclosures don’t say how the company calculated your particular increase or when your next one will arrive.</p>
+        <p><a href="{{cite.nyPricingLaw}}">New York’s disclosure law</a> covers personalized prices set by an algorithm using a consumer’s personal data. Nightly pricing by unit type alone doesn’t establish that the company used your personal data.</p>
+      </details>
     </div>
   </section>
 
-  <section class="page-return band-green">
+  <section id="platform" class="section chapter band-alt">
     <div class="container">
-      <span class="section-label">Next Steps</span>
-      <h2>See the Lawsuits and What You Can Do</h2>
-      <p class="section-intro">This page explains the playbook. The overview has the lawsuits, complaint record, and practical steps to push back.</p>
+      <span class="section-label">Chapter 4 · Behind the sign</span>
+      <h2>Who really runs my storage facility?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>The owner on the paperwork is a local company. You call the office and Extra Space answers. Both can be true.</p>
+          <p>Through <a href="{{cite.managementPlus}}">ManagementPlus</a>, an owner keeps the building and hires Extra Space to run it. Extra Space markets the units, answers the phones and sets prices. As of {{date.storeReport}}, it managed <a href="{{cite.filingQ32026}}">{{fact.managedStores}} stores for other owners</a>.</p>
+          <p><strong>Before moving across town, ask two questions.</strong> Who manages the facility? Who sets the rent increases?</p>
+        </div>
+        <figure class="excerpt">
+          <blockquote>“We manage third-party properties exactly the same way we manage the properties we own.”</blockquote>
+          <figcaption>Eric Bishop-Berry, VP of Third-Party Management · <a href="{{cite.managementBenefits}}">Extra Space’s pitch to owners</a></figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>What Extra Space gets from managing someone else’s building</summary>
+        <p>In an <a href="{{cite.kirkInterview}}">interview with Inside Self-Storage</a>, then-CEO Spencer Kirk explained that managed stores carried the Extra Space sign and even call center employees didn’t know who owned each location.</p>
+        <p>The <a href="{{cite.annualReport2025}}">2025 annual report</a> describes management fees, access to more data and a chance to buy stores later. Extra Space reported {{fact.managementFeesMillions}} million in management fees and other income for the year. It also had about {{fact.bridgeLoansBillions}} billion in outstanding bridge loans to owners at year-end.</p>
+        <p>Shared pricing has also drawn scrutiny in apartment rentals. In the <a href="{{cite.realPage}}">Justice Department’s RealPage case</a>, landlords used a software vendor. Extra Space manages the facilities itself. The RealPage case made no finding about Extra Space.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="monopoly" class="section chapter">
+    <div class="container">
+      <span class="section-label">Chapter 5 · Shopping around</span>
+      <h2>Why do my options look so similar?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>Three pins come up on your map. Three addresses, three phone numbers. How many different companies would you actually be negotiating with?</p>
+          <p>Extra Space can buy the building, own a share of it or manage it for somebody else. Its <a href="{{cite.filingQ32026}}">September 2026 filing</a> lists {{fact.stores}} locations across {{fact.states}} states and D.C.</p>
+          <p>The national totals can’t tell you who runs the place down your street. When you compare quotes, write down the operator next to each address and ask how long each price is guaranteed.</p>
+        </div>
+        <figure class="neighborhood">
+          <img src="/img/storage-map.svg" width="520" height="240" alt="" loading="lazy">
+          <figcaption>
+            <strong>Illustrative neighborhood · One operator, three arrangements</strong>
+            <ol>
+              <li>Extra Space owns it <b>{{fact.ownedStores}} nationwide</b></li>
+              <li>It shares ownership <b>{{fact.jointVentures}} nationwide</b></li>
+              <li>It manages it for another owner <b>{{fact.managedStores}} nationwide</b></li>
+            </ol>
+          </figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>How the company grew, from Storage USA to Life Storage</summary>
+        <ul>
+          <li><a href="{{cite.storageUSA}}">2005 · Storage USA</a> operated 458 properties when Extra Space and a partner agreed to buy it.</li>
+          <li><a href="{{cite.smartStop}}">2015 · SmartStop</a> added 122 owned stores and 43 managed stores.</li>
+          <li><a href="{{cite.lifeStorage}}">2023 · Life Storage</a> merged with Extra Space in a <a href="{{cite.companyHistory}}">{{fact.lifeStorageBillions}} billion deal</a>. The combined company operated over 3,500 locations under the Extra Space, Life Storage and Storage Express names.</li>
+          <li><a href="{{cite.results2025}}">2025</a> brought {{fact.acquisitions2025}} purchases for {{fact.acquisitionCost2025Millions}} million.</li>
+          <li><a href="{{cite.resultsQ32026}}">Through September 2026</a>, Extra Space bought {{fact.acquisitions2026}} stores and a partner’s stake in a joint venture for a combined {{fact.acquisitionCost2026Millions}} million.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="response" class="section chapter band-alt">
+    <div class="container">
+      <span class="section-label">Chapter 6 · The company’s response</span>
+      <h2>What does Extra Space say?</h2>
+      <div class="chapter-columns">
+        <div>
+          <h3>On introductory prices</h3>
+          <p>CEO Joe Margolis says customers like the online discount. In <a href="{{cite.modernStorage}}">Modern Storage Media</a>, he said the company offers it “as long as it’s fully disclosed that it may change upon notice.”</p>
+          <p>The question for a renter with a truck booked is more specific. <strong>How many payments will I make at the price I’m seeing today?</strong></p>
+        </div>
+        <figure class="excerpt">
+          <blockquote>“We are confident that we operate fully within the bounds of the law and remain committed to continuing to do so.”</blockquote>
+          <figcaption>Extra Space’s response to the NYC lawsuit · <a href="{{cite.ksl}}">KSL, February 2026</a></figcaption>
+        </figure>
+      </div>
+      <h3>What happened in New York City?</h3>
+      <p>The <a href="{{cite.nycPress}}">city alleged bait-and-switch pricing</a>, inadequate notice of increases and threats of auction when customers challenged charges. Extra Space disputed the claims and said the {{fact.nycComplaints}} complaints came from locations that had served over {{fact.nycCustomers}} customers.</p>
+      <p>On {{date.settled}}, the parties <a href="{{cite.nycSettlementNews}}">settled for {{fact.settlementMillions}} million</a> without an admission of liability. The agreement includes {{fact.restitutionMillions}} million for customers and {{fact.penalties}} in penalties. It requires adequate notice before price increases.</p>
+      <a class="source-link" href="{{cite.nycSettlement}}">Check the NYC settlement fund requirements ↗</a>
+    </div>
+  </section>
+
+  <section id="machine" class="page-return band-green">
+    <div class="container">
+      <h2>Remember that Saturday?</h2>
+      <p class="section-intro">The truck. The drawers you took out of the dresser. The friend who gave up a day to help you. Every time the rent goes up, you have to decide whether it’s worth doing all that again.</p>
+      <p>Extra Space counts how many people move out after an increase. What that number can’t tell you is how many people stayed because they couldn’t afford to leave.</p>
+      <p><strong>You needed somewhere to keep your things. You shouldn’t have to fight to keep them.</strong></p>
       <div class="page-return-actions">
-        <a href="index.html#lawsuits" class="cta-btn">View Lawsuits</a>
-        <a href="index.html#action" class="cta-btn cta-btn--outline">Take Action</a>
+        <a href="index.html#calculator" class="cta-btn cta-btn--outline calc-prompt">Calculate my increase</a>
+        <a href="stories.html" class="cta-btn cta-btn--outline">Read customer stories</a>
+        <a href="index.html#action" class="cta-btn">Fight back →</a>
       </div>
     </div>
   </section>

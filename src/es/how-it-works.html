@@ -1,768 +1,314 @@
   <!-- include nav -->
 
-  <header class="page-head illustrated how-it-works">
+  <header class="page-head how-it-works">
     <div class="container">
-      <span class="section-label">A Fondo &middot; El Modelo de Negocio</span>
-      <h1>Cómo Funciona</h1>
-      <p class="section-intro">¿Qué pasa después de la mudanza? Siga el recorrido del dinero desde la oferta inicial y la prima del seguro hasta el programa que fija la próxima renta. Lea también la respuesta de la empresa.</p>
+      <div>
+        <span class="section-label">Cómo funciona · Extra Space Storage</span>
+        <h1>Cómo una bodega «barata» se convierte en un <mark>error costoso.</mark></h1>
+        <p class="section-intro">Tal vez ya tiene que entregar su apartamento y todavía no le dan las llaves del nuevo. O acaba de perder a su mamá y aún no se siente capaz de revisar sus cosas. En cualquier caso, tiene hasta el sábado para encontrar dónde guardarlas.</p>
+      </div>
+      <img src="/img/moving-truck-1100.webp" srcset="/img/moving-truck-600.webp 600w, /img/moving-truck-1100.webp 1100w"
+        sizes="(max-width: 760px) min(85vw, 410px), min(41vw, 555px)"
+        width="1100" height="880" fetchpriority="high" alt="">
     </div>
   </header>
-  <nav class="chapter-index container" aria-label="Navegación de secciones">
-    <a href="#model">El Modelo</a>
-    <a href="#insurance">El Seguro</a>
-    <a href="#algorithm">El Algoritmo</a>
-    <a href="#platform">La Plataforma</a>
-    <a href="#monopoly">El Monopolio</a>
-    <a href="#response">Su Versión</a>
-    <a href="#machine">La Máquina</a>
+  <nav class="chapter-index container" aria-label="En esta página">
+    <a href="#model">La mudanza</a>
+    <a href="#insurance">El seguro</a>
+    <a href="#algorithm">Los aumentos</a>
+    <a href="#platform">La administración</a>
+    <a href="#monopoly">Otras opciones</a>
+    <a href="#response">Su respuesta</a>
+    <a href="#machine">Qué hacer</a>
   </nav>
 
-  <!-- ─── SECCIÓN 1: EL MODELO DE NEGOCIO ─── -->
-  <section id="model" class="section">
+  <section id="model" class="section chapter">
     <div class="container">
-      <span class="section-label">Paso a Paso</span>
-      <h2>El Manual del Gancho y Cambio</h2>
+      <span class="section-label">Capítulo 1 · Lo que cuesta irse</span>
+      <h2>¿Por qué sube la renta cuando mis cosas ya están dentro?</h2>
       <p class="section-intro">
-        Una demanda municipal y varias demandas colectivas describen el mismo
-        modelo: meterlo barato por la puerta y luego subir el precio cuando
-        mudarse cuesta más que quedarse. Así funciona ese manual.
+        La oferta inicial le ayuda a decidirse. El contrato de mes a mes le da a Extra Space la flexibilidad de subir la renta después.
+        Para entonces, aunque encuentre un precio mejor, tendrá que pagar otra mudanza para aprovecharlo.
       </p>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Anunciar una Tarifa Baja "Sin Contrato"</h3>
-          <p>
-            Las unidades se anuncian con tarifas introductorias bajas en un
-            contrato de mes a mes. "Sin contrato a largo plazo" suena a
-            beneficio para usted, pero un contrato que se renueva cada mes es
-            un contrato al que
-            <strong>pueden cambiarle el precio cada mes</strong>, y lo
-            harán. Un contrato de verdad fijaría su tarifa. "Sin contrato" solo
-            significa que usted no tiene protección.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Atraparlo con la Fricción</h3>
-          <p>
-            Usted paga cargos administrativos no reembolsables, compra un
-            candado, renta un camión y pasa un día acarreando sus cosas. Ahora
-            sacarlo todo le costaría casi lo mismo que los primeros meses de
-            renta. Ellos cuentan con eso.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Subir la Tarifa. Rápido.</h3>
-          <p>
-            A los pocos meses, su tarifa empieza a escalar. El Departamento de
-            Protección al Consumidor y al Trabajador de la Ciudad de Nueva York
-            (DCWP) documentó un caso en el que la renta de un cliente pasó
-            <strong>de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en el plazo de un año</strong>, un aumento de aproximadamente el {{fact.nycRentIncrease}}.
-            Según la demanda de NYC, estos
-            aumentos "no tienen correlación con ninguna condición de mercado ni
-            costo". Provienen de un algoritmo de precios cuyo objetivo
-            declarado, en el propio artículo publicado por la empresa, es el
-            crecimiento de los ingresos por tienda.
-          </p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>Dejarlo Sin Salida Buena</h3>
-          <p>
-            Ahora está atrapado. Puede seguir pagando una tarifa que quizá vale
-            más que sus propias cosas. Puede gastar tiempo y dinero en sacarlo
-            todo, posiblemente a otra instalación que también es de ellos. O
-            puede simplemente abandonar sus pertenencias. Muchos clientes
-            describen haber pagado la tarifa inflada durante meses antes de
-            rendirse.
-          </p>
-        </div>
-      </div>
-
-      <div class="section-aside">
-        <h4>El Mes a Mes Es el Punto</h4>
-        <p>
-          Extra Space le explica el diseño a sus inversionistas, no a usted.
-          Su informe anual 2025 dice que sus aproximadamente {{fact.tenantsMillions}} millones de
-          inquilinos rentan "principalmente de mes a mes, lo que brinda la
-          flexibilidad de aumentar las tarifas de renta con el tiempo según
-          lo permitan las condiciones del mercado", y que "los inquilinos
-          existentes generalmente reciben aumentos de tarifa al menos una vez
-          al año". En lenguaje sencillo: como el contrato se renueva cada
-          mes, cada mes nuevo puede llegar legalmente con un precio nuevo,
-          limitado solo por las reglas de aviso de su estado, comúnmente
-          unos 30 días. El contrato de mes a mes no es una comodidad que le
-          ofrecen a usted. Es la maquinaria legal que hace posible todo lo
-          que describe esta página.
-        </p>
-      </div>
-
-      <p class="section-source">
-        Fuentes:
-        <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC sobre la demanda por gancho y cambio (en inglés) &rarr;</a>
-        &middot;
-        <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (contratos de mes a mes y aumentos de tarifa, en inglés) &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── SECCIÓN 2: EL SEGURO ─── -->
-  <section id="insurance" class="section band-alt">
-    <div class="container">
-      <span class="section-label">El Segundo Negocio</span>
-      <h2>El Seguro También Es de Ellos</h2>
-      <p class="section-intro">
-        La tarifa no es lo único que se vende en ese mostrador. Al firmar,
-        lo animan a comprar un "plan de protección" para sus pertenencias
-        almacenadas, presentado como una póliza de una aseguradora externa.
-        En sus presentaciones ante la SEC, Extra Space reporta el resto del
-        arreglo: el seguro de inquilinos es el segundo segmento de negocio
-        completo de la empresa, y por margen de ganancia supera al
-        almacenamiento mismo. Antes de que llegue su primer aumento de
-        tarifa, la extracción ya comenzó.
-      </p>
-
-      <div class="money-loop" aria-label="A dónde va la prima del plan de protección">
-        <div class="loop-step">
-          <span class="loop-kicker">El Mostrador</span>
-          <p class="loop-text">Usted paga la prima del "plan de protección" junto con su renta.</p>
-          <span class="loop-figure">{{fact.insurancePremiumsMillions}}M <em>cobrados a inquilinos en 2025</em></span>
-        </div>
-        <div class="loop-arrow" aria-hidden="true">&rarr;</div>
-        <div class="loop-step">
-          <span class="loop-kicker">La Etiqueta</span>
-          <p class="loop-text">Una aseguradora "no afiliada" emite la póliza y luego traspasa la prima como reaseguro.</p>
-          <span class="loop-figure">&asymp;100% <em>de las primas traspasadas, según el 10-K</em></span>
-        </div>
-        <div class="loop-arrow" aria-hidden="true">&rarr;</div>
-        <div class="loop-step loop-step--end">
-          <span class="loop-kicker">De Vuelta a Casa</span>
-          <p class="loop-text">Una subsidiaria de propiedad total de Extra Space se queda con el dinero, y con el riesgo.</p>
-          <span class="loop-figure">{{fact.insuranceNetMillions}}M <em>retenidos como ingreso neto &mdash; ~{{fact.insuranceMargin}}&cent; de cada dólar</em></span>
-        </div>
-      </div>
-
-      <div class="algo-detail">
-        <h3>Cómo la Prima Regresa a Ellos</h3>
-        <p>
-          La póliza la emite lo que el informe anual llama una "aseguradora
-          no afiliada", así que el papeleo parece independiente. El mismo
-          informe explica lo que pasa después: una subsidiaria de propiedad
-          total de Extra Space "reasegura completamente dichas pólizas y por
-          lo tanto asume todo el riesgo de pérdidas" y "recibe primas de
-          reaseguro sustancialmente iguales a las primas cobradas a nuestros
-          inquilinos". Siga el dinero. Usted paga la prima, la aseguradora
-          externa la traspasa, y la prima aterriza de vuelta en Extra Space.
-          La aseguradora "no afiliada" es una etiqueta en la caja.
-          <strong>El seguro es de ellos.</strong>
-        </p>
-        <p>
-          Los números de 2025 muestran cuánto vale ese circuito: {{fact.insurancePremiumsMillions}}
-          millones cobrados en primas, {{fact.insuranceNetMillions}} millones retenidos después de
-          reclamos y gastos. Aproximadamente {{fact.insuranceMargin}} centavos de cada dólar que
-          los inquilinos pagaron por "protección" se quedaron con la
-          empresa. Eso solo funciona si muy poco sale por la puerta como
-          reclamos pagados.
-        </p>
-        <p>
-          Que es exactamente lo que la demanda de NYC describe desde el otro
-          lado del mostrador. Según la queja del Departamento de Protección al
-          Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP), a los
-          clientes que
-          presentaron reclamos por propiedad dañada o destruida los
-          remitieron a cláusulas de limitación de responsabilidad, incluidos
-          reportes de más de {{fact.nycDamage}} en daños por ratas y agua con poca o
-          ninguna recuperación. Un margen del {{fact.insuranceMargin}}% y un historial de reclamos
-          negados no son dos hechos separados. Uno es la manera de conseguir
-          el otro.
-        </p>
-        <p class="section-source">
-          Fuentes:
-          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (estructura del reaseguro y resultados del segmento, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.nycComplaint}}" class="source-link" target="_blank" rel="noopener">queja verificada del DCWP de NYC (PDF, en inglés) &rarr;</a>
-        </p>
-      </div>
-
-      <div class="section-aside">
-        <h4>Antes de Comprar el de Ellos</h4>
-        <p>
-          Muchas pólizas de inquilino o de vivienda ya cubren las
-          pertenencias en una bodega, a menudo sin costo adicional. Revise
-          su póliza actual antes de pagar por la de ellos, y si de todas
-          formas considera su plan, pida por escrito los límites de
-          cobertura y las exclusiones primero, especialmente para agua,
-          plagas y moho, los tipos de daño que más aparecen en el registro
-          de quejas.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SECCIÓN 3: EL ALGORITMO ─── -->
-  <section id="algorithm" class="section">
-    <div class="container">
-      <span class="section-label">Detrás del Telón</span>
-      <h2>El Algoritmo de Precios</h2>
-      <p class="section-intro">
-        Extra Space Storage no fija precios como un negocio normal. Usa lo que
-        ellos llaman <strong>"Adaptive Dynamic Pricing and Discounting
-        Management" (DPDM)</strong>. Su propio equipo describió el objetivo por
-        escrito: crecer los ingresos de cada tienda manteniendo las unidades
-        ocupadas. En la práctica, eso significa encontrar el precio más alto
-        que usted tolerará antes de irse.
-      </p>
-
-      <div class="two-col">
-        <div class="info-block">
-          <h3>Las Justificaciones de Siempre</h3>
-          <ul class="claim-list">
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Los aumentos simplemente reflejan las condiciones del mercado</span>
-            </li>
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Las instalaciones están casi siempre a capacidad máxima</span>
-            </li>
-            <li>
-              <span class="icon icon-x">&times;</span>
-              <span>Los precios se mantienen competitivos con el mercado local</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="info-block">
-          <h3>Lo Que Muestra la Evidencia</h3>
-          <ul class="claim-list">
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>La demanda de NYC afirma que los aumentos "no tienen correlación con ninguna condición de mercado ni costo"</span>
-            </li>
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>"Estamos casi llenos" no es evidencia de escasez de mercado: el algoritmo está programado para mantener la ocupación constante mientras sube las tarifas</span>
-            </li>
-            <li>
-              <span class="icon icon-check">&check;</span>
-              <span>Compran a los competidores para <em>convertirse</em> en el mercado local</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="algo-detail">
-        <h3>Cómo el Algoritmo Trabaja en Su Contra</h3>
-        <p>
-          En un artículo académico de 2009 publicado en el <em>International
-          Journal of Revenue Management</em>, el propio equipo de Extra Space
-          Storage describió su sistema de precios de entonces. El artículo
-          explica cómo el algoritmo "ajusta dinámicamente" la política de
-          precios según el "desempeño de la tienda", no según los costos ni las
-          tarifas de mercado. El objetivo declarado es "mejorar el crecimiento
-          de los ingresos de la tienda" mientras se "mantiene una ocupación
-          alta".
-        </p>
-        <p>
-          Esa era la versión inicial. Diecisiete años después, en la llamada
-          de resultados de abril de 2026, el CEO Joe Margolis describió la
-          versión actual a los inversionistas: "Tenemos varios algoritmos
-          propios, construidos con nuestro extenso conjunto de datos, que
-          fijan el precio de cada tipo de unidad en cada edificio cada noche".
-          Ese reajuste ocurre, en sus palabras, "para 2.8 millones de unidades
-          cada noche". Ninguna persona decide su tarifa. Los científicos de
-          datos vigilan la máquina y solo intervienen cuando algo en el
-          entorno les parece desconocido. En la misma llamada, Margolis dijo
-          que la empresa monitorea la pérdida de clientes causada por sus
-          aumentos a inquilinos existentes, y que el programa está
-          "funcionando como fue diseñado".
-        </p>
-        <p>
-          Traducción: el algoritmo calcula el precio más alto que cada
-          ubicación puede cobrar antes de que se vaya suficiente gente como
-          para afectar la ocupación. No responde a las condiciones del mercado.
-          Calcula <strong>cuánto van a aguantar los clientes</strong> antes de
-          irse. La demanda de NYC de 2026 describe la misma maquinaria desde el
-          lado del cliente: aumentos que "no tienen correlación con ninguna
-          condición de mercado ni costo".
-        </p>
-        <p>
-          El aumento en sí tiene nombre interno: <strong>"ECRI", siglas en
-          inglés de Existing Customer Rate Increase</strong> (aumento de
-          tarifa a clientes existentes). En las llamadas de resultados se
-          habla de él como maquinaria de rutina. Al preguntarle por el
-          programa a inicios de 2025, Margolis explicó la meta: "Si traemos
-          a alguien con una tarifa con descuento, una tarifa introductoria,
-          trataremos de llevarlo mediante ECRI a la tarifa de calle&hellip;
-          en un periodo razonable". También describió qué tan de cerca se
-          mide el efecto: "Rastreamos las salidas en respuesta al ECRI cada
-          mes. Y vemos que se ha mantenido muy estable, sin aumento en las
-          salidas". Un trimestre después, el mismo mensaje: "Los clientes
-          están aceptando el ECRI al mismo ritmo que antes. Así que
-          realmente no hay señal de debilidad ni de peligro en el
-          comportamiento del cliente existente". El aumento que a usted le
-          llega al buzón como un golpe es, dentro de la empresa, un programa
-          calendarizado con su propio acrónimo y un tablero mensual que mide
-          cuánto de él va a absorber usted.
-        </p>
-        <p class="section-source">
-          Fuentes:
-          <a href="{{cite.pricingPaper}}" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC", International Journal of Revenue Management (2009, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ12026}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2026 (The Motley Fool, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ12025}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2025 (Insider Monkey, en inglés) &mdash; programa ECRI y rastreo de salidas &rarr;</a>
-          &middot;
-          <a href="{{cite.earningsQ22025}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q2 2025 (The Motley Fool, en inglés) &mdash; aceptación del ECRI &rarr;</a>
-          &middot;
-          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) (en inglés) &rarr;</a>
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ─── SECCIÓN 4: LA PLATAFORMA ─── -->
-  <section id="platform" class="section band-alt">
-    <div class="container">
-      <span class="section-label">El Algoritmo a Escala</span>
-      <h2>La Plataforma Detrás del Letrero</h2>
-      <p class="section-intro">
-        Con <strong>ManagementPlus</strong>, los propietarios independientes
-        conservan sus edificios mientras Extra Space se encarga de la
-        publicidad, atiende las llamadas y fija los precios. Al {{date.storeReport}}, el programa abarcaba <strong>{{fact.managedStores}} tiendas</strong>.
-      </p>
-
-      <div class="platform-chain">
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>01</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">El Discurso</span>
-            <h3>Reclutar a los Independientes</h3>
-            <blockquote class="chain-quote">
-              "No diferenciamos entre nuestras propias instalaciones y las suyas."
-              <cite>página de reclutamiento de ManagementPlus</cite>
-            </blockquote>
-            <p>
-              La página de reclutamiento anuncia un "Sistema de Revenue
-              Management de cuarta generación" y les promete más ingresos a los
-              dueños. Su vicepresidente de administración para terceros es
-              explícito sobre lo que se vende: "Administramos las propiedades
-              de terceros exactamente igual que las propiedades que
-              poseemos... Se aplican los mismos modelos de revenue management y
-              de precios".
-            </p>
+      <ol class="move-story" role="list">
+        <li>
+          <div>
+            <h3>Necesita una bodega</h3>
+            <p>Imagínese que es viernes por la noche. Tiene tres páginas abiertas en el celular. Una bodega cierra demasiado temprano. Otra queda al otro extremo de la ciudad. Extra Space tiene una unidad a cinco minutos, le alcanza para pagarla y puede rentarla mes a mes.</p>
+            <p>La reserva. Una preocupación menos.</p>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>02</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">El Letrero</span>
-            <h3>Hacer Desaparecer al Independiente</h3>
-            <blockquote class="chain-quote">
-              "Los clientes no tienen idea de quién es el dueño del sitio."
-              <cite>Spencer Kirk, entonces CEO, cuando el programa era más pequeño</cite>
-            </blockquote>
-            <p>
-              La tienda administrada se rotula con la marca de Extra Space. Ni
-              usted ni el agente del centro de llamadas que le cotiza la tarifa
-              saben quién es el dueño. Desde la calle, un negocio independiente
-              desapareció. Por dentro, ya nada de su tarifa se decide
-              localmente.
-            </p>
+          <img class="unit-art" src="/img/lockup-640.webp" width="640" height="512" alt="" loading="lazy">
+        </li>
+        <li>
+          <div>
+            <h3>Se le va el sábado entero</h3>
+            <p>Su amigo agarra la cómoda de un lado y usted del otro. Para cuando guardan la última caja, ponen el candado y devuelven el camión, ya casi es de noche.</p>
+            <p>De camino a casa los dos dicen lo mismo. <em>Menos mal que ya salimos de eso.</em></p>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>03</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">Los Datos</span>
-            <h3>Alimentar la Máquina</h3>
-            <blockquote class="chain-quote">
-              "...sofisticación de datos y escala con poca inversión de capital."
-              <cite>informe anual 2025, sobre lo que la plataforma les aporta</cite>
-            </blockquote>
-            <p>
-              Cada tienda administrada vierte sus rentas, salidas y pagos en el
-              mismo conjunto de datos que reajusta el precio de {{fact.unitsMillions}} millones de
-              unidades cada noche. Más tiendas hacen más preciso al algoritmo.
-              Un algoritmo más preciso extrae más de cada tienda, incluida en
-              la que usted está parado.
-            </p>
+          <div class="moving-list" aria-hidden="true">
+            <b>Sábado</b>
+            <span>Recoger el camión</span>
+            <span>Sacar los cajones</span>
+            <span>Devolver las llaves</span>
+            <span>Invitar a cenar a mi amigo</span>
           </div>
-        </div>
-
-        <div class="chain-stage">
-          <div class="chain-marker" aria-hidden="true"><span>04</span></div>
-          <div class="chain-body">
-            <span class="chain-kicker">La Salida</span>
-            <h3>Cerrar el Círculo</h3>
-            <blockquote class="chain-quote">
-              "...una posible cartera de adquisiciones futuras."
-              <cite>informe anual 2025, describiendo las tiendas administradas</cite>
-            </blockquote>
-            <p>
-              Extra Space reportó {{fact.managementFeesMillions}} millones en comisiones de administración
-              y otros ingresos en 2025, y les presta dinero a los dueños ({{fact.bridgeLoansBillions}} mil millones en
-              préstamos puente vigentes). Dueños que se unieron para competir
-              mejor muchas veces terminan vendiéndole a la empresa que ya opera
-              su tienda. <strong>Consolidación sin adquisición.</strong>
-            </p>
+        </li>
+        <li>
+          <div>
+            <h3>Llega una postal por correo</h3>
+            <p>Tres meses después, casi la tira con la publicidad. Es un aviso de aumento. La misma puerta, el mismo candado, la misma cómoda. Ahora hay que ver de dónde sacar más dinero para la renta.</p>
+            <p><strong>Aquel sábado que le costó tanto esfuerzo ahora juega a favor de Extra Space.</strong></p>
+            <p>El <a href="about.html#story">fundador de este sitio cuenta que recibió una postal</a> a los 90 días. Las cifras de este ejemplo corresponden a otro caso, el de una clienta de Harlem.</p>
           </div>
-        </div>
-
-        <div class="chain-return">
-          <span class="chain-return-arrow" aria-hidden="true">&#8634;</span>
-          Cada tienda que el círculo absorbe hace más fuerte el discurso para
-          el siguiente dueño: más datos, precios más afilados, un competidor
-          menos.
-        </div>
-      </div>
-
-      <div class="monopoly-note">
-        <h4>En Lo Que Usted Se Está Metiendo</h4>
-        <p>
-          Cuando busca almacenamiento, muchas veces no está eligiendo entre
-          competidores. Está eligiendo entre puertas cuyo precio lo fija el
-          mismo algoritmo nocturno, con los mismos datos compartidos. Elija la
-          que elija, el mismo sistema le cotiza la tarifa de entrada, y el
-          mismo sistema se la sube después. Así que la pregunta que importa no
-          es quién es el dueño del edificio. Es <strong>quién fija el
-          precio</strong>. Hágala antes de firmar: ¿quién administra esta
-          instalación y quién decide mis aumentos? Si la respuesta es Extra
-          Space, el "competidor" de la otra cuadra puede no serlo.
-        </p>
-        <p class="section-source">
-          Fuentes:
-          <a href="{{cite.managementPlus}}" class="source-link" target="_blank" rel="noopener">Extra Space, "Why ManagementPlus" (página de reclutamiento, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.managementBenefits}}" class="source-link" target="_blank" rel="noopener">Extra Space, beneficios de la administración para terceros (cita del VP, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (comisiones, datos, préstamos puente, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.kirkInterview}}" class="source-link" target="_blank" rel="noopener">entrevista de Inside Self-Storage con Spencer Kirk (en inglés) &rarr;</a>
-        </p>
-      </div>
-
-      <div class="section-aside">
-        <h4>Los Reguladores Ya Empezaron a Preguntar por Esto</h4>
-        <p>
-          En 2024, el Departamento de Justicia de EE. UU. demandó a RealPage,
-          cuyo software permitía que arrendadores de apartamentos que competían
-          entre sí compartieran datos confidenciales y fijaran rentas a través
-          de un mismo algoritmo. La teoría del gobierno fue directa: precios
-          que parecen competir pero salen de un mismo sistema no son precios
-          en competencia. RealPage llegó a un acuerdo, y el 19 de mayo de 2026
-          el tribunal dictó una sentencia final que le prohíbe a su software
-          usar datos no públicos de competidores para fijar rentas, bajo la
-          supervisión de un monitor designado por el tribunal.
-        </p>
-        <p>
-          Aunque no se puede hacer una comparación directa, ya que Extra Space
-          no le vende software de precios a rivales, aquí hay un paralelo.
-          Ellos operan las tiendas ellos mismos, algo que la ley puede tratar
-          de otra manera, pero el resultado es el mismo. El arreglo que el DOJ
-          pasó años desenterrando de la conducta de RealPage, un solo
-          algoritmo, alimentado con datos compartidos, fijando los precios de
-          miles de propiedades que "compiten", es el arreglo que Extra Space
-          describe abiertamente en su propia página de reclutamiento. Así que
-          la misma pregunta aplica aquí palabra por palabra: <strong>cuando un
-          solo algoritmo fija los precios de miles de ubicaciones que
-          "compiten", ¿el número que le cotizan es siquiera un precio de
-          mercado?</strong> Nueva York ya empezó a tratar la respuesta como
-          algo que se le debe. Una
-          ley estatal vigente desde noviembre de 2025 exige que las empresas
-          que fijan precios con algoritmos que usan datos personales lo
-          revelen, junto al precio, en mayúsculas.
-        </p>
-        <p class="section-source">
-          Fuentes:
-          <a href="{{cite.realPage}}" class="source-link" target="_blank" rel="noopener">DOJ, U.S. v. RealPage — acuerdo de consentimiento y sentencia final (dictada en mayo de 2026, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.nyPricingLaw}}" class="source-link" target="_blank" rel="noopener">Ley General de Comercio de N.Y. &sect; 349-a (divulgación de precios algorítmicos, en inglés) &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SECCIÓN 5: EL MONOPOLIO ─── -->
-  <section id="monopoly" class="section">
-    <div class="container">
-      <span class="section-label">Control del Mercado</span>
-      <h2>Comprar la Competencia, Controlar el Precio</h2>
-      <p class="section-intro">
-        La plataforma es la manera en que los "competidores" terminan
-        corriendo sobre los precios de Extra Space. Esta es la otra mitad: lo
-        que la plataforma no absorbió, lo compraron. Tras años de
-        adquisiciones, Extra Space se ha convertido en el operador de
-        autoalmacenamiento más grande del país. En muchos vecindarios, son
-        dueños o administran tantas de las opciones cercanas que la
-        competencia real es difícil de encontrar.
-      </p>
-
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-number">{{fact.stores}}</div>
-          <div class="stat-label">Tiendas en {{fact.states}} estados y D.C. ({{date.storeReport.abbr}})</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.lifeStorageBillions}}B</div>
-          <div class="stat-label">Fusión con Life Storage (2023)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.nycLocations}}</div>
-          <div class="stat-label">Ubicaciones en NYC &mdash; más quejas ante el Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) que cualquier otro operador de almacenamiento</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">{{fact.managedStores}}</div>
-          <div class="stat-label">Tiendas administradas para terceros</div>
-        </div>
-      </div>
-
-      <div>
-        <h3>La Línea de Tiempo de las Adquisiciones</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-year">2005</div>
-            <div class="timeline-text">
-              <strong>Adquirió Storage USA.</strong> El cuarto operador más
-              grande de entonces &mdash; 458 propiedades &mdash; absorbido en
-              una operación de $2.3 mil millones, la mayor de la industria
-              hasta ese momento.
+          <figure>
+            <div class="rate-postcard">
+              <strong>Renta mensual</strong>
+              <div class="price-pair">
+                <p>Al entrar <b>{{fact.nycOriginalRent}}</b></p>
+                <p>En el primer año <b>{{fact.nycIncreasedRent}}</b></p>
+              </div>
+              <p>{{fact.nycMonthlyDifference}} más cada mes</p>
             </div>
+            <figcaption>Ilustración del caso de Harlem · <a href="{{cite.nycComplaint}}#page=17">Demanda de la ciudad de Nueva York, párrafo 57 (PDF)</a></figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <h3>Vuelve a consultar el precio</h3>
+            <p>La oferta en línea sigue siendo buena. ¿Se la respetarán si ya tiene sus cosas adentro?</p>
+            <p data-reader-account>Roman cuenta que le dijeron que los precios en línea eran distintos de los de la oficina. «Pero la única razón por la que fui a esa oficina fue el anuncio que vi en línea».</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2015</div>
-            <div class="timeline-text">
-              <strong>Adquirió SmartStop Self Storage.</strong> Una operación
-              de $1.4 mil millones que sumó 122 tiendas propias al portafolio.
+          <figure data-reader-account>
+            <div class="price-pair price-check">
+              <p>Factura de Roman <b>$308</b></p>
+              <p>Precio en línea <b>$202</b></p>
             </div>
+            <figcaption>Rentas mensuales de dos unidades del mismo tamaño, según <a href="stories.html#story-003">el relato de Roman</a>.</figcaption>
+          </figure>
+        </li>
+        <li id="moving-costs">
+          <div>
+            <h3>«Lo pago solo por este mes»</h3>
+            <p>Supongamos que en otra bodega se ahorra $50 al mes. Si entre el camión, la ayuda y los cargos de apertura gasta $300, necesita seis meses a ese precio para recuperar lo que gastó.</p>
+            <p>Y todavía le toca preguntarle a su amigo qué va a hacer el sábado.</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2023</div>
-            <div class="timeline-text">
-              <strong>Se fusionó con Life Storage.</strong> Una operación de
-              unos {{fact.lifeStorageBillions}} mil millones que los convirtió en el operador de
-              autoalmacenamiento más grande del país, con más de 3,500
-              ubicaciones combinadas.
+          <div class="moving-costs comparison" role="group" aria-labelledby="break-even" hidden>
+            <h4 id="break-even">¿Cuándo recuperaría lo que gastó?</h4>
+            <div class="rates">
+              <label>Costo de mudarse ($)
+                <input id="move-cost" inputmode="decimal" value="300">
+              </label>
+              <label>Ahorro mensual ($)
+                <input id="move-savings" inputmode="decimal" value="50">
+              </label>
             </div>
+            <output for="move-cost move-savings" aria-live="polite"></output>
+            <p>Pruebe con sus cifras. El cálculo supone que ambas rentas se mantienen.</p>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2025</div>
-            <div class="timeline-text">
-              <strong>{{fact.acquisitions2025}} tiendas más adquiridas.</strong> {{fact.acquisitionCost2025Millions}} millones
-              gastados, más cientos de millones adicionales en empresas
-              conjuntas.
-            </div>
+        </li>
+        <li>
+          <div>
+            <h3>¿Y si ya no puede pagar?</h3>
+            <p>Si se atrasa, se pueden acumular los recargos. Y si le bloquean el acceso, ¿cómo va a sacar sus cosas para dejar de pagar la renta?</p>
+            <p data-reader-account>Tanya cuenta que, tras perder su casa, ella y su hijo vieron cómo la renta se duplicó hasta llegar a $400. Dice que le negaron el acceso, le cobraron recargos por atraso y por gravámenes, y en julio de 2026 subastaron sus pertenencias.</p>
+            <a class="source-link" href="index.html#action">Vea qué documentos guardar y dónde presentar una queja →</a>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2026</div>
-            <div class="timeline-text">
-              <strong>{{fact.acquisitions2026}} tiendas más hasta septiembre.</strong> {{fact.acquisitionCost2026Millions}} millones
-              gastados, incluida la compra de la participación de un socio en
-              una empresa conjunta. Siguen comprando.
-            </div>
-          </div>
-        </div>
+          <figure class="excerpt" data-reader-account>
+            <blockquote>«Me retrasaba todos los meses, así que nunca pude entrar a recuperar nada».</blockquote>
+            <figcaption><a href="stories.html#story-002">El relato de Tanya</a> · Nueva Jersey</figcaption>
+          </figure>
+        </li>
+      </ol>
 
-        <div class="monopoly-note">
-          <h4>Por Qué Esto Le Afecta</h4>
-          <p>
-            Cuando Extra Space le sube la tarifa, lo primero que piensa es en
-            buscar otras opciones. Pero en muchos vecindarios, la instalación
-            "competidora" de la otra cuadra también es de Extra Space, a veces
-            bajo otra de sus marcas, como Life Storage o Storage Express. Puede
-            que tenga opciones, puede que no. El problema es que no lo sabrá hasta que ya
-            se mudó y empiezan los aumentos. Y también funciona al revés:
-            donde el letrero dice Extra Space, el edificio muchas veces
-            pertenece a un dueño independiente que les entregó el control de
-            los precios, exactamente como mostró el capítulo anterior.
-          </p>
-          <p>
-            Detrás de la única marca hay en realidad tres tipos de tiendas.
-            Según el informe trimestral de la empresa a {{date.storeReport.month}}, de
-            sus {{fact.stores}} ubicaciones, <strong>{{fact.ownedStores}} son propiedad total
-            de Extra Space</strong>, <strong>{{fact.jointVentures}} están en empresas
-            conjuntas</strong> donde comparte la propiedad con socios
-            inversionistas ({{fact.consolidated}} consolidadas, {{fact.unconsolidated}} no consolidadas) y
-            <strong>{{fact.managedStores}} pertenecen a dueños independientes</strong> que le
-            pagan a Extra Space por operarlas. Desde el letrero no se
-            distingue cuál es cuál, y para su tarifa no hay diferencia: la
-            misma plataforma les fija el precio a todas. Lo que muestra el
-            desglose es el alcance. Casi la mitad de los edificios que llevan
-            el nombre ni siquiera son de ellos, y el poder de fijar precios
-            llega a todos.
-          </p>
-          <p>
-            Extra Space Storage es un fideicomiso de inversión en bienes raíces
-            que cotiza en bolsa (NYSE: EXR). Su incentivo principal es generar
-            rendimientos para sus accionistas, no darle a usted un trato justo
-            en almacenamiento. Cada aumento de tarifa aparece como crecimiento
-            de ingresos en sus reportes trimestrales. Su aumento de renta es el
-            desempeño de la acción de ellos.
-          </p>
-        </div>
+      <div class="playbook">
+        <h3>Cómo funciona la tarifa gancho</h3>
+        <p>La ciudad de Nueva York <a href="{{cite.nycPress}}">acusó a Extra Space de atraer clientes con tarifas gancho</a>. La empresa <a href="#response">rechazó las acusaciones</a>. El orden de los hechos importa.</p>
 
-        <p class="section-source">
-          Fuentes:
-          <a href="{{cite.storageUSA}}" class="source-link" target="_blank" rel="noopener">adquisición de Storage USA, presentación ante la SEC (2005, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.smartStop}}" class="source-link" target="_blank" rel="noopener">cierre de la adquisición de SmartStop, presentación ante la SEC (2015, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.lifeStorage}}" class="source-link" target="_blank" rel="noopener">cierre de la fusión con Life Storage (2023, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.results2025}}" class="source-link" target="_blank" rel="noopener">resultados de cierre de 2025 (portafolio y adquisiciones, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.resultsQ32026}}" class="source-link" target="_blank" rel="noopener">resultados del Q3 2026 (adquisiciones de 2026, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas propias / conjuntas / administradas, en inglés) &rarr;</a>
-          &middot;
-          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC (ubicaciones en NYC, en inglés) &rarr;</a>
-        </p>
+        <ol class="playbook-steps" role="list">
+          <li>
+            <h4>Atraer clientes con un precio bajo</h4>
+            <p>Imagine dos bodegas idénticas, una frente a la otra. Una cuesta $20 menos al mes. Si se mantienen los precios, se ahorra $240 al año. <strong>¿Cuál rentaría?</strong></p>
+          </li>
+          <li>
+            <h4>Aprovechar lo que cuesta mudarse</h4>
+            <p>Ya guardó sus muebles. La bodega de enfrente anuncia una oferta y ahora cuesta $20 menos al mes que la suya. <strong>¿Volvería a rentar un camión y a cargar todo para ahorrarse esos mismos $20?</strong></p>
+          </li>
+          <li>
+            <h4>Subir la renta con sus cosas adentro</h4>
+            <p>Según <a href="{{cite.nycComplaint}}#page=17">la demanda de la ciudad</a>, la renta de una clienta de Harlem pasó <strong>de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en el primer año</strong>. Son {{fact.nycMonthlyDifference}} más cada mes. Extra Space llama a este tipo de ajuste <a href="#algorithm">aumento de renta a clientes actuales</a> o ECRI, por sus siglas en inglés.</p>
+          </li>
+          <li>
+            <h4>Contar con que se quede «un mes más»</h4>
+            <p>Suponga que encuentra otra bodega por $50 menos al mes. Con esfuerzo, consigue los $50 extra para quedarse. Pero de aquí al sábado no hay manera de juntar <a href="#moving-costs">$300 para la mudanza</a>.</p>
+            <p><strong>Seis meses después, ya pagó $300 de más. La cómoda sigue en el mismo sitio.</strong></p>
+            <p class="section-source">«Cada mes llevamos la cuenta de cuántos clientes se van a raíz del aumento». <a href="{{cite.earningsQ12025}}">Joe Margolis, director ejecutivo, 2025</a></p>
+          </li>
+        </ol>
+
+        <div class="lease-note">
+          <div>
+            <h4>La clave está en el contrato de mes a mes</h4>
+            <p>Al oír «mes a mes», usted piensa que podrá irse cuando quiera. Extra Space les dice a sus inversionistas que, por lo general, a los clientes actuales les sube la renta al menos una vez al año.</p>
+          </div>
+          <figure>
+            <blockquote>«…principalmente con contratos de mes a mes, lo que da flexibilidad para subir las rentas con el tiempo, según lo permitan las condiciones del mercado».</blockquote>
+            <figcaption><a href="{{cite.annualReport2025}}">Extra Space Storage · Informe anual de 2025</a></figcaption>
+          </figure>
+        </div>
+        <p class="section-source">Las citas de la empresa se traducen del inglés.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─── SECCIÓN 6: SU VERSIÓN ─── -->
-  <section id="response" class="section band-alt">
+  <section id="insurance" class="section chapter band-alt">
     <div class="container">
-      <h2>Lo Que Extra Space Ha Dicho</h2>
-      <p class="section-intro">Las citas se traducen del inglés.</p>
-
-      <div class="response-grid">
-        <div class="response-card">
-          <blockquote>
-            "No estamos de acuerdo con las afirmaciones que se hacen. Confiamos
-            en que operamos plenamente dentro de los límites de la ley y
-            seguimos comprometidos a continuar haciéndolo."
-          </blockquote>
-          <p class="response-context">
-            Declaración a KSL News sobre la demanda del Departamento de
-            Protección al Consumidor y al Trabajador de la Ciudad de Nueva York
-            (DCWP), febrero de
-            2026. La empresa también señaló que las {{fact.nycComplaints}} quejas provenían de
-            propiedades que han atendido a más de {{fact.nycCustomers}} clientes.
-          </p>
-          <a href="{{cite.ksl}}" class="source-link" target="_blank" rel="noopener">Fuente: KSL.com (en inglés) &rarr;</a>
+      <span class="section-label">Capítulo 2 · El plan de protección</span>
+      <h2>¿Quién recibe el dinero de mi seguro?</h2>
+      <p class="section-intro">Si compró el seguro en la oficina, busque el cargo en la factura. Puede que no reconozca el nombre de la aseguradora. Siga el recorrido del dinero y volverá a Extra Space.</p>
+      <ol class="money-loop" role="list">
+        <li>
+          <span class="loop-kicker">Su factura</span>
+          Junto con la renta paga una prima de seguro para cubrir las pertenencias que guarda en la bodega.
+        </li>
+        <li>
+          <span class="loop-kicker">La aseguradora</span>
+          Una aseguradora externa emite la póliza. Le paga casi el mismo importe a una filial de Extra Space para que asuma el riesgo.
+        </li>
+        <li>
+          <span class="loop-kicker">Extra Space</span>
+          La filial asume el riesgo de las pérdidas que cubre la póliza. A este acuerdo se le llama reaseguro.
+        </li>
+      </ol>
+      <div class="chapter-columns">
+        <div>
+          <h3>¿Y si el agua arruina la cómoda?</h3>
+          <p>Pida por escrito los límites, el deducible y las exclusiones. ¿Cubriría la póliza una gotera en el techo? ¿Y el moho o los roedores? Revise también si su seguro de inquilino o de propietario cubre lo que guarda en una bodega.</p>
+          <p>Según la <a href="{{cite.nycComplaint}}#page=10">demanda de la ciudad de Nueva York (PDF)</a>, un cliente contó que las ratas arruinaron los aparatos electrónicos que pensaba vender, además de la ropa y los juguetes de sus hijos. Calculó que perdió al menos {{fact.nycDamage}}.</p>
         </div>
-
-        <div class="response-card">
-          <blockquote>
-            "Nuestros clientes web quieren y responden a una tarifa
-            inicialmente con descuento, y les ofreceremos a los clientes lo que
-            quieren siempre que se divulgue plenamente que puede cambiar previo
-            aviso."
-          </blockquote>
-          <p class="response-context">
-            El director ejecutivo Joe Margolis, defendiendo el modelo de
-            precios promocionales de la empresa. Ha afirmado que las
-            divulgaciones de Extra Space cumplen con los requisitos de fuente y
-            color de la ley SB709 de California.
-          </p>
-          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
-        </div>
-
-        <div class="response-card">
-          <blockquote>
-            "[Estamos] al tanto de la queja y realizando activamente una
-            revisión interna integral para evaluar con precisión las
-            afirmaciones mencionadas en la queja."
-          </blockquote>
-          <p class="response-context">
-            Declaración de la empresa tras la presentación de la demanda del
-            DCWP de NYC, febrero de 2026.
-          </p>
-          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
-        </div>
+        <figure class="excerpt">
+          <span class="recourse-label">Reaseguro de inquilinos · 2025</span>
+          <p><strong>{{fact.insuranceNetMillions}} millones</strong> de ingreso operativo neto sobre {{fact.insurancePremiumsMillions}} millones en ingresos. Quedaron unos {{fact.insuranceMargin}} centavos de cada dólar después de los gastos operativos de esa división.</p>
+          <figcaption><a href="{{cite.annualReport2025}}">Informe anual de Extra Space de 2025</a> · Resultados por división</figcaption>
+        </figure>
       </div>
-
-      <div class="response-rebuttal">
-        <h4>El Problema con Eso</h4>
-        <p>
-          Extra Space dice que los clientes "quieren" tarifas introductorias
-          con descuento y que los cambios se "divulgan plenamente". Pero la
-          queja del DCWP de NYC alega lo contrario: que los aumentos se
-          hicieron sin el aviso debido, que "no tienen correlación con ninguna
-          condición de mercado ni costo", y que a los clientes los amenazaron
-          con subastar su propiedad cuando reclamaron. La empresa presenta {{fact.nycComplaints}}
-          quejas entre {{fact.nycCustomers}} clientes como una proporción baja. Pero esas son
-          solo las personas que presentaron una queja formal ante una sola
-          agencia municipal, y el mismo patrón aparece dondequiera que se
-          recopilan quejas: más de {{fact.bbbComplaints}} ante el Better Business Bureau en tres
-          años, más quejas ante el DCWP que cualquier otro proveedor de
-          autoalmacenamiento en la ciudad de Nueva York y varias demandas
-          colectivas. En {{date.settled.month}}, el DCWP y Extra Space llegaron a un
-          acuerdo de {{fact.settlementMillions}} millones ({{fact.restitutionMillions}} millón en restitución, {{fact.penalties}} en
-          sanciones) sin admisión de responsabilidad.
-        </p>
-      </div>
-
     </div>
   </section>
 
-  <section id="machine" class="section">
+  <section id="algorithm" class="section chapter">
     <div class="container">
-      <span class="section-label">Conclusión</span>
-      <h2>La Máquina Completa, de Principio a Fin</h2>
-      <p class="section-intro">
-        Ponga las respuestas de la empresa junto a todo lo anterior y la forma
-        es difícil de ignorar. Cinco mecanismos, cada uno construido para que
-        el siguiente golpee más fuerte.
-      </p>
-
-      <div class="machine-grid">
-        <div class="machine-step">
-          <span class="machine-num">01</span>
-          <h3>El Contrato</h3>
-          <p>El mes a mes existe, en palabras de la propia empresa a sus inversionistas, para dar "flexibilidad para aumentar las tarifas de renta".</p>
+      <span class="section-label">Capítulo 3 · El algoritmo de precios</span>
+      <h2>¿Cómo deciden cuánto me van a subir la renta?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>Llama a la oficina por el aumento. El gerente le dice que el precio refleja el mercado. Entonces, ¿por qué en la página web todavía aparece un precio más bajo?</p>
+          <p><strong>Conviene preguntar por dos precios.</strong> En línea tal vez vea una oferta inicial. Joe Margolis, director ejecutivo, <a href="{{cite.earningsQ12025}}">explicó a los inversionistas</a> que, con los aumentos a clientes actuales, la empresa busca acercar la renta con descuento a la tarifa regular. También lleva la cuenta de cuántos clientes se van después de cada aumento.</p>
+          <p>Pregunte cuánto dura la oferta en línea y qué tarifa le cobrarán después. Guarde el anuncio y el aviso de aumento con las fechas a la vista.</p>
         </div>
-        <div class="machine-step">
-          <span class="machine-num">02</span>
-          <h3>El Extra</h3>
-          <p>Un "plan de protección" vendido en el mismo mostrador devuelve a la empresa unos {{fact.insuranceMargin}} centavos de cada dólar de prima.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">03</span>
-          <h3>La Escalera</h3>
-          <p>Un programa calendarizado con su propio acrónimo, ECRI, empuja su tarifa con descuento hacia la tarifa de calle mientras un tablero mensual mide cuánto absorbe usted.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">04</span>
-          <h3>El Algoritmo</h3>
-          <p>Un solo algoritmo nocturno fija el precio de cada puerta, incluidas {{fact.managedStores}} tiendas "independientes" que operan bajo el nombre de otros.</p>
-        </div>
-        <div class="machine-step">
-          <span class="machine-num">05</span>
-          <h3>El Mapa</h3>
-          <p>En muchos vecindarios, años de adquisiciones compraron la competencia que quedaba.</p>
-        </div>
+        <figure class="excerpt">
+          <blockquote>«Tenemos varios algoritmos propios que desarrollamos con nuestra extensa base de datos y que cada noche fijan el precio de cada tipo de unidad en cada edificio».</blockquote>
+          <figcaption>Joe Margolis, director ejecutivo · <a href="{{cite.earningsQ12026}}">Resultados del primer trimestre de 2026</a></figcaption>
+        </figure>
       </div>
-
-      <p class="machine-verdict">
-        Ninguna de estas piezas funciona sola. Cada una existe para que la
-        siguiente golpee más fuerte. Esa es la máquina: funciona con personas
-        que no la ven venir, y le pone precio a su bodega según lo que usted
-        tolere, no según lo que cuesta el espacio.
-      </p>
+      <details>
+        <summary>Qué hace el programa y qué queda por saber</summary>
+        <p>En un <a href="{{cite.pricingPaper}}">artículo de 2009</a>, el equipo de Extra Space explicó cómo ajustaba los descuentos para aumentar los ingresos y mantener las unidades ocupadas. En 2026, Margolis describió cómo se fijan los precios de {{fact.unitsMillions}} millones de unidades cada noche y cómo los especialistas en datos revisan los resultados.</p>
+        <p>Habló por separado de <a href="{{cite.earningsQ22025}}">cómo reaccionaron los clientes actuales a los aumentos</a>. Esas declaraciones no explican cómo se calculó su aumento en particular ni cuándo le llegará el siguiente.</p>
+        <p>La <a href="{{cite.nyPricingLaw}}">ley de Nueva York</a> exige un aviso cuando un algoritmo usa los datos personales del consumidor para fijarle un precio personalizado. Que se fijen precios cada noche por tipo de unidad no demuestra por sí solo que la empresa haya usado sus datos personales.</p>
+      </details>
     </div>
   </section>
 
-  <section class="page-return band-green">
+  <section id="platform" class="section chapter band-alt">
     <div class="container">
-      <span class="section-label">Siguientes Pasos</span>
-      <h2>Vea las Demandas y Lo Que Usted Puede Hacer</h2>
-      <p class="section-intro">Esta página explica el manual. El inicio tiene las demandas, el registro de quejas y pasos prácticos para defenderse.</p>
+      <span class="section-label">Capítulo 4 · Detrás del letrero</span>
+      <h2>¿Quién administra realmente mi bodega?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>En los documentos figura una empresa local como dueña del edificio. Llama a la oficina y le contesta Extra Space. ¿Cómo se explica?</p>
+          <p>Con <a href="{{cite.managementPlus}}">ManagementPlus</a>, el dueño conserva el edificio y contrata a Extra Space para administrarlo. Extra Space se encarga de la publicidad, contesta las llamadas y fija los precios. Al {{date.storeReport}}, administraba <a href="{{cite.filingQ32026}}">{{fact.managedStores}} bodegas de terceros</a>.</p>
+          <p><strong>Antes de llevarse todo al otro lado de la ciudad, haga dos preguntas.</strong> ¿Quién administra la bodega? ¿Quién decide los aumentos de renta?</p>
+        </div>
+        <figure class="excerpt">
+          <blockquote>«Administramos las propiedades de terceros exactamente igual que las nuestras».</blockquote>
+          <figcaption>Eric Bishop-Berry, vicepresidente de administración de propiedades de terceros · <a href="{{cite.managementBenefits}}">La oferta de Extra Space a los dueños</a></figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Qué gana Extra Space al administrar edificios ajenos</summary>
+        <p>En una <a href="{{cite.kirkInterview}}">entrevista con Inside Self-Storage</a>, Spencer Kirk, entonces director ejecutivo, explicó que las bodegas administradas por la empresa llevaban el letrero de Extra Space y que ni siquiera el personal del centro de llamadas sabía quién era dueño de cada local.</p>
+        <p>El <a href="{{cite.annualReport2025}}">informe anual de 2025</a> menciona los honorarios de administración, el acceso a más datos y la posibilidad de comprar las bodegas más adelante. Ese año, Extra Space reportó {{fact.managementFeesMillions}} millones en honorarios de administración y otros ingresos. Al cierre del año tenía unos {{fact.bridgeLoansBillions}} mil millones en préstamos puente por cobrar.</p>
+        <p>En el sector de alquiler de apartamentos también se ha investigado el uso de sistemas compartidos para fijar precios. En el <a href="{{cite.realPage}}">caso del Departamento de Justicia contra RealPage</a>, los dueños usaban un programa de un proveedor externo. Extra Space administra las bodegas directamente. En ese caso no se emitió ningún fallo sobre Extra Space.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="monopoly" class="section chapter">
+    <div class="container">
+      <span class="section-label">Capítulo 5 · Buscar otras opciones</span>
+      <h2>¿Por qué se parecen tanto las ofertas?</h2>
+      <div class="chapter-columns">
+        <div>
+          <p>En el mapa aparecen tres bodegas. Tres direcciones, tres números de teléfono. ¿Con cuántas empresas distintas estaría negociando?</p>
+          <p>Extra Space puede comprar un edificio, tener una participación en él o administrarlo para otra persona. Su <a href="{{cite.filingQ32026}}">informe de septiembre de 2026</a> registra {{fact.stores}} bodegas en {{fact.states}} estados y Washington D. C.</p>
+          <p>Las cifras nacionales no le dicen quién administra la bodega de su cuadra. Al comparar precios, anote junto a cada dirección quién administra el local y por cuánto tiempo le garantizan esa tarifa.</p>
+        </div>
+        <figure class="neighborhood">
+          <img src="/img/storage-map.svg" width="520" height="240" alt="" loading="lazy">
+          <figcaption>
+            <strong>Barrio ficticio · Una empresa administra las tres bodegas</strong>
+            <ol>
+              <li>Extra Space es la única dueña <b>{{fact.ownedStores}} en el país</b></li>
+              <li>Comparte la propiedad con socios <b>{{fact.jointVentures}} en el país</b></li>
+              <li>La administra para otro dueño <b>{{fact.managedStores}} en el país</b></li>
+            </ol>
+          </figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Cómo creció la empresa, de Storage USA a Life Storage</summary>
+        <ul>
+          <li><a href="{{cite.storageUSA}}">2005 · Storage USA</a> administraba 458 propiedades cuando Extra Space y un socio acordaron comprarla.</li>
+          <li><a href="{{cite.smartStop}}">2015 · SmartStop</a> aportó 122 bodegas propias y 43 administradas para terceros.</li>
+          <li><a href="{{cite.lifeStorage}}">2023 · Life Storage</a> se fusionó con Extra Space en una <a href="{{cite.companyHistory}}">operación de {{fact.lifeStorageBillions}} mil millones</a>. La compañía resultante administraba más de 3,500 bodegas bajo los nombres Extra Space, Life Storage y Storage Express.</li>
+          <li>En <a href="{{cite.results2025}}">2025</a> compró {{fact.acquisitions2025}} bodegas por {{fact.acquisitionCost2025Millions}} millones.</li>
+          <li><a href="{{cite.resultsQ32026}}">Hasta septiembre de 2026</a>, compró {{fact.acquisitions2026}} bodegas y la participación de un socio en una empresa conjunta por un total de {{fact.acquisitionCost2026Millions}} millones.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="response" class="section chapter band-alt">
+    <div class="container">
+      <span class="section-label">Capítulo 6 · La respuesta de la empresa</span>
+      <h2>¿Qué dice Extra Space?</h2>
+      <div class="chapter-columns">
+        <div>
+          <h3>Sobre las ofertas iniciales</h3>
+          <p>Según Joe Margolis, director ejecutivo, a los clientes les gusta el descuento en línea. En <a href="{{cite.modernStorage}}">Modern Storage Media</a> dijo que la empresa lo ofrece «siempre que se informe claramente que la tarifa puede cambiar previo aviso».</p>
+          <p>Para quien ya reservó el camión, la pregunta es más concreta. <strong>¿Cuántas mensualidades voy a pagar al precio que veo hoy?</strong></p>
+        </div>
+        <figure class="excerpt">
+          <blockquote>«Estamos seguros de que operamos plenamente dentro de los límites de la ley y seguimos comprometidos a hacerlo».</blockquote>
+          <figcaption>Respuesta de Extra Space a la demanda de Nueva York · <a href="{{cite.ksl}}">KSL, febrero de 2026</a></figcaption>
+        </figure>
+      </div>
+      <h3>¿Qué pasó en la ciudad de Nueva York?</h3>
+      <p>La <a href="{{cite.nycPress}}">ciudad alegó que la empresa usaba tarifas gancho</a>, no avisaba con suficiente antelación de los aumentos y amenazaba con subastar las pertenencias de quienes cuestionaban los cargos. Extra Space rechazó las acusaciones y señaló que las {{fact.nycComplaints}} quejas provenían de establecimientos que habían atendido a más de {{fact.nycCustomers}} clientes.</p>
+      <p>El {{date.settled}}, las partes <a href="{{cite.nycSettlementNews}}">llegaron a un acuerdo por {{fact.settlementMillions}} millones</a> sin que la empresa admitiera responsabilidad. El acuerdo destina {{fact.restitutionMillions}} millón a los clientes, impone {{fact.penalties}} en multas y exige que se les avise con suficiente antelación antes de subirles la renta.</p>
+      <a class="source-link" href="{{cite.nycSettlement}}">Consulte los requisitos del fondo de Nueva York ↗</a>
+    </div>
+  </section>
+
+  <section id="machine" class="page-return band-green">
+    <div class="container">
+      <h2>¿Se acuerda de aquel sábado?</h2>
+      <p class="section-intro">El camión. Los cajones que tuvo que sacar de la cómoda. El amigo que le dedicó el día entero. Cada vez que sube la renta, le toca decidir si vale la pena volver a pasar por todo eso.</p>
+      <p>Extra Space lleva la cuenta de cuántos clientes se van después de un aumento. Lo que esa cifra no dice es cuántos se quedaron porque no tenían con qué pagar otra mudanza.</p>
+      <p><strong>Necesitaba un lugar donde guardar sus cosas. No debería tener que luchar para conservarlas.</strong></p>
       <div class="page-return-actions">
-        <a href="index.html#lawsuits" class="cta-btn">Ver las Demandas</a>
-        <a href="index.html#action" class="cta-btn cta-btn--outline">Tomar Acción</a>
+        <a href="index.html#calculator" class="cta-btn cta-btn--outline calc-prompt">Calcular mi aumento</a>
+        <a href="stories.html" class="cta-btn cta-btn--outline">Leer las historias</a>
+        <a href="index.html#action" class="cta-btn">Tomar medidas →</a>
       </div>
     </div>
   </section>

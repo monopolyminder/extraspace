@@ -26,14 +26,14 @@
 @media (min-width: 1151px) {
   :lang(es) .hero h1 { font-size: min(6.65vw, 96px); }
 }
-.hero mark {
+:is(.hero, .how-it-works) mark {
   display: inline-block;
   position: relative;
   color: var(--ink);
   background: none;
   isolation: isolate;
 }
-.hero mark::before {
+:is(.hero, .how-it-works) mark::before {
   content: '';
   position: absolute;
   inset: .01em -.2em -.055em -.16em;
@@ -41,7 +41,7 @@
   transform: rotate(-1.35deg);
   z-index: -1;
 }
-:is([data-theme=dark], :root:has(#themeDark:checked)) .hero mark::before {
+:is([data-theme=dark], :root:has(#themeDark:checked)) :is(.hero, .how-it-works) mark::before {
   inset-block: -.055em -.08em;
   transform: none;
 }

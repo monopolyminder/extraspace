@@ -35,19 +35,19 @@ export const PAGES = [
     priority: { en: 0.8, es: 0.7 },
     llms: {
       en: 'How It Works', es: 'Cómo Funciona',
-      summary: "A deep dive on the business model in six chapters — the bait-and-switch playbook (4 steps), the tenant insurance business ({{fact.insurancePremiumsMillions}}M collected / {{fact.insuranceNetMillions}}M retained in 2025), the pricing algorithm (from the 2009 DPDM paper to the CEO's 2026 description of nightly repricing across {{fact.unitsMillions}} million units), \"The Platform Behind the Sign\" (how ManagementPlus turns {{fact.managedStores}} independently owned stores into stores priced by the same system), the acquisition/monopoly timeline, and Extra Space's own public statements with rebuttals.",
+      summary: "A renter’s move, a rent increase and the cost of switching. Six chapters cover month-to-month pricing, tenant reinsurance, how Extra Space tracks move-outs, third-party management, acquisitions and the company’s response to New York City’s allegations.",
     },
     en: {
-      title: "How It Works — Inside the Business Model | ExtraSpaceScam.com",
-      description: "How Extra Space Storage's bait-and-switch playbook, tenant-insurance business, pricing algorithm, third-party management platform, and market consolidation work — with sources and the company's own statements.",
-      socialTitle: "How Extra Space Storage's Model Works",
-      socialDescription: "The bait-and-switch playbook, the tenant-insurance business, the pricing algorithm, market consolidation, and Extra Space's public responses — sourced.",
+      title: "How It Works — The Cost of Moving Twice | ExtraSpaceScam.com",
+      description: "What happens when Extra Space Storage raises your rent? Compare the cost of moving with the savings, and see what the company tells investors about pricing.",
+      socialTitle: "What Would It Cost to Move Twice?",
+      socialDescription: "See how Extra Space Storage sets prices and how long it would take for a cheaper unit to cover your moving costs.",
     },
     es: {
-      title: "Cómo Funciona — Dentro del Modelo de Negocio | ExtraSpaceScam.com",
-      description: "Cómo funcionan el manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la plataforma de administración para terceros y la consolidación de mercado de Extra Space Storage — con fuentes y las declaraciones de la propia empresa.",
-      socialTitle: "Cómo Funciona el Modelo de Extra Space Storage",
-      socialDescription: "El manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la consolidación de mercado y las respuestas públicas de Extra Space — con fuentes.",
+      title: "Cómo funciona — Lo que cuesta otra mudanza | ExtraSpaceScam.com",
+      description: "¿Qué pasa cuando Extra Space Storage sube la renta? Compare lo que cuesta mudarse con el ahorro y lea cómo explica la empresa sus precios a los inversionistas.",
+      socialTitle: "¿Cuánto le costaría volver a mudarse?",
+      socialDescription: "Vea cómo fija sus precios Extra Space Storage y calcule cuánto tardaría en recuperar el costo de mudarse a una bodega más barata.",
     },
   },
   {

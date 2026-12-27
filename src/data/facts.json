@@ -4,6 +4,7 @@
   "nycRentIncrease": "167%",
   "nycOriginalRent": "$120",
   "nycIncreasedRent": "$320",
+  "nycMonthlyDifference": "$200",
   "nycDamage": "$100,000",
   "settled": "2026-07-08",
   "settlementMillions": "$1.7",

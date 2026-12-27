@@ -129,6 +129,42 @@ function initReport() {
   dialog.addEventListener('close', () => host.replaceChildren());
 }
 
+// Both calculators accept a decimal point or comma and do the arithmetic in cents.
+function readCents(input, allowZero = false) {
+  const value = input.value.trim().replace(/^\$\s*/, '').replace(',', '.');
+  const cents = /^\d+(\.\d{0,2})?$/.test(value) ? Math.round(Number(value) * 100) : NaN;
+  const valid = Number.isSafeInteger(cents) && (allowZero || cents > 0);
+  input.setAttribute('aria-invalid', String(!valid));
+  return valid ? cents : NaN;
+}
+
+function initMovingCosts() {
+  const panel = document.querySelector('.moving-costs');
+  if (!panel) return;
+  const result = panel.querySelector('output');
+  const cost = document.getElementById('move-cost');
+  const savings = document.getElementById('move-savings');
+  function calculate() {
+    const upfront = readCents(cost, true);
+    const monthly = readCents(savings);
+    const months = Math.ceil(upfront / monthly);
+    if (!Number.isFinite(months)) {
+      result.textContent = spanish
+        ? 'Ingrese un costo de cero o más y un ahorro mensual mayor que cero.'
+        : 'Enter a moving cost of zero or more and monthly savings above zero.';
+    } else if (months === 0) {
+      result.textContent = spanish ? 'Ahorra desde el primer mes.' : 'You start saving in the first month.';
+    } else {
+      result.textContent = spanish
+        ? `Recupera el costo en ${months} ${months === 1 ? 'mes' : 'meses'}.`
+        : `You break even in ${months} ${months === 1 ? 'month' : 'months'}.`;
+    }
+  }
+  panel.addEventListener('input', calculate);
+  calculate();
+  panel.hidden = false;
+}
+
 function initCalculator() {
   const calculator = document.getElementById('calculator');
   if (!calculator) return;
@@ -144,15 +180,8 @@ function initCalculator() {
     style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1,
   });
 
-  // Do arithmetic in cents. Accept a decimal point or comma in either edition.
-  function readCents(input) {
-    const value = input.value.trim().replace(/^\$\s*/, '').replace(',', '.');
-    const cents = /^\d+(\.\d{0,2})?$/.test(value) ? Math.round(Number(value) * 100) : 0;
-    input.setAttribute('aria-invalid', String(cents <= 0));
-    return cents;
-  }
   function calculate() {
-    const [original, current] = rates.map(readCents);
+    const [original, current] = rates.map(input => readCents(input));
     totals.hidden = !original || !current;
     error.hidden = !totals.hidden;
     if (totals.hidden) return;
@@ -169,3 +198,4 @@ initNavigation();
 initTheme();
 initReport();
 initCalculator();
+initMovingCosts();
