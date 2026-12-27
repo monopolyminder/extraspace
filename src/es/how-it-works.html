@@ -1,30 +1,3 @@
-<!DOCTYPE html>
-<html lang="es" class="no-js">
-<head>
-  <!-- include head-top -->
-  <meta name="description" content="Cómo funcionan el manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la plataforma de administración para terceros y la consolidación de mercado de Extra Space Storage — con fuentes y las declaraciones de la propia empresa.">
-  <meta property="og:title" content="Cómo Funciona el Modelo de Extra Space Storage">
-  <meta property="og:description" content="El manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la consolidación de mercado y las respuestas públicas de Extra Space — con fuentes.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://extraspacescam.com/es/how-it-works.html">
-  <meta property="og:image" content="https://extraspacescam.com/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="It's Not a Storage Unit. It's a Trap. ExtraSpaceScam.com">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cómo Funciona el Modelo de Extra Space Storage">
-  <meta name="twitter:description" content="El manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la consolidación de mercado y las respuestas públicas de Extra Space — con fuentes.">
-  <meta name="twitter:image" content="https://extraspacescam.com/og-image.png">
-  <link rel="canonical" href="https://extraspacescam.com/es/how-it-works.html">
-  <link rel="alternate" hreflang="en" href="https://extraspacescam.com/how-it-works.html">
-  <link rel="alternate" hreflang="es" href="https://extraspacescam.com/es/how-it-works.html">
-  <link rel="alternate" hreflang="x-default" href="https://extraspacescam.com/how-it-works.html">
-  <title>Cómo Funciona — Dentro del Modelo de Negocio | ExtraSpaceScam.com</title>
-  <!-- include head-assets -->
-</head>
-
-<body class="ttpf-ui" id="top">
-
     <nav class="section-rail" id="sectionRail" aria-label="Navegación de secciones">
     <span class="rail-fill" aria-hidden="true"></span>
     <a class="rail-link" href="#model"><span class="rail-label">El Modelo</span><span class="rail-dot" aria-hidden="true"></span></a>
@@ -36,7 +9,7 @@
     <a class="rail-link" href="#machine"><span class="rail-label">La Máquina</span><span class="rail-dot" aria-hidden="true"></span></a>
   </nav>
 
-  <!-- include nav logoHref="index.html" homePrefix="index.html" hiwPrefix="" hiwClass=" nav-dropdown--current" hiwAttr=' aria-current="page"' -->
+  <!-- include nav -->
 
     <header class="page-head page-head--green">
     <div class="container">
@@ -91,7 +64,7 @@
             A los pocos meses, su tarifa empieza a escalar. El Departamento de
             Protección al Consumidor y al Trabajador de la Ciudad de Nueva York
             (DCWP) documentó un caso en el que la renta de un cliente pasó
-            <strong>de $120 a $320 en un solo mes</strong>: un aumento de 167%.
+            <strong>de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en un solo mes</strong>: un aumento de {{fact.nycRentIncrease}}.
             Según la demanda de NYC, estos
             aumentos "no tienen correlación con ninguna condición de mercado ni
             costo". Provienen de un algoritmo de precios cuyo objetivo
@@ -118,7 +91,7 @@
         <h4>El Mes a Mes Es el Punto</h4>
         <p>
           Extra Space le explica el diseño a sus inversionistas, no a usted.
-          Su informe anual 2025 dice que sus aproximadamente 2.4 millones de
+          Su informe anual 2025 dice que sus aproximadamente {{fact.tenantsMillions}} millones de
           inquilinos rentan "principalmente de mes a mes, lo que brinda la
           flexibilidad de aumentar las tarifas de renta con el tiempo según
           lo permitan las condiciones del mercado", y que "los inquilinos
@@ -134,9 +107,9 @@
 
       <p class="section-source">
         Fuentes:
-        <a href="https://www.nyc.gov/site/dca/news/016-26/dcwp-sues-extra-space-bait-and-switch-pricing-vermin-infested-units-junk-fees-other" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC sobre la demanda por gancho y cambio (en inglés) &rarr;</a>
+        <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC sobre la demanda por gancho y cambio (en inglés) &rarr;</a>
         &middot;
-        <a href="https://www.sec.gov/Archives/edgar/data/1289490/000128949026000031/q42025exrannualreport.pdf" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (contratos de mes a mes y aumentos de tarifa, en inglés) &rarr;</a>
+        <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (contratos de mes a mes y aumentos de tarifa, en inglés) &rarr;</a>
       </p>
     </div>
   </section>
@@ -161,7 +134,7 @@
         <div class="loop-step">
           <span class="loop-kicker">El Mostrador</span>
           <p class="loop-text">Usted paga la prima del "plan de protección" junto con su renta.</p>
-          <span class="loop-figure">$352.9M <em>cobrados a inquilinos en 2025</em></span>
+          <span class="loop-figure">{{fact.insurancePremiumsMillions}}M <em>cobrados a inquilinos en 2025</em></span>
         </div>
         <div class="loop-arrow" aria-hidden="true">&rarr;</div>
         <div class="loop-step">
@@ -173,7 +146,7 @@
         <div class="loop-step loop-step--end">
           <span class="loop-kicker">De Vuelta a Casa</span>
           <p class="loop-text">Una subsidiaria de propiedad total de Extra Space se queda con el dinero, y con el riesgo.</p>
-          <span class="loop-figure">$284.0M <em>retenidos como ingreso neto &mdash; ~80&cent; de cada dólar</em></span>
+          <span class="loop-figure">{{fact.insuranceNetMillions}}M <em>retenidos como ingreso neto &mdash; ~{{fact.insuranceMargin}}&cent; de cada dólar</em></span>
         </div>
       </div>
 
@@ -192,9 +165,9 @@
           <strong>El seguro es de ellos.</strong>
         </p>
         <p>
-          Los números de 2025 muestran cuánto vale ese circuito: $352.9
-          millones cobrados en primas, $284.0 millones retenidos después de
-          reclamos y gastos. Aproximadamente 80 centavos de cada dólar que
+          Los números de 2025 muestran cuánto vale ese circuito: {{fact.insurancePremiumsMillions}}
+          millones cobrados en primas, {{fact.insuranceNetMillions}} millones retenidos después de
+          reclamos y gastos. Aproximadamente {{fact.insuranceMargin}} centavos de cada dólar que
           los inquilinos pagaron por "protección" se quedaron con la
           empresa. Eso solo funciona si muy poco sale por la puerta como
           reclamos pagados.
@@ -206,16 +179,16 @@
           clientes que
           presentaron reclamos por propiedad dañada o destruida los
           remitieron a cláusulas de limitación de responsabilidad, incluidos
-          reportes de más de $100,000 en daños por ratas y agua con poca o
-          ninguna recuperación. Un margen del 80% y un historial de reclamos
+          reportes de más de {{fact.nycDamage}} en daños por ratas y agua con poca o
+          ninguna recuperación. Un margen del {{fact.insuranceMargin}}% y un historial de reclamos
           negados no son dos hechos separados. Uno es la manera de conseguir
           el otro.
         </p>
         <p class="section-source">
           Fuentes:
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000128949026000031/q42025exrannualreport.pdf" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (estructura del reaseguro y resultados del segmento, en inglés) &rarr;</a>
+          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (estructura del reaseguro y resultados del segmento, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.nyc.gov/assets/dca/downloads/pdf/media/Complaint-DCWP-v-Extra-Space-Storage-2026.pdf" class="source-link" target="_blank" rel="noopener">queja verificada del DCWP de NYC (PDF, en inglés) &rarr;</a>
+          <a href="{{cite.nycComplaint}}" class="source-link" target="_blank" rel="noopener">queja verificada del DCWP de NYC (PDF, en inglés) &rarr;</a>
         </p>
       </div>
 
@@ -342,15 +315,15 @@
         </p>
         <p class="section-source">
           Fuentes:
-          <a href="https://ecommons.udayton.edu/mis_fac_pub/20/" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC", International Journal of Revenue Management (2009, en inglés) &rarr;</a>
+          <a href="{{cite.pricingPaper}}" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC", International Journal of Revenue Management (2009, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.fool.com/earnings/call-transcripts/2026/04/30/extra-space-storage-exr-q1-2026-earnings-transcript/" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2026 (The Motley Fool, en inglés) &rarr;</a>
+          <a href="{{cite.earningsQ12026}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2026 (The Motley Fool, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.insidermonkey.com/blog/extra-space-storage-inc-nyseexr-q1-2025-earnings-call-transcript-1522583/" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2025 (Insider Monkey, en inglés) &mdash; programa ECRI y rastreo de salidas &rarr;</a>
+          <a href="{{cite.earningsQ12025}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q1 2025 (Insider Monkey, en inglés) &mdash; programa ECRI y rastreo de salidas &rarr;</a>
           &middot;
-          <a href="https://www.fool.com/earnings/call-transcripts/2026/04/28/extra-space-exr-q2-2025-earnings-transcript/" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q2 2025 (The Motley Fool, en inglés) &mdash; aceptación del ECRI &rarr;</a>
+          <a href="{{cite.earningsQ22025}}" class="source-link" target="_blank" rel="noopener">transcripción de la llamada de resultados del Q2 2025 (The Motley Fool, en inglés) &mdash; aceptación del ECRI &rarr;</a>
           &middot;
-          <a href="https://www.nyc.gov/site/dca/news/016-26/dcwp-sues-extra-space-bait-and-switch-pricing-vermin-infested-units-junk-fees-other" class="source-link" target="_blank" rel="noopener">comunicado del Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) (en inglés) &rarr;</a>
+          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) (en inglés) &rarr;</a>
         </p>
       </div>
 
@@ -365,8 +338,7 @@
       <p class="section-intro">
         Con <strong>ManagementPlus</strong>, los propietarios independientes
         conservan sus edificios mientras Extra Space se encarga de la
-        publicidad, atiende las llamadas y fija los precios. Al 30 de
-        septiembre de 2026, el programa abarcaba <strong>1,963 tiendas</strong>.
+        publicidad, atiende las llamadas y fija los precios. Al {{date.storeReport}}, el programa abarcaba <strong>{{fact.managedStores}} tiendas</strong>.
       </p>
 
       <div class="platform-chain">
@@ -421,7 +393,7 @@
             </blockquote>
             <p>
               Cada tienda administrada vierte sus rentas, salidas y pagos en el
-              mismo conjunto de datos que reajusta el precio de 2.8 millones de
+              mismo conjunto de datos que reajusta el precio de {{fact.unitsMillions}} millones de
               unidades cada noche. Más tiendas hacen más preciso al algoritmo.
               Un algoritmo más preciso extrae más de cada tienda, incluida en
               la que usted está parado.
@@ -439,8 +411,8 @@
               <cite>informe anual 2025, describiendo las tiendas administradas</cite>
             </blockquote>
             <p>
-              Extra Space reportó $129 millones en comisiones de administración
-              y otros ingresos en 2025, y les presta dinero a los dueños ($1.5 mil millones en
+              Extra Space reportó {{fact.managementFeesMillions}} millones en comisiones de administración
+              y otros ingresos en 2025, y les presta dinero a los dueños ({{fact.bridgeLoansBillions}} mil millones en
               préstamos puente vigentes). Dueños que se unieron para competir
               mejor muchas veces terminan vendiéndole a la empresa que ya opera
               su tienda. <strong>Consolidación sin adquisición.</strong>
@@ -471,15 +443,15 @@
         </p>
         <p class="section-source">
           Fuentes:
-          <a href="https://www.extraspace.com/managementplus/why-managementplus/" class="source-link" target="_blank" rel="noopener">Extra Space, "Why ManagementPlus" (página de reclutamiento, en inglés) &rarr;</a>
+          <a href="{{cite.managementPlus}}" class="source-link" target="_blank" rel="noopener">Extra Space, "Why ManagementPlus" (página de reclutamiento, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.extraspace.com/inside-exr/third-party-management/benefits-of-extra-space-storage-third-party-management/" class="source-link" target="_blank" rel="noopener">Extra Space, beneficios de la administración para terceros (cita del VP, en inglés) &rarr;</a>
+          <a href="{{cite.managementBenefits}}" class="source-link" target="_blank" rel="noopener">Extra Space, beneficios de la administración para terceros (cita del VP, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000128949026000065/exr-20260930.htm" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas, en inglés) &rarr;</a>
+          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000128949026000031/q42025exrannualreport.pdf" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (comisiones, datos, préstamos puente, en inglés) &rarr;</a>
+          <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">informe anual 2025 y Formulario 10-K, SEC (comisiones, datos, préstamos puente, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.insideselfstorage.com/suppliers-products/five-questions-with-extra-space-storage-chairman-and-ceo-spencer-kirk" class="source-link" target="_blank" rel="noopener">entrevista de Inside Self-Storage con Spencer Kirk (en inglés) &rarr;</a>
+          <a href="{{cite.kirkInterview}}" class="source-link" target="_blank" rel="noopener">entrevista de Inside Self-Storage con Spencer Kirk (en inglés) &rarr;</a>
         </p>
       </div>
 
@@ -516,9 +488,9 @@
         </p>
         <p class="section-source">
           Fuentes:
-          <a href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-realpage-inc" class="source-link" target="_blank" rel="noopener">DOJ, U.S. v. RealPage — acuerdo de consentimiento y sentencia final (dictada en mayo de 2026, en inglés) &rarr;</a>
+          <a href="{{cite.realPage}}" class="source-link" target="_blank" rel="noopener">DOJ, U.S. v. RealPage — acuerdo de consentimiento y sentencia final (dictada en mayo de 2026, en inglés) &rarr;</a>
           &middot;
-          <a href="https://codes.findlaw.com/ny/general-business-law/gbs-sect-349-a/" class="source-link" target="_blank" rel="noopener">Ley General de Comercio de N.Y. &sect; 349-a (divulgación de precios algorítmicos, en inglés) &rarr;</a>
+          <a href="{{cite.nyPricingLaw}}" class="source-link" target="_blank" rel="noopener">Ley General de Comercio de N.Y. &sect; 349-a (divulgación de precios algorítmicos, en inglés) &rarr;</a>
         </p>
       </div>
     </div>
@@ -541,19 +513,19 @@
 
       <div class="stats-row">
         <div class="stat-card">
-          <div class="stat-number">4,411</div>
-          <div class="stat-label">Tiendas en 43 estados y D.C. (sept. de 2026)</div>
+          <div class="stat-number">{{fact.stores}}</div>
+          <div class="stat-label">Tiendas en {{fact.states}} estados y D.C. ({{date.storeReport.abbr}})</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">$15B</div>
+          <div class="stat-number">{{fact.lifeStorageBillions}}B</div>
           <div class="stat-label">Fusión con Life Storage (2023)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">~60</div>
+          <div class="stat-number">{{fact.nycLocations}}</div>
           <div class="stat-label">Ubicaciones en NYC &mdash; más quejas ante el Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) que cualquier otro operador de almacenamiento</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">1,963</div>
+          <div class="stat-number">{{fact.managedStores}}</div>
           <div class="stat-label">Tiendas administradas para terceros</div>
         </div>
       </div>
@@ -581,7 +553,7 @@
             <div class="timeline-year">2023</div>
             <div class="timeline-text">
               <strong>Se fusionó con Life Storage.</strong> Una operación de
-              unos $15 mil millones que los convirtió en el operador de
+              unos {{fact.lifeStorageBillions}} mil millones que los convirtió en el operador de
               autoalmacenamiento más grande del país, con más de 3,500
               ubicaciones combinadas.
             </div>
@@ -589,7 +561,7 @@
           <div class="timeline-item">
             <div class="timeline-year">2025</div>
             <div class="timeline-text">
-              <strong>41 tiendas más adquiridas.</strong> $483.6 millones
+              <strong>{{fact.acquisitions2025}} tiendas más adquiridas.</strong> {{fact.acquisitionCost2025Millions}} millones
               gastados, más cientos de millones adicionales en empresas
               conjuntas.
             </div>
@@ -597,7 +569,7 @@
           <div class="timeline-item">
             <div class="timeline-year">2026</div>
             <div class="timeline-text">
-              <strong>22 tiendas más hasta septiembre.</strong> $151.9 millones
+              <strong>{{fact.acquisitions2026}} tiendas más hasta septiembre.</strong> {{fact.acquisitionCost2026Millions}} millones
               gastados, incluida la compra de la participación de un socio en
               una empresa conjunta. Siguen comprando.
             </div>
@@ -619,12 +591,12 @@
           </p>
           <p>
             Detrás de la única marca hay en realidad tres tipos de tiendas.
-            Según el informe trimestral de la empresa a septiembre de 2026, de
-            sus 4,411 ubicaciones, <strong>2,028 son propiedad total
-            de Extra Space</strong>, <strong>420 están en empresas
+            Según el informe trimestral de la empresa a {{date.storeReport.month}}, de
+            sus {{fact.stores}} ubicaciones, <strong>{{fact.ownedStores}} son propiedad total
+            de Extra Space</strong>, <strong>{{fact.jointVentures}} están en empresas
             conjuntas</strong> donde comparte la propiedad con socios
-            inversionistas (12 consolidadas, 408 no consolidadas) y
-            <strong>1,963 pertenecen a dueños independientes</strong> que le
+            inversionistas ({{fact.consolidated}} consolidadas, {{fact.unconsolidated}} no consolidadas) y
+            <strong>{{fact.managedStores}} pertenecen a dueños independientes</strong> que le
             pagan a Extra Space por operarlas. Desde el letrero no se
             distingue cuál es cuál, y para su tarifa no hay diferencia: la
             misma plataforma les fija el precio a todas. Lo que muestra el
@@ -644,19 +616,19 @@
 
         <p class="section-source">
           Fuentes:
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000119312505103834/dex991.htm" class="source-link" target="_blank" rel="noopener">adquisición de Storage USA, presentación ante la SEC (2005, en inglés) &rarr;</a>
+          <a href="{{cite.storageUSA}}" class="source-link" target="_blank" rel="noopener">adquisición de Storage USA, presentación ante la SEC (2005, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000119312515334603/d44825dex991.htm" class="source-link" target="_blank" rel="noopener">cierre de la adquisición de SmartStop, presentación ante la SEC (2015, en inglés) &rarr;</a>
+          <a href="{{cite.smartStop}}" class="source-link" target="_blank" rel="noopener">cierre de la adquisición de SmartStop, presentación ante la SEC (2015, en inglés) &rarr;</a>
           &middot;
-          <a href="https://news.extraspace.com/press-releases/press-release-details/2023/Extra-Space-Storage-Life-Storage-Announce-Closing-of-Merger-07-20-2023/default.aspx" class="source-link" target="_blank" rel="noopener">cierre de la fusión con Life Storage (2023, en inglés) &rarr;</a>
+          <a href="{{cite.lifeStorage}}" class="source-link" target="_blank" rel="noopener">cierre de la fusión con Life Storage (2023, en inglés) &rarr;</a>
           &middot;
-          <a href="https://news.extraspace.com/press-releases/press-release-details/2026/Extra-Space-Storage-Inc--Reports-2025-Fourth-Quarter-and-Year-End-Results/default.aspx" class="source-link" target="_blank" rel="noopener">resultados de cierre de 2025 (portafolio y adquisiciones, en inglés) &rarr;</a>
+          <a href="{{cite.results2025}}" class="source-link" target="_blank" rel="noopener">resultados de cierre de 2025 (portafolio y adquisiciones, en inglés) &rarr;</a>
           &middot;
-          <a href="https://news.extraspace.com/press-releases/press-release-details/2026/Extra-Space-Storage-Inc--Reports-2026-Third-Quarter-Results/default.aspx" class="source-link" target="_blank" rel="noopener">resultados del Q3 2026 (adquisiciones de 2026, en inglés) &rarr;</a>
+          <a href="{{cite.resultsQ32026}}" class="source-link" target="_blank" rel="noopener">resultados del Q3 2026 (adquisiciones de 2026, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.sec.gov/Archives/edgar/data/1289490/000128949026000065/exr-20260930.htm" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas propias / conjuntas / administradas, en inglés) &rarr;</a>
+          <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026, SEC (conteo de tiendas propias / conjuntas / administradas, en inglés) &rarr;</a>
           &middot;
-          <a href="https://www.nyc.gov/site/dca/news/016-26/dcwp-sues-extra-space-bait-and-switch-pricing-vermin-infested-units-junk-fees-other" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC (ubicaciones en NYC, en inglés) &rarr;</a>
+          <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">comunicado del DCWP de NYC (ubicaciones en NYC, en inglés) &rarr;</a>
         </p>
       </div>
     </div>
@@ -679,10 +651,10 @@
             Declaración a KSL News sobre la demanda del Departamento de
             Protección al Consumidor y al Trabajador de la Ciudad de Nueva York
             (DCWP), febrero de
-            2026. La empresa también señaló que las 117 quejas provenían de
-            propiedades que han atendido a más de 100,000 clientes.
+            2026. La empresa también señaló que las {{fact.nycComplaints}} quejas provenían de
+            propiedades que han atendido a más de {{fact.nycCustomers}} clientes.
           </p>
-          <a href="https://www.ksl.com/article/51447616/new-york-city-sues-utah-based-extra-space-storage-alleging-bait-and-switch-scheme" class="source-link" target="_blank" rel="noopener">Fuente: KSL.com (en inglés) &rarr;</a>
+          <a href="{{cite.ksl}}" class="source-link" target="_blank" rel="noopener">Fuente: KSL.com (en inglés) &rarr;</a>
         </div>
 
         <div class="response-card">
@@ -698,7 +670,7 @@
             divulgaciones de Extra Space cumplen con los requisitos de fuente y
             color de la ley SB709 de California.
           </p>
-          <a href="https://www.modernstoragemedia.com/news/nyc-files-lawsuit-against-extra-space-over-alleged-deceptive-pricing" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
+          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
         </div>
 
         <div class="response-card">
@@ -711,7 +683,7 @@
             Declaración de la empresa tras la presentación de la demanda del
             DCWP de NYC, febrero de 2026.
           </p>
-          <a href="https://www.modernstoragemedia.com/news/nyc-files-lawsuit-against-extra-space-over-alleged-deceptive-pricing" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
+          <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Fuente: Modern Storage Media (en inglés) &rarr;</a>
         </div>
       </div>
 
@@ -723,15 +695,15 @@
           queja del DCWP de NYC alega lo contrario: que los aumentos se
           hicieron sin el aviso debido, que "no tienen correlación con ninguna
           condición de mercado ni costo", y que a los clientes los amenazaron
-          con subastar su propiedad cuando reclamaron. La empresa presenta 117
-          quejas entre 100,000 clientes como una proporción baja. Pero esas son
+          con subastar su propiedad cuando reclamaron. La empresa presenta {{fact.nycComplaints}}
+          quejas entre {{fact.nycCustomers}} clientes como una proporción baja. Pero esas son
           solo las personas que presentaron una queja formal ante una sola
           agencia municipal, y el mismo patrón aparece dondequiera que se
-          recopilan quejas: más de 1,400 ante el Better Business Bureau en tres
+          recopilan quejas: más de {{fact.bbbComplaints}} ante el Better Business Bureau en tres
           años, más quejas ante el DCWP que cualquier otro proveedor de
           autoalmacenamiento en la ciudad de Nueva York y varias demandas
-          colectivas. En julio de 2026, el DCWP y Extra Space llegaron a un
-          acuerdo de $1.7 millones ($1 millón en restitución, $700,000 en
+          colectivas. En {{date.settled.month}}, el DCWP y Extra Space llegaron a un
+          acuerdo de {{fact.settlementMillions}} millones ({{fact.restitutionMillions}} millón en restitución, {{fact.penalties}} en
           sanciones) sin admisión de responsabilidad.
         </p>
       </div>
@@ -758,7 +730,7 @@
         <div class="machine-step">
           <span class="machine-num">02</span>
           <h3>El Extra</h3>
-          <p>Un "plan de protección" vendido en el mismo mostrador devuelve a la empresa unos 80 centavos de cada dólar de prima.</p>
+          <p>Un "plan de protección" vendido en el mismo mostrador devuelve a la empresa unos {{fact.insuranceMargin}} centavos de cada dólar de prima.</p>
         </div>
         <div class="machine-step">
           <span class="machine-num">03</span>
@@ -768,7 +740,7 @@
         <div class="machine-step">
           <span class="machine-num">04</span>
           <h3>El Algoritmo</h3>
-          <p>Un solo algoritmo nocturno fija el precio de cada puerta, incluidas 1,963 tiendas "independientes" que operan bajo el nombre de otros.</p>
+          <p>Un solo algoritmo nocturno fija el precio de cada puerta, incluidas {{fact.managedStores}} tiendas "independientes" que operan bajo el nombre de otros.</p>
         </div>
         <div class="machine-step">
           <span class="machine-num">05</span>
@@ -797,7 +769,3 @@
       </div>
     </div>
   </section>
-
-  <!-- include footer langHref="/how-it-works.html" -->
-</body>
-</html>

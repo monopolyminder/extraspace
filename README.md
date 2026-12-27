@@ -1,0 +1,41 @@
+# ExtraSpaceScam.com
+
+The site builds English and Spanish HTML pages for GitHub Pages. Use Node.js 22 (the deployment version) or newer.
+
+```sh
+npm ci
+npm test
+npm run serve
+```
+
+Open [the local site](http://localhost:8000/). After edits, run `npm run check` to rebuild and validate the site. `npm test` also runs regression tests against temporary copies of the output. The deployment workflow runs both checks before uploading `dist/`.
+
+## Editing guide
+
+| To change | Edit |
+| --- | --- |
+| Page content | `src/<slug>.html` and `src/es/<slug>.html` |
+| Page titles, descriptions, dates, indexing and text export settings | [build/pages.js](build/pages.js) |
+| Shared figures and dates | [src/data/facts.json](src/data/facts.json) |
+| Citation URLs and language-specific links | [src/data/citations.json](src/data/citations.json) |
+| Navigation, footer, wordmark and page layout | [src/partials/](src/partials/) |
+| Curated summary and source list | [src/llms.txt](src/llms.txt) |
+| Domain and favicon | [src/CNAME](src/CNAME) and [src/favicon.svg](src/favicon.svg) |
+
+Keep the prose in each language independently editable. Use the same section and story IDs in both versions. The validator checks structure and links locally. Translation quality and external source accuracy still need editorial review.
+
+### Shared content
+
+Use `{{fact.managedStores}}` for a shared figure and `href="{{cite.nycComplaint}}"` for a citation. A citation can be one HTTPS URL or an object with `en` and `es` URLs. Store dates as `YYYY-MM-DD`. The build formats `{{date.claimDeadline}}`, `{{date.claimDeadline.short}}`, `{{date.storeReport.month}}` and `{{date.storeReport.abbr}}` in the page language.
+
+Edit FAQ text directly in the homepage HTML. Each `.faq-item` needs a `.faq-q` and a `.faq-a`. The build extracts the question and answer for JSON-LD.
+
+### Pages and publication
+
+Register each slug once in [build/pages.js](build/pages.js), add both HTML files and set `modified` to the editorial update date. Each file contains the page body with one `<!-- include nav -->` marker. An optional section rail goes before the marker. The article follows it. The build supplies the surrounding layout, language switch, alternate links and footer.
+
+- `indexable` controls the robots tag and sitemap inclusion in both languages.
+- The optional `llms` field adds an indexable page to the English and Spanish lists in `llms.txt` and its English content to `llms-full.txt`.
+- Both Stories pages allow search indexing and appear in the sitemap. The curated AI page lists and full-text export omit the reader accounts.
+
+Generated files, including the sitemap and raster icons, belong in `dist/`. Use `node build/validate.js` to inspect an existing build without regenerating it.

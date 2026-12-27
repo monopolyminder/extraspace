@@ -4,9 +4,12 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
+    "check": "npm run build && node build/validate.js",
+    "test": "npm run check && node --test",
     "serve": "python3 -m http.server 8000 --directory dist"
   },
   "devDependencies": {
+    "@mixmark-io/domino": "^2.2.0",
     "esbuild": "^0.28.0",
     "png-to-ico": "^3.0.1",
     "sharp": "^0.35.3"

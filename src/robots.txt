@@ -55,4 +55,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://extraspacescam.com/sitemap.xml
+Sitemap: {{origin}}/sitemap.xml

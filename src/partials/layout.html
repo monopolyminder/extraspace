@@ -1,4 +1,7 @@
-<meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="{{lang}}" class="no-js">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#7ab800">
   <meta name="msapplication-TileColor" content="#7ab800">
@@ -7,3 +10,20 @@
   <link rel="preload" href="/fonts/bebas-neue-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Render-blocking on purpose: sets js/theme/intro classes before first paint -->
   <script src="/head.js"></script>
+  {{metadata}}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
+  <style>{{css}}</style>
+  <script src="/script.js" defer></script>
+  {{structuredData}}
+</head>
+
+<body class="ttpf-ui" id="top">
+
+{{body}}
+
+  {{footer}}
+</body>
+</html>
