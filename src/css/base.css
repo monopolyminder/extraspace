@@ -1,4 +1,4 @@
-/* Bundle order: base, chrome, layout, components, footer, responsive. */
+/* Bundle order: base, chrome, layout, scene, components, footer, responsive. */
 @font-face {
   font-family: Anton;
   src: url('/fonts/anton-latin-400.woff2') format('woff2');

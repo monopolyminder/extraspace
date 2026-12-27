@@ -68,8 +68,11 @@ function references(doc) {
   for (const img of doc.querySelectorAll('[srcset]')) {
     for (const option of img.getAttribute('srcset').split(',')) links.push(option.trim().split(/\s+/)[0]);
   }
-  for (const node of doc.querySelectorAll('style, [style], [filter]')) {
-    const css = node.getAttribute('filter') ?? node.getAttribute('style') ?? node.textContent;
+  const styles = Array.from(doc.querySelectorAll('style'), node => node.textContent);
+  for (const attr of ['style', 'filter', 'fill', 'stroke', 'clip-path']) {
+    for (const node of doc.querySelectorAll(`[${attr}]`)) styles.push(node.getAttribute(attr));
+  }
+  for (const css of styles) {
     // Consume a whole quoted data URL, including any SVG-local url(#filter).
     for (const [, dq, sq, bare] of css.matchAll(/url\("([^"]*)"\)|url\('([^']*)'\)|url\(([^)]*)\)/g)) {
       links.push(dq ?? sq ?? bare);

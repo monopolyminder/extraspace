@@ -1,0 +1,54 @@
+.hero-art { position: relative; width: 103%; margin-left: 1%; }
+.scene { position: relative; isolation: isolate; }
+.scene img { width: 100%; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+:is([data-theme=dark], :root:has(#themeDark:checked)) .scene {
+  filter: drop-shadow(0 0 1px #fffd) drop-shadow(0 0 6px #fff5);
+}
+.hero-art figcaption {
+  position: absolute;
+  inset: calc(100% + 6px) 2% auto 1%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 11px/1.35 var(--mono);
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  color: var(--text-muted);
+}
+.hero-art figcaption > span { margin-left: auto; }
+.hero-art a { color: var(--text); }
+.hero-art a:hover { color: var(--accent); }
+.scene-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.scene-control:hover { color: var(--accent); }
+.scene-control svg { width: 17px; }
+.scene-control path { display: none; }
+.scene-control[data-state=pause] .pause,
+.scene-control[data-state=play] .play,
+.scene-control[data-state=replay] .replay { display: block; }
+
+/* Keep the later lettering out of the first paint while the script loads. */
+.js .scene:not(.staged) :is(.graph, .strike, .ring, .digit) { visibility: hidden; }
+.js .scene:not(.staged) .monthly { opacity: 1; }
+
+.scene text { font-family: var(--display); }
+.scene .monthly text { font: 700 46px var(--mono); letter-spacing: 3px; }
+.scene .marker { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.scene .pivot { transform-box: fill-box; transform-origin: center; }
+.scene .padlock { transform-box: fill-box; transform-origin: 50% 10%; }
+.scene .notice { transform-box: fill-box; transform-origin: top center; }
+@media (max-width: 950px) {
+  .hero-art figcaption { font-size: 10px; }
+}

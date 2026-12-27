@@ -62,7 +62,6 @@
   .hero-ctas :is(.cta-btn,.watch) { font-size: 14px; }
   .hero-ctas .cta-btn { padding-inline: 12px; gap: 6px; }
   .hero-copy p { font-size: 16px; }
-  .hero-art figcaption { font-size: 10px; }
 }
 @media (max-width: 760px) {
   :root { --nav: 66px; --space: 48px; }
@@ -73,7 +72,7 @@
   .hero-copy p { font-size: 17px; margin: 22px 0 16px; max-width: 56ch; }
   .hero-copy .section-label { margin-bottom: 18px; }
   .hero-art { align-self: center; width: min(100%, 495px); }
-  .hero-art figcaption { position: static; text-align: right; margin-top: 12px; font-size: 10px; }
+  .hero-art figcaption { position: static; margin-top: 8px; }
   .hero-ctas { gap: 18px; }
   .hero-ctas .cta-btn { padding: 14px 16px; }
   .record .container { grid-template-columns: 1fr 1fr; row-gap: 28px; }

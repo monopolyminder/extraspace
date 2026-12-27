@@ -45,7 +45,11 @@ export function renderPage(edition, css) {
   });
 
   // Only article content goes into the structured data and text export.
-  const parts = render(source).split('<!-- include nav -->');
+  const heroScene = home ? render(partial('scene'), lang === 'es'
+    ? { monthly: 'POR MES', late: 'PAGO VENCIDO', auction: 'AVISO DE SUBASTA', sold: 'VENDIDO' }
+    : { monthly: 'PER MONTH', late: 'PAST DUE', auction: 'AUCTION NOTICE', sold: 'SOLD' }
+  ) : '';
+  const parts = render(source, { heroScene }).split('<!-- include nav -->');
   if (parts.length !== 2) throw new Error(`${file}: expected one navigation include`);
   const doc = createDocument(parts[1]);
   if (page.slug === 'stories') {

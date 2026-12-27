@@ -20,6 +20,7 @@ Open [the local site](http://localhost:8000/). After edits, run `npm run check` 
 | Citation URLs and language-specific links | [src/data/citations.json](src/data/citations.json) |
 | Navigation, footer, wordmark and page layout | [src/partials/](src/partials/) |
 | Illustrations and social previews | [src/img/](src/img/) and [artwork notes](ARTWORK.md) |
+| Homepage animation | [SVG layers](src/partials/scene.html), [timeline and playback](src/scene.js), [styles](src/css/scene.css) and [translated labels](build/render.js) |
 | Curated summary and source list | [src/llms.txt](src/llms.txt) |
 | Domain and favicon | [src/CNAME](src/CNAME) and [src/favicon.svg](src/favicon.svg) |
 
@@ -34,6 +35,8 @@ Edit FAQ text directly in the homepage HTML. Each `.faq-item` needs a `.faq-q` a
 The Stories index comes from each `article.story-file` ID and its `h2`. Keep the same IDs in both editions so readers can switch languages while reading an account.
 
 The homepage calculator starts with the two Harlem rents from `facts.json`. Changes are calculated in cents in the browser. The annual figure is the monthly difference multiplied by 12, assuming both rates stay constant for a year.
+
+The silent illustration plays once on entering the viewport. It pauses out of view, in a hidden tab or while the CBS report is open. Reduced motion starts on the final frame with manual replay available. Without JavaScript, the illustration shows the rent change. The notices and sale illustrate a possible sequence of events. Only the two rent amounts refer to the Harlem example.
 
 ### Pages and publication
 

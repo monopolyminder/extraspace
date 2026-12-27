@@ -124,61 +124,6 @@
   transform: rotate(45deg);
 }
 
-/* The first two homepage visits lead with the headline. On later visits
-   the same pen strokes start sooner. The footer always shows the final mark. */
-@media (prefers-reduced-motion: no-preference) {
-  .intro .hero h1 > span {
-    animation: hero-rise .5s .15s ease-out backwards;
-  }
-  .intro .hero h1 mark {
-    transform-origin: left center;
-    animation: hero-stamp .42s 1.3s cubic-bezier(.2, .75, .3, 1) backwards;
-  }
-  .intro .top-nav {
-    --strike-at: 2s;
-    --caret-at: 2.55s;
-    --write-at: 2.7s;
-  }
-  .wordmark-animate .top-nav {
-    --strike-at: .4s;
-    --caret-at: 1.2s;
-    --write-at: 1.35s;
-  }
-  :is(.intro, .wordmark-animate) .top-nav .site-wordmark-strike::after {
-    animation: wm-strike .62s var(--strike-at) cubic-bezier(.55, .06, .27, 1) backwards;
-  }
-  :is(.intro, .wordmark-animate) .top-nav .site-wordmark-ins::before {
-    transform-origin: 60% 100%;
-    animation: wm-caret .2s var(--caret-at) cubic-bezier(.34, .8, .3, 1) backwards;
-  }
-  :is(.intro, .wordmark-animate) .top-nav .wm-hand path {
-    stroke-dasharray: 1;
-    animation: wm-draw .34s linear var(--write-at) backwards;
-  }
-  .top-nav .wm-hand path:nth-child(2) { animation-delay: calc(var(--write-at) + .4s); }
-  .top-nav .wm-hand path:nth-child(3) { animation-delay: calc(var(--write-at) + .8s); }
-  .top-nav .wm-hand path:nth-child(4) { animation-delay: calc(var(--write-at) + 1.2s); }
-}
-
-@keyframes wm-strike {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-@keyframes wm-caret {
-  from { opacity: 0; transform: scale(.4); }
-}
-@keyframes wm-draw {
-  from { visibility: hidden; stroke-dashoffset: 1; }
-  to { visibility: visible; stroke-dashoffset: 0; }
-}
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(.28em); }
-}
-@keyframes hero-stamp {
-  from { opacity: 0; transform: scale(1.18); }
-  55% { opacity: 1; }
-}
-
 .nav-links { list-style: none; gap: clamp(18px, 2.5vw, 40px); }
 .nav-links li { margin: 0; }
 .nav-links a, .take-action, .lang-switch {

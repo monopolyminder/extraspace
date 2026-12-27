@@ -1,0 +1,207 @@
+<svg viewBox="0 0 1402 1122" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Small repeating fields of grain keep the larger moving shapes inexpensive. -->
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="3" intercept="-1"/>
+        <feFuncG type="linear" slope="3" intercept="-1"/>
+        <feFuncB type="linear" slope="3" intercept="-1"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="toner" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" filter="url(#grain)"/>
+    </pattern>
+    <filter id="fibers" x="-10%" y="-15%" width="120%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8"/>
+    </filter>
+    <filter id="ink" x="-10%" y="-15%" width="120%" height="130%">
+      <feTurbulence baseFrequency=".28" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="slat-paint" x2="0" y2="1">
+      <stop stop-color="#293700"/><stop offset=".13" stop-color="#627e01"/>
+      <stop offset=".29" stop-color="#b3dc06"/><stop offset=".4" stop-color="#e6ff5e"/>
+      <stop offset=".46" stop-color="#c5f503"/><stop offset=".86" stop-color="#b6e900"/>
+      <stop offset=".91" stop-color="#87ad07"/><stop offset="1" stop-color="#394900"/>
+    </linearGradient>
+    <linearGradient id="jamb-shade">
+      <stop stop-opacity=".85"/><stop offset=".055" stop-opacity=".1"/>
+      <stop offset=".25" stop-opacity="0"/><stop offset=".78" stop-opacity="0"/>
+      <stop offset=".97" stop-opacity=".18"/><stop offset="1" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="lintel-shade" x1="414" y1="370" x2="403" y2="453" gradientUnits="userSpaceOnUse">
+      <stop stop-opacity=".95"/><stop offset=".29" stop-opacity=".47"/><stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chrome">
+      <stop stop-color="#151515"/><stop offset=".08" stop-color="#aaa"/>
+      <stop offset=".22" stop-color="white"/><stop offset=".35" stop-color="#797979"/>
+      <stop offset=".6" stop-color="#eee"/><stop offset=".8" stop-color="#555"/>
+      <stop offset=".93" stop-color="#232323"/><stop offset="1" stop-color="#bbb"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".18" y2="1">
+      <stop stop-color="#ddd"/><stop offset=".05" stop-color="#fff"/>
+      <stop offset=".1" stop-color="#606060"/><stop offset=".3" stop-color="#202020"/>
+      <stop offset=".8" stop-color="#000"/><stop offset=".98" stop-color="#5a5a5a"/>
+    </linearGradient>
+    <clipPath id="doorway">
+      <path d="M414 370 1184 475 1198 863 1193 1052 386 1080Z"/>
+    </clipPath>
+    <g id="rib">
+      <path fill="url(#slat-paint)" d="M0 0H830V29L0 35Z"/>
+      <path d="M0 12 830 10" stroke="#f4ffaf" stroke-width="1.8" opacity=".8"/>
+      <path d="M0 33 830 27" stroke="#2e3900" stroke-width="3"/>
+    </g>
+    <g id="tape" filter="url(#fibers)" fill="#141313">
+      <path id="tape-piece" d="M-91 -31H92L89 -14 94 -6 92 25 86 31H-87L-92 13 -89 2Z"/>
+      <use href="#tape-piece" fill="url(#toner)" opacity=".35" style="mix-blend-mode:screen"/>
+      <path d="M-86 24 83 21 M-25 -26 -7 -12 32 -14" stroke="#565450" stroke-width="2" fill="none"/>
+    </g>
+    <path id="bill" d="M1 5 41 2 62 6 81 0 132 3 154 1 270 3 341 -3 379 7 430 1 476 -4 468 54 476 78 470 115 478 169 470 215 475 252 472 295 480 373 473 417 449 413 392 421 365 415 298 420 258 414 231 417 198 411 100 422 70 416 35 420 -7 414 0 383 -5 360 2 307 0 278 9 250 0 219 8 177 1 145 6 113 -3 77Z"/>
+    <path id="sheet" d="M0 3 74 1 118 5 236 0 371 7 366 68 373 164 368 264 340 261 301 265 57 257 30 262 -3 254 3 175Z"/>
+    <g id="notice-paper">
+      <use href="#sheet" transform="translate(5 10)" fill="#111" opacity=".42"/>
+      <use href="#sheet" fill="#efe9da" stroke="#fff9ee" stroke-width="4"/>
+      <use href="#sheet" fill="url(#toner)" opacity=".26"/>
+      <path d="M2 91 366 53 53 91Z M288 2 314 258 298 6Z" fill="#99896c" opacity=".16"/>
+      <path stroke="#302e2a" stroke-width="6" d="M24 37H137M147 37H194M277 37H342M24 164H342M24 181H320M24 198H244"/>
+      <path stroke="#101010" stroke-width="12" d="M24 224H134M270 224H342"/>
+    </g>
+    <path pathLength="1" id="currency" d="M91 43C80 13 3 49 17 70S105 82 83 112Q62 142 6 136M69 4 38 159"/>
+    <path pathLength="1" id="two" d="M2 47Q47 11 67 30C90 52 6 109 1 139Q31 127 78 131"/>
+    <path pathLength="1" id="zero" d="M54 26C8 17 -16 140 30 140C83 141 109 21 54 26"/>
+  </defs>
+
+  <!-- Draw the graph above the roofline. -->
+  <g class="marker graph" stroke="#141311" filter="url(#fibers)">
+    <path class="trend" pathLength="1" stroke-width="39" stroke-linecap="butt" d="M692 271 794 213 862 297 1025 140 1094 216 1274 43"/>
+    <path class="arrow-tip" pathLength="1" stroke-width="37" d="M1142 84 1284 34 1238 149"/>
+  </g>
+
+  <!-- A fixed mask keeps the moving metal curtain inside the two guide rails. -->
+  <g clip-path="url(#doorway)" class="roller" opacity="0">
+    <g transform="translate(380 856) skewY(.86)">
+      <g class="curtain">
+        <g class="slats"></g>
+        <path d="M0 -16H830V7H0Z" fill="url(#steel)" stroke="#141414" stroke-width="3"/>
+        <path d="M0 -15H830" stroke="#ddd" stroke-width="4"/>
+        <path d="M0 8H830" stroke="#070806" stroke-width="11"/>
+        <rect x="280" y="-49" width="82" height="33" rx="4" fill="url(#chrome)" stroke="#282726" stroke-width="3"/>
+        <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#171717" stroke-width="12"/>
+        <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#ddd" stroke-width="5"/>
+      </g>
+    </g>
+    <rect x="380" y="350" width="830" height="742" fill="url(#toner)" opacity=".15"/>
+    <path d="M379 350H1210V1092H379Z" fill="url(#jamb-shade)"/>
+    <path d="M379 350H1210V1092H379Z" fill="url(#lintel-shade)"/>
+  </g>
+
+  <!-- Overdue notice rides down with the shutter. -->
+  <g class="due-travel">
+    <g transform="translate(475 460) rotate(6)">
+      <g class="notice due" opacity="0">
+        <use href="#notice-paper"/>
+        <text x="21" y="136" fill="#ca1c10" font-size="93" textLength="322" lengthAdjust="spacingAndGlyphs">{{late}}</text>
+        <use href="#tape" transform="translate(194 3) rotate(-5) scale(.7)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- The bolt slides into the side wall before the lock is fastened. -->
+  <g transform="translate(426 838)">
+    <g class="hasp" opacity="0">
+      <rect x="-84" y="-36" width="162" height="77" rx="7" stroke="#151515" stroke-width="6" fill="url(#chrome)"/>
+      <g class="bolt">
+        <path d="M-69 -16H28V17H-69Z" fill="url(#steel)" stroke="#222" stroke-width="5"/>
+        <circle cx="22" cy="0" r="22" fill="#1a1918" stroke="#ccc" stroke-width="6"/>
+      </g>
+      <rect x="-63" y="-28" width="29" height="53" rx="3" fill="url(#chrome)" stroke="#222" stroke-width="4"/>
+      <circle cx="64" cy="-19" r="7" fill="#272423"/>
+    </g>
+    <g class="padlock" opacity="0">
+      <g class="marker">
+        <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="#111" stroke-width="42"/>
+        <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="url(#chrome)" stroke-width="30"/>
+        <path d="M-35 117V58Q-34 16 -1 9" stroke="#fff" stroke-width="6"/>
+      </g>
+      <g class="lock-body">
+        <rect x="-67" y="77" width="192" height="146" rx="16" fill="#161106" opacity=".47"/>
+        <rect x="-73" y="68" width="187" height="143" rx="14" fill="#101010" stroke="#111" stroke-width="6"/>
+        <rect x="-72" y="67" width="173" height="132" rx="10" fill="url(#steel)" stroke="url(#chrome)" stroke-width="8"/>
+        <path d="M-60 92H90M-61 99H90M-61 181H90" stroke="#aaa" stroke-width="3"/>
+        <circle cx="16" cy="141" r="33" fill="url(#chrome)" stroke="#000" stroke-width="5"/>
+        <path d="M11 141a11 11 0 1 1 10 0L26 161H6Z"/>
+        <rect x="-72" y="67" width="183" height="139" rx="10" fill="url(#toner)" opacity=".45"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(513 831) rotate(-6)">
+    <g class="notice auction" opacity="0">
+      <use href="#notice-paper"/>
+      <path d="M15 52H357V150H15Z" fill="#171611"/>
+      <text x="25" y="132" fill="#fffdf5" font-size="79" textLength="318" lengthAdjust="spacingAndGlyphs">{{auction}}</text>
+      <path d="M12 216Q194 188 284 197" fill="none" stroke="#d92416" stroke-width="10" filter="url(#ink)"/>
+      <use href="#tape" transform="translate(54 14) rotate(-15) scale(.63)"/>
+    </g>
+  </g>
+
+  <!-- Price card pinned to the right jamb. Each price is hand lettered. -->
+  <g transform="translate(844 682) rotate(-10)">
+    <g class="price">
+      <g filter="url(#fibers)">
+        <use href="#bill" fill="#141009" opacity=".28" transform="translate(-8 9)"/>
+        <use href="#bill" fill="#f3ece0" stroke="#fffdf2" stroke-width="7"/>
+        <use href="#bill" fill="url(#toner)" opacity=".27"/>
+        <path d="M3 149 410 98 0 163Z M75 415 456 264 438 274Z M11 255 89 236 9 269Z" fill="#746859" opacity=".17"/>
+        <path d="M0 165 321 111M68 415 368 300" stroke="white" opacity=".65" stroke-width="3"/>
+      </g>
+      <use href="#tape" transform="translate(268 -4) rotate(-4)"/>
+      <g class="marker" stroke="#12110f" stroke-width="19" filter="url(#ink)">
+        <g transform="translate(81 26) skewX(-5)">
+          <use href="#currency"/>
+          <path d="M112 50 146 24 126 136M106 140 152 134"/>
+          <use href="#two" x="177"/>
+          <use href="#zero" x="273"/>
+        </g>
+        <g transform="translate(41 210) skewX(-5) scale(1.13)">
+          <use class="digit" href="#currency"/>
+          <path class="digit" pathLength="1" d="M119 43Q153 12 174 32C190 52 133 81 133 81C185 65 193 106 144 132Q102 153 97 120"/>
+          <use class="digit" href="#two" x="194"/>
+          <use class="digit" href="#zero" x="290"/>
+        </g>
+      </g>
+      <g class="monthly" opacity="0" fill="#282521" text-anchor="middle">
+        <text x="240" y="304">{{monthly}}</text>
+        <path d="M47 228H428M47 351H428" stroke="#302e2a" stroke-width="3"/>
+      </g>
+      <g class="marker" fill="none" stroke="#e22112" filter="url(#ink)">
+        <path class="strike" pathLength="1" stroke-width="13" d="M36 139Q235 91 442 85"/>
+        <path class="ring" pathLength="1" stroke-width="11" d="M340 194C53 152 -58 322 71 377C199 431 462 413 469 277Q475 160 249 192"/>
+        <path class="ring" pathLength="1" stroke-width="6" d="M247 185C-21 189 -77 410 198 405S475 332 461 251Q450 177 300 186"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- The auction stamp lands on the door, leaving the two prices legible. -->
+  <g transform="translate(770 554) rotate(-8)">
+    <g class="sold pivot" opacity="0">
+      <g filter="url(#fibers)">
+        <rect x="-315" y="-109" width="630" height="218" rx="12" fill="#fff8e9" stroke="#fff8e9" stroke-width="16"/>
+        <rect x="-313" y="-107" width="626" height="214" rx="10" fill="none" stroke="#ce1d11" stroke-width="14"/>
+        <path d="M-293 -87H293V87H-293Z" fill="none" stroke="#ce1d11" stroke-width="5"/>
+        <text x="-273" y="70" font-size="161" fill="#ce1d11" textLength="546" lengthAdjust="spacingAndGlyphs">{{sold}}</text>
+        <rect x="-319" y="-113" width="638" height="226" rx="16" fill="url(#toner)" opacity=".31"/>
+      </g>
+    </g>
+    <g class="flecks" opacity="0" fill="#ce1d11">
+      <path d="M-364 -90l31 7-6 7z M-295 -143l18 13-3 6z M326 -42l53 -11-50 20z M-355 91l24 -13 3 10z"/>
+      <circle cx="-324" cy="-128" r="6"/><circle cx="-366" cy="-62" r="4"/>
+      <circle cx="-337" cy="36" r="8"/><circle cx="331" cy="-97" r="6"/>
+      <circle cx="348" cy="72" r="7"/><circle cx="356" cy="-73" r="4"/>
+      <circle cx="363" cy="61" r="3"/><circle cx="-308" cy="-153" r="4"/>
+    </g>
+  </g>
+</svg>

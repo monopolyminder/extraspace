@@ -3,6 +3,7 @@
 The homepage illustration and the four section illustrations were generated with the built-in ImageGen tool and encoded as WebP with alpha transparency. The site serves these files locally.
 
 - [Small](src/img/storage-640.webp), [medium](src/img/storage-1040.webp) and [large](src/img/storage-1402.webp) versions show the same Harlem rent example from [paragraph 57 of the NYC complaint](https://www.nyc.gov/assets/dca/downloads/pdf/media/Complaint-DCWP-v-Extra-Space-Storage-2026.pdf#page=17). The prices are part of the artwork. If this example changes, update the images and both share cards alongside `facts.json`.
+- The animated homepage uses a separate background in [640](src/img/lockup-640.webp), [1040](src/img/lockup-1040.webp) and [1402](src/img/lockup-1402.webp) pixel widths. The [SVG layers](src/partials/scene.html) use the same 1402 × 1122 coordinates. The two handwritten prices are paths, so updating the rent example also requires redrawing those digits.
 - [The illustration sheet](src/img/illustrations.webp) holds four spots for How It Works, Stories, About and Sources. CSS selects each quadrant with `background-position`.
 - [English](src/img/share-en.jpg) and [Spanish](src/img/share-es.jpg) social cards are 1200 × 630 JPEG compositions using the homepage artwork, the local Anton typeface and the SVG textures.
 - The [original wordmark](src/partials/wordmark.html) uses SVG pen strokes and a Kalam fallback. The favicon, icons, highlight and paper grain are SVGs. [Anton](src/fonts/anton-LICENSE.txt) is distributed under the SIL Open Font License.
@@ -14,6 +15,17 @@ Create a single original, striking editorial photomontage illustration for an in
 The hero is a chunky, real American self storage lockup building with a vivid acid lime green ribbed metal roll-up door, seen at a dynamic three-quarter perspective from slightly below, front and receding LEFT side visible. The lime door is mostly closed but open a quarter of the way from the bottom revealing stacked cardboard moving boxes in the shadows of the dark space inside. Black-and-white, gritty photocopy walls and roof. The door faces the viewer, realistic bold industrial ridges, deep contrast, the green door is the largest shape by far. Behind the building, artfully layer a few torn black-and-white newspaper scraps with tiny illegible print and a black halftone xerox cutout of the New York City skyline rising above the roof at upper left. A single bold hand-painted black ink zigzag graph arrow swoops up and to the upper right behind the building to symbolize a steep price increase.
 Overlapping the lower right of the door at a slight clockwise tilt, large torn off-white paper note taped on with a piece of rough black gaffer tape. On this white scrap the ONLY legible text in the whole image is two large handwritten prices, verbatim: "$120" in black marker crossed out with one rough RED strike, then below it "$320" in chunky black marker circled in red grease pencil. Make both very clear.
 Highly designed tactile analog collage made with photographic cutouts, screen print halftone dots, rough torn paper edges and a few scattered ink flecks, crisp and graphic like a contemporary underground investigative zine. Palette strictly black, warm white, grayscale and fluorescent yellow-green (#ACF432) plus the two small red ink marks. No people, no logos, no extra words or numbers. No rectangular background and no cast shadow around the whole composition.
+```
+
+## Animation background prompt
+
+The built-in ImageGen tool edited [the original large illustration](src/img/storage-1402.webp) with transparency enabled.
+
+```text
+Edit target: this exact transparent 5:4 cut-paper photo montage of a self storage building with green rollup door, skyline, boxes. Prepare a clean background plate for animation. Make ONLY TWO removals:
+1. Completely remove the entire taped-on white price note, the black tape, the red marks and both prices on the lower right. Reveal the matching continuation of the ribbed lime-green door, the boxes in the dark opening, the right vertical gray door jamb and the torn base that the note was hiding.
+2. Remove the entire black rising zigzag graph arrow at the top. Keep all of the rest of the torn newspaper strip and the city skyline beneath it.
+Preserve the exact composition, building geometry, position, size, camera, textures, color and grain including the vivid fluorescent yellow-green. Keep the door partially open at the same height with grayscale cardboard boxes visible inside. Do not zoom out, change angle, or add objects. No words, numbers, price tags or signs. Keep the same transparent background around the irregular cutout.
 ```
 
 ## Illustration sheet prompt

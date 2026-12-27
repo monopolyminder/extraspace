@@ -15,15 +15,27 @@
         </div>
       </div>
       <figure class="hero-art">
-        <img src="/img/storage-1040.webp"
-          srcset="/img/storage-640.webp 640w, /img/storage-1040.webp 1040w, /img/storage-1402.webp 1402w"
-          sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
-          width="1402" height="1122" fetchpriority="high"
-          alt="Ilustración de una bodega con un aumento de renta de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}.">
+        <div class="scene" role="img" aria-label="Ejemplo ilustrativo. La renta mensual sube de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}. Tras un aviso de pago vencido, la puerta se cierra con candado. Aparece un aviso de subasta y se vende el contenido.">
+          <img src="/img/lockup-1040.webp"
+            srcset="/img/lockup-640.webp 640w, /img/lockup-1040.webp 1040w, /img/lockup-1402.webp 1402w"
+            sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
+            width="1402" height="1122" fetchpriority="high" alt="">
+          {{heroScene}}
+        </div>
         <figcaption>
-          <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Harlem, NY &nbsp;/&nbsp; Demanda de NYC, párr. 57 ↗</a>
+          <button type="button" class="scene-control" hidden
+            data-pause="Pausar" data-play="Reproducir" data-replay="Repetir">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M5 3h4v14H5zM12 3h4v14h-4z"/>
+              <path class="play" d="M5 2l12 8-12 8z"/>
+              <path class="replay" d="M3 3v5h5M3 8a7 7 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span></span>
+          </button>
+          <span>Ejemplo ilustrativo · <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Rentas, NYC párr. 57 ↗</a></span>
         </figcaption>
       </figure>
+      <script src="/scene.js" defer></script>
     </div>
     <dialog aria-labelledby="videoTitle" id="report">
       <div class="video-head">

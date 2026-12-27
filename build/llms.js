@@ -29,7 +29,7 @@ turndown.remove(['script', 'style']);
 function pageMarkdown({ doc, url }) {
   // Work on a copy of the exact article used to generate the page.
   const body = doc.body.cloneNode(true);
-  for (const node of body.querySelectorAll('svg, img, span.section-label, dialog, nav, .calculator')) node.remove();
+  for (const node of body.querySelectorAll('svg, img, button, span.section-label, dialog, nav, .calculator')) node.remove();
   for (const label of body.querySelectorAll('span.recourse-label')) {
     const paragraph = doc.createElement('p');
     paragraph.textContent = label.textContent;

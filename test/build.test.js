@@ -10,6 +10,29 @@ import { editions } from '../build/pages.js';
 import facts from '../src/data/facts.json' with { type: 'json' };
 import { validateSite } from '../build/validate.js';
 
+test('the rent illustration is localized and only loads on the homepages', () => {
+  for (const { page, lang, file } of editions) {
+    const doc = createDocument(readFileSync(join('dist', file), 'utf8'));
+    const home = page.slug === 'index';
+    assert.equal(doc.querySelectorAll('script[src="/scene.js"][defer]').length, home ? 1 : 0);
+    assert.equal(doc.querySelectorAll('.scene').length, home ? 1 : 0);
+    if (!home) continue;
+
+    const scene = doc.querySelector('.scene[role="img"]');
+    const description = scene.getAttribute('aria-label');
+    assert(description.includes(facts.nycOriginalRent) && description.includes(facts.nycIncreasedRent));
+    // The marker paths and share images are drawn for this particular example.
+    assert.deepEqual([facts.nycOriginalRent, facts.nycIncreasedRent], ['$120', '$320']);
+    const words = ['.monthly', '.due', '.auction', '.sold'].map(selector =>
+      scene.querySelector(selector + ' text').textContent);
+    assert.deepEqual(words, lang === 'es'
+      ? ['POR MES', 'PAGO VENCIDO', 'AVISO DE SUBASTA', 'VENDIDO']
+      : ['PER MONTH', 'PAST DUE', 'AUCTION NOTICE', 'SOLD']);
+    const button = doc.querySelector('button.scene-control[hidden]');
+    for (const state of ['pause', 'play', 'replay']) assert(button.getAttribute('data-' + state));
+  }
+});
+
 test('both editions expose the corresponding social card, story index and reader controls', () => {
   for (const { page, lang, file } of editions) {
     const doc = createDocument(readFileSync(join('dist', file), 'utf8'));
@@ -93,6 +116,7 @@ test('a broken build fails validation before publication', async t => {
 
   await reject('duplicate id', 'index.html', 'id="main"', 'id="top"', /duplicate.*top/);
   await reject('missing SVG filter', 'index.html', 'url(#wmink-nav)', 'url(#missing)', /missing anchor/);
+  await reject('missing shutter mask', 'index.html', 'url(#doorway)', 'url(#missing)', /missing anchor/);
   await reject('cross-page anchor', 'es/about.html', '</body>', '<a href="index.html#absent"></a></body>', /missing anchor/);
   await reject('broken image candidate', 'index.html', 'srcset="', 'srcset="/missing.png 1w, ', /missing local target/);
   await reject('broken social image', 'es/index.html', '/img/share-es.jpg', '/img/absent.jpg', /missing local target/);

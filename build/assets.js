@@ -12,6 +12,7 @@ const CSS_ORDER = [
   'base.css',
   'chrome.css',
   'layout.css',
+  'scene.css',
   'components.css',
   'footer.css',
   'responsive.css',
@@ -66,5 +67,5 @@ async function buildFavicons() {
 }
 
 export async function buildAssets() {
-  await Promise.all([buildJs('head.js'), buildJs('script.js'), buildFavicons(), copyStatic()]);
+  await Promise.all([buildJs('head.js'), buildJs('script.js'), buildJs('scene.js'), buildFavicons(), copyStatic()]);
 }
