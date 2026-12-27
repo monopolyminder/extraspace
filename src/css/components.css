@@ -94,7 +94,7 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
 .prep-note { border-block: 1px solid var(--rule); padding: 28px 0; }
 .prep-note ul { list-style: none; padding: 0; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
 .prep-note li { margin: 0; }
-.prep-note li:last-child { grid-column: 1 / -1; }
+.prep-note p { margin-top: 22px; }
 .prep-note label { cursor: pointer; display: flex; align-items: flex-start; gap: 13px; }
 .prep-note input { margin-top: 3px; flex: none; width: 21px; height: 21px; accent-color: var(--accent); }
 .prep-note input:checked + span { text-decoration: line-through; color: var(--text-muted); }
