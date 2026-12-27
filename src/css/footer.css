@@ -99,7 +99,8 @@
 }
 
 .footer-license a {
-  font-weight: 600;
+  font: inherit;
+  white-space: nowrap;
 }
 
 /* ─── SCROLL REVEAL (subtle, no shadows) ─── */
