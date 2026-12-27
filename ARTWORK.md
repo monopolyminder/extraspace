@@ -3,10 +3,18 @@
 The homepage illustration and the four section illustrations were generated with the built-in ImageGen tool and encoded as WebP with alpha transparency. The site serves these files locally.
 
 - [Small](src/img/storage-640.webp), [medium](src/img/storage-1040.webp) and [large](src/img/storage-1402.webp) versions show the same Harlem rent example from [paragraph 57 of the NYC complaint](https://www.nyc.gov/assets/dca/downloads/pdf/media/Complaint-DCWP-v-Extra-Space-Storage-2026.pdf#page=17). The prices are part of the artwork. If this example changes, update the images and both share cards alongside `facts.json`.
-- The animated homepage uses a separate background in [640](src/img/lockup-640.webp), [1040](src/img/lockup-1040.webp) and [1402](src/img/lockup-1402.webp) pixel widths. The [SVG layers](src/partials/scene.html) use the same 1402 × 1122 coordinates. The two handwritten prices are paths, so updating the rent example also requires redrawing those digits.
+- The animated homepage uses a separate background in [640](src/img/lockup-640.webp), [1040](src/img/lockup-1040.webp) and [1402](src/img/lockup-1402.webp) pixel widths. The [SVG layers](src/partials/scene.html) use the same 1402 × 1122 coordinates. The shutter, cartons, bear, locks and papers are drawn in SVG. The illustrated flyer prints the original rent from `facts.json`. The higher rent is drawn with marker paths that must be updated by hand if the example changes.
 - [The illustration sheet](src/img/illustrations.webp) holds four spots for How It Works, Stories, About and Sources. CSS selects each quadrant with `background-position`.
 - [English](src/img/share-en.jpg) and [Spanish](src/img/share-es.jpg) social cards are 1200 × 630 JPEG compositions using the homepage artwork, the local Anton typeface and the SVG textures.
 - The [original wordmark](src/partials/wordmark.html) uses SVG pen strokes and a Kalam fallback. The favicon, icons, highlight and paper grain are SVGs. [Anton](src/fonts/anton-LICENSE.txt) is distributed under the SIL Open Font License.
+
+## Editing the animation
+
+The [timeline](src/scene.js) pairs the four `.stack` groups with `loads` and the five `.digit` strokes with `strokes` in document order. The dollar sign takes two pen strokes. Each stroke uses a normalized path length of 1, including the thin marks along the edge of the pen.
+
+The latch appears after the shutter settles and disappears before it rises again. The monthly rate flyer clears first. Both notices rise with the shutter. The transform on `.posted-notices` compensates for the shutter’s position and tilt when closed. Check the [narrow-screen notice positions and Spanish type sizes](src/css/scene.css) when changing the paper shapes or lettering.
+
+The door opens fully and pauses before the first hand reaches in. In `sortBelongings`, times are relative to `sortingAt`. The move-in and foreground layers share SVG drawings so the cutouts can move beyond the doorway clip. The camera and toolbox use their handle positions as pivots. The loose bear pivots around its right paw. Keep the photo, papers and bear between the two bag layers so they pass behind the front rim. Both halves of the rim draw together as the knot appears, after the bear has fallen inside.
 
 ## Homepage prompt
 

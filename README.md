@@ -36,7 +36,11 @@ The Stories index comes from each `article.story-file` ID and its `h2`. Keep the
 
 The homepage calculator starts with the two Harlem rents from `facts.json`. Changes are calculated in cents in the browser. The annual figure is the monthly difference multiplied by 12, assuming both rates stay constant for a year.
 
-The silent illustration plays once on entering the viewport. It pauses out of view, in a hidden tab or while the CBS report is open. Reduced motion starts on the final frame with manual replay available. Without JavaScript, the illustration shows the rent change. The notices and sale illustrate a possible sequence of events. Only the two rent amounts refer to the Harlem example.
+The silent illustration plays once when it comes into view. Selecting “Rent Today!” on the flyer starts the animation from the beginning whenever the offer is visible. The animation pauses out of view, in a hidden tab or while the CBS report is open. With reduced motion enabled, it waits for the reader to select “Rent Today!” or “Move in”. Switching to reduced motion during playback pauses the cycle until the reader resumes it. Without JavaScript, the illustration shows the rent change.
+
+The sequence opens with a flyer advertising a low monthly rate. A renter moves in, with a teddy bear peeking out of the last box. Half a second after the renter’s lock settles, someone scribbles over “Low Monthly Rate,” crosses out the advertised rent and writes in a higher amount. A red lock snaps shut alongside the renter’s lock as the past-due notice goes up. The auction notice follows.
+
+After the sale, the two locks come off in turn. The notices rise with the door, revealing the same belongings. Gloved hands take the camera and toolbox. A framed photo falls into a trash bag. The bear lands on the floor. A hand drops it into the bag, pulls the drawstring shut and drags the bag away. The empty unit is advertised again at the original rate. “Move in” starts another cycle. Only the two rent amounts refer to the Harlem example. The flyer, auction and disposal are illustrative.
 
 ### Pages and publication
 

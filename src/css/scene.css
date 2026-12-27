@@ -23,6 +23,8 @@
 .hero-art a:hover { color: var(--accent); }
 .scene-control {
   display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   justify-content: center;
   min-height: 36px;
@@ -36,19 +38,33 @@
 .scene-control svg { width: 17px; }
 .scene-control path { display: none; }
 .scene-control[data-state=pause] .pause,
-.scene-control[data-state=play] .play,
-.scene-control[data-state=replay] .replay { display: block; }
+.scene-control[data-state=begin] .play,
+.scene-control[data-state=play] .play { display: block; }
 
 /* Keep the later lettering out of the first paint while the script loads. */
-.js .scene:not(.staged) :is(.graph, .strike, .ring, .digit) { visibility: hidden; }
-.js .scene:not(.staged) .monthly { opacity: 1; }
+.js .scene:not(.staged) .increase { visibility: hidden; }
+.js .scene:not(.staged) .monthly { opacity: 1; visibility: visible; }
+.js .scene:not(.staged) .offer-price { transform: translate(-12px, 6px) scale(1.05, 1.27); }
+.scene.staged .roller { opacity: 1; }
+
+/* Let clicks pass through the paper grain and marker strokes to the printed strip. */
+.scene :is(.price, .sorting) { pointer-events: none; }
+.scene .rent-today[role=button] { pointer-events: visiblePainted; cursor: pointer; user-select: none; }
+.scene .rent-today:is(:hover, :focus-visible) { fill: #c6ff32; }
+.scene .rent-today:is(:hover, :focus-visible) .rent-strip { fill: #131410; }
 
 .scene text { font-family: var(--display); }
-.scene .monthly text { font: 700 46px var(--mono); letter-spacing: 3px; }
+:lang(es) .scene .due text { font-size: 80px; transform: translateY(-6px); }
+:lang(es) .scene .auction > text { font-size: 71px; transform: translateY(-4px); }
 .scene .marker { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .scene .pivot { transform-box: fill-box; transform-origin: center; }
-.scene .padlock { transform-box: fill-box; transform-origin: 50% 10%; }
-.scene .notice { transform-box: fill-box; transform-origin: top center; }
+.scene :is(.renter-lock, .padlock) { transform-box: fill-box; transform-origin: 50% 10%; }
+.scene :is(.notice, .price) { transform-box: fill-box; transform-origin: top center; }
+.scene .corner { transform-box: fill-box; transform-origin: bottom right; }
+.scene .stack { transform-box: fill-box; transform-origin: bottom center; }
 @media (max-width: 950px) {
   .hero-art figcaption { font-size: 10px; }
+  /* Keep the notices inside the rails and clear of the price. */
+  .scene .due-sheet { transform: translate(417px, 432px) rotate(4.5deg) scale(1.13); }
+  .scene .auction-sheet { transform: translate(444px, 704px) rotate(-8.5deg) scale(1.086, 1.12); }
 }

@@ -15,7 +15,7 @@
         </div>
       </div>
       <figure class="hero-art">
-        <div class="scene" role="img" aria-label="Ejemplo ilustrativo. La renta mensual sube de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}. La puerta baja. Aparece un aviso de pago vencido al cerrarse un candado rojo. Luego aparece un aviso de subasta y se vende el contenido.">
+        <div class="scene" role="group" aria-label="Ejemplo ilustrativo. Solo las rentas provienen de la demanda de la ciudad de Nueva York. Un anuncio ofrece una tarifa mensual baja de {{fact.nycOriginalRent}}. Un inquilino guarda sus pertenencias. De la última caja asoma un osito de peluche. El inquilino cierra la unidad con candado. Un marcador rojo cubre «Tarifa mensual baja» con garabatos y tacha el precio. La renta sube a {{fact.nycIncreasedRent}}. Aparecen un candado rojo y un aviso de pago vencido. Se subasta el contenido. Quitan ambos candados y la puerta se levanta. Unas manos enguantadas se llevan una cámara y una caja de herramientas. Una foto enmarcada cae en una bolsa de basura. El osito cae al suelo. Una mano lo levanta por una pata, lo tira a la bolsa, la cierra y se la lleva a rastras. La unidad vacía vuelve a ofrecerse por {{fact.nycOriginalRent}} al mes.">
           <img src="/img/lockup-1040.webp"
             srcset="/img/lockup-640.webp 640w, /img/lockup-1040.webp 1040w, /img/lockup-1402.webp 1402w"
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
@@ -24,15 +24,14 @@
         </div>
         <figcaption>
           <button type="button" class="scene-control" hidden
-            data-pause="Pausar" data-play="Reproducir" data-replay="Repetir">
+            data-begin="Iniciar mudanza" data-pause="Pausar" data-play="Reanudar">
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path class="pause" d="M5 3h4v14H5zM12 3h4v14h-4z"/>
               <path class="play" d="M5 2l12 8-12 8z"/>
-              <path class="replay" d="M3 3v5h5M3 8a7 7 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
             <span></span>
           </button>
-          <span>Ejemplo ilustrativo · <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Rentas, NYC párr. 57 ↗</a></span>
+          <span>Manual del gancho y cambio · <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Demanda de NYC</a></span>
         </figcaption>
       </figure>
       <script src="/scene.js" defer></script>

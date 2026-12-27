@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1402 1122" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1402 1122" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Small repeating fields of grain keep the larger moving shapes inexpensive. -->
     <filter id="grain">
@@ -13,6 +13,9 @@
     <pattern id="toner" width="160" height="160" patternUnits="userSpaceOnUse">
       <rect width="160" height="160" filter="url(#grain)"/>
     </pattern>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="4.5" cy="4.5" r="2.6" fill="#12110f"/>
+    </pattern>
     <filter id="fibers" x="-10%" y="-15%" width="120%" height="130%">
       <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="3" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="8"/>
@@ -26,6 +29,11 @@
       <stop offset=".29" stop-color="#b3dc06"/><stop offset=".4" stop-color="#e6ff5e"/>
       <stop offset=".46" stop-color="#c5f503"/><stop offset=".86" stop-color="#b6e900"/>
       <stop offset=".91" stop-color="#87ad07"/><stop offset="1" stop-color="#394900"/>
+    </linearGradient>
+    <linearGradient id="exposure" x1=".42" y1="0" x2=".65" y2="1">
+      <stop stop-color="#0d1923" stop-opacity=".14"/>
+      <stop offset=".46" stop-color="#172638" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#060e15" stop-opacity=".66"/>
     </linearGradient>
     <linearGradient id="jamb-shade">
       <stop stop-opacity=".85"/><stop offset=".055" stop-opacity=".1"/>
@@ -51,44 +59,291 @@
       <stop offset=".3" stop-color="#ed2616"/><stop offset=".85" stop-color="#c00f09"/>
       <stop offset="1" stop-color="#840b07"/>
     </linearGradient>
+    <g id="shackle" class="marker">
+      <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="#111" stroke-width="42"/>
+      <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="url(#chrome)" stroke-width="30"/>
+      <path d="M-35 117V58Q-34 16 -1 9" stroke="#fff" stroke-width="6"/>
+    </g>
+    <g id="keyhole">
+      <circle cx="16" cy="141" r="33" fill="url(#chrome)" stroke="#000" stroke-width="5"/>
+      <path d="M11 141a11 11 0 1 1 10 0L26 161H6Z"/>
+    </g>
     <clipPath id="doorway">
-      <path d="M414 370 1184 475 1198 863 1193 1052 386 1080Z"/>
+      <path d="M413 369 1185 474 1198 863 1199 1049 388 1079 391 856Z"/>
     </clipPath>
+    <linearGradient id="concrete" x2="0" y2="1">
+      <stop stop-color="#161615"/><stop offset=".5" stop-color="#5a5956"/>
+      <stop offset="1" stop-color="#b6b4ae"/>
+    </linearGradient>
+    <linearGradient id="door-shadow" x2="0" y2="1">
+      <stop stop-opacity=".92"/><stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="panel" width="54" height="340" patternUnits="userSpaceOnUse">
+      <rect width="54" height="340" fill="#262625"/>
+      <path d="M3 0V340" stroke="#10100f" stroke-width="9"/>
+      <path d="M10 0V340M53 0V340" stroke="#525250" stroke-width="3"/>
+    </pattern>
+    <linearGradient id="kraft" x2=".95" y2=".25">
+      <stop stop-color="#dedbd6"/><stop offset=".08" stop-color="#c1bdb7"/>
+      <stop offset=".95" stop-color="#a8a49e"/><stop offset="1" stop-color="#898680"/>
+    </linearGradient>
+    <linearGradient id="carton-side" x2="1" y2=".2">
+      <stop stop-color="#151414"/><stop offset="1" stop-color="#575653"/>
+    </linearGradient>
+    <!-- Each carton is registered at its bottom left corner. -->
+    <g id="carton">
+      <path d="M-9 -10L147 -17 191 -1 43 7Z" opacity=".8"/>
+      <path d="M0 -10V-133L46 -129 48 0Z" fill="url(#carton-side)" stroke="#242220" stroke-width="2"/>
+      <path d="M46 -129L175 -128 184 -122 181 -21 183 -4 52 0 46 -7Z" fill="url(#kraft)" stroke="#272522" stroke-width="2"/>
+      <path d="M46 -129L62 -99 49 -114 51 -36 66 -21 75 -2 48 -2ZM182 -123L154 -111 176 -127Z" fill="#312e28" opacity=".35"/>
+      <path d="M3 -132L46 -128 176 -126M47 -127L50 -5M55 -24L67 -18 73 -3" fill="none" stroke="#eeeae2" stroke-width="3"/>
+      <path d="M106 -128L129 -128 129 -86 123 -89 119 -86 112 -88 106 -86Z" fill="#f3efe8" opacity=".74"/>
+      <path d="M77 -120L84 -44 81 -15M177 -99L180 -34 170 -5M119 -127L123 -96 115 -105" fill="#625e5a" opacity=".44"/>
+      <path d="M0 -131L46 -127 48 -2 0 -12Z" fill="url(#halftone)" opacity=".58"/>
+      <path d="M2 -131L181 -125 180 -4 49 -2 2 -12Z" fill="url(#toner)" opacity=".28"/>
+    </g>
+    <g id="upright" fill="#242320">
+      <path d="M0 13 8 0 16 13H11V30H5V13ZM18 13 26 0 34 13H29V30H23V13ZM0 33H34V37H0Z"/>
+    </g>
+    <!-- A worn toy peeking over the front flap of the last box. -->
+    <g id="bear">
+      <g stroke="#191815" stroke-width="5" fill="#a29c92">
+        <circle cx="-49" cy="-37" r="24"/><circle cx="49" cy="-37" r="24"/>
+        <path d="M-57 108Q-58 30 0 30T57 108Z"/>
+        <path d="M-59 2Q-57 -51 1 -52T59 5Q64 53 0 54T-59 2Z" fill="#d2cbbf"/>
+      </g>
+      <path d="M-62 -34Q-64 -55 -43 -45L-58 -27ZM42 -43Q66 -57 62 -29L58 -26Z" fill="#413c36"/>
+      <path d="M-57 -16Q-51 49 25 41L45 35Q13 67 -43 43ZM-57 100Q-48 59 -36 48L19 61 39 106Z" fill="url(#halftone)"/>
+      <ellipse cx="0" cy="19" rx="33" ry="25" fill="#fffbed"/>
+      <path d="M0 -51Q-5 -23 0 0" fill="none" stroke="#686052" stroke-width="3" stroke-dasharray="5 4"/>
+      <g fill="#191815">
+        <circle cx="-25" cy="-8" r="8"/><circle cx="25" cy="-8" r="8"/>
+        <path d="M-13 9C-15 -1 13 -1 13 9Q0 30 -13 9Z"/>
+      </g>
+      <path d="M0 16V25Q-8 33 -14 26M0 25Q9 33 14 26" fill="none" stroke="#191815" stroke-width="3"/>
+      <path d="M-33 47Q-18 58 2 56L33 47 30 80 0 66 -34 79Z" fill="#24221e"/>
+      <ellipse cx="0" cy="1" rx="60" ry="55" fill="url(#toner)" opacity=".22"/>
+      <path d="M-30 -10h6M21 -10h6" stroke="white" stroke-width="4"/>
+    </g>
+    <g id="paw">
+      <path d="M-18 0C-17 -25 19 -23 19 1L16 14Q2 26 -18 14Z" fill="#d2cbbf" stroke="#28231f" stroke-width="4"/>
+      <path d="M-7 9V17M6 9V17" stroke="#645d54" stroke-width="3"/>
+    </g>
+    <!-- The right paw is the pivot when the toy is picked up. -->
+    <g id="loose-bear" transform="translate(-88 -50)">
+      <g fill="#b9b1a3" stroke="#211f1a" stroke-width="5">
+        <path d="M-42 61Q-95 65 -81 118Q-65 140 -49 112L-26 82 44 87Q112 74 97 41Q87 26 70 40L38 53Z"/>
+        <path d="M-49 90Q-64 132 -27 148Q56 162 56 94Z"/>
+        <ellipse cx="-38" cy="145" rx="29" ry="33"/>
+        <ellipse cx="38" cy="145" rx="29" ry="33"/>
+      </g>
+      <use href="#bear"/>
+      <ellipse cx="0" cy="104" rx="32" ry="29" fill="#e1d8ca"/>
+      <path d="M0 81V126" fill="none" stroke="#857e73" stroke-width="3" stroke-dasharray="4 5"/>
+      <g fill="#e7dfd1" stroke="#706658" stroke-width="3">
+        <ellipse cx="-40" cy="146" rx="17" ry="20"/>
+        <ellipse cx="40" cy="146" rx="17" ry="20"/>
+      </g>
+      <use href="#paw" transform="translate(88 50) rotate(-100)"/>
+      <use href="#paw" transform="translate(-72 111) rotate(32)"/>
+    </g>
+    <!-- Both handles are centered on (0,0), just under the fingers. -->
+    <g id="camera">
+      <path d="M-66 44Q-44 -4 0 0T64 45" fill="none" stroke="#eee9dc" stroke-width="10"/>
+      <path d="M-66 44Q-44 -4 0 0T64 45" fill="none" stroke="#1b1917" stroke-width="5"/>
+      <path d="M-66 39V26H-40V39M41 39V28H58V39" fill="url(#chrome)" stroke="#191918" stroke-width="4"/>
+      <path d="M-72 35H-23L-14 17H16L28 35H72L75 112H-74Z" fill="#ddd9d0" stroke="#141413" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-72 55H73V105H-72Z" fill="#191917"/>
+      <path d="M-70 55H70V104H-70Z" fill="url(#toner)" opacity=".22"/>
+      <path d="M-69 41H-29M32 43H62" stroke="#fff" stroke-width="6"/>
+      <circle cx="0" cy="74" r="44" fill="url(#chrome)" stroke="#171715" stroke-width="5"/>
+      <circle cx="0" cy="74" r="34" fill="#181818" stroke="#fefdf3" stroke-width="4"/>
+      <circle cx="0" cy="74" r="23" fill="url(#steel)" stroke="#7b7a73" stroke-width="4"/>
+      <path d="M-19 76Q-20 54 4 55Z" fill="white"/>
+      <circle cx="10" cy="84" r="5" fill="#d6d5d0"/>
+      <circle cx="-56" cy="69" r="6" fill="#efeee7"/>
+    </g>
+    <g id="toolbox" stroke="#151513" stroke-linejoin="round">
+      <path d="M-36 37V0H36V37" fill="none" stroke="#dedcd4" stroke-width="11"/>
+      <path d="M-31 1H31" stroke="#242421" stroke-width="5"/>
+      <path d="M-84 51L-66 28H65L84 51V115H-84Z" fill="#cac7bf" stroke-width="6"/>
+      <path d="M-83 52H82V74H-83Z" fill="#55544e" stroke-width="4"/>
+      <path d="M-83 74H83V112H-83Z" fill="#242423" stroke-width="3"/>
+      <path d="M-80 80H78V111H-80Z" fill="url(#toner)" stroke="none" opacity=".22"/>
+      <path d="M-79 55L-63 33H61M-78 105H78" fill="none" stroke="#f4f1e9" stroke-width="4"/>
+      <path d="M-59 58H-40V92H-59ZM40 58H59V92H40Z" fill="url(#chrome)" stroke-width="3"/>
+      <path d="M-57 67H-42M42 67H57" stroke="white" stroke-width="5"/>
+    </g>
+    <g id="framed-photo">
+      <rect x="-60" y="-75" width="120" height="150" fill="#151514" stroke="#eee9df" stroke-width="4"/>
+      <rect x="-49" y="-64" width="98" height="128" fill="#fffbed"/>
+      <path d="M-40 -53H40V48H-40Z" fill="#a29f98"/>
+      <circle cx="17" cy="-31" r="13" fill="#fffdf3"/>
+      <path d="M-40 7L-17 -22 6 8 23 -4 40 14V48H-40Z" fill="#4a4946"/>
+      <path d="M-40 35L40 19V48H-40Z" fill="#24211e"/>
+      <path d="M-20 28V6L1 -10 23 6V28Z" fill="#f3f0e5"/>
+      <path d="M-27 9L1 -13 29 9M-6 28V13H3V28" stroke="#161614" stroke-width="6" fill="none"/>
+      <path d="M-40 -53H40V48H-40Z" fill="url(#toner)" opacity=".25"/>
+    </g>
+    <!-- Local origin at the lower left of the open carton, shared by both shots. -->
+    <g id="open-carton">
+      <path d="M4 -104L-11 -148 149 -155 194 -110Z" fill="#827b70" stroke="#3b3631" stroke-width="4"/>
+      <path d="M-1 -109L43 -130 218 -118 197 -72Z" fill="#191815"/>
+      <use href="#carton" transform="scale(1.16 .84)"/>
+      <path d="M2 -111L58 -106 41 -72 -18 -80Z" fill="#968f84" stroke="#3a3832" stroke-width="3"/>
+      <path d="M57 -105L212 -107 241 -69 73 -63Z" fill="#e1dcd4" stroke="#69645d" stroke-width="3"/>
+      <path d="M64 -105L216 -106M76 -71L134 -68" stroke="#fffaf0" stroke-width="4"/>
+      <path d="M132 -14Q83 -55 112 -54Q124 -56 132 -42C157 -78 179 -40 132 -14Z" fill="none" stroke="#282520" stroke-width="6"/>
+    </g>
+    <clipPath id="box-rim"><rect x="0" y="-280" width="220" height="173"/></clipPath>
+    <g id="box-toy">
+      <g clip-path="url(#box-rim)">
+        <use href="#bear" transform="translate(107 -193) rotate(-10)"/>
+      </g>
+      <use href="#paw" transform="translate(78 -108) rotate(12)"/>
+      <use href="#paw" transform="translate(166 -108) rotate(-9)"/>
+    </g>
+    <!-- A torn outer edge keeps the sleeve inside the collage as the hand reaches in. -->
+    <clipPath id="cutout-edge">
+      <path d="M0 0H1384L1389 241 1382 384 1393 428 1384 507 1393 548 1382 664 1391 680 1382 771 1395 829 1388 889 1393 961 1382 1028 1391 1116H14L7 948 15 907 8 832 17 698 10 633 15 518Z"/>
+    </clipPath>
+    <linearGradient id="canvas-glove" x2=".28" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset=".44" stop-color="#d7d4cb"/>
+      <stop offset=".82" stop-color="#9f9e99"/><stop offset="1" stop-color="#55544f"/>
+    </linearGradient>
+    <path id="sleeve" d="M105 -121L170 -147 193 -143 234 -161 252 -155 304 -177 334 -181 377 -199 405 -197 1030 -433 1137 -177 421 -27 382 -14 329 -9 295 -1 239 -4 215 5 182 -2 147 4Z"/>
+    <g id="glove" stroke="#181716" stroke-linejoin="round">
+      <use href="#sleeve" fill="#343331" stroke="#f4f1e8" stroke-width="6"/>
+      <path d="M146 -89L199 -43 180 -140 230 -64 269 -145 244 -50 331 -101 291 -24 400 -82 364 -36 1044 -237 1096 -183 380 -22 214 -2 158 -7Z" fill="#111110" stroke="none"/>
+      <path d="M182 -141L217 -110 229 -155ZM233 -154L266 -104 250 -155ZM272 -131L387 -194 344 -148ZM407 -190L999 -414 922 -362ZM370 -165L411 -132 471 -167 406 -149Z" fill="#aaa8a2" stroke="none"/>
+      <use href="#sleeve" fill="url(#toner)" opacity=".34" stroke="none"/>
+      <path d="M205 -132L268 -47 338 -126M386 -161L418 -180 794 -309" stroke="#dfddd3" stroke-width="4" stroke-dasharray="9 6" fill="none" opacity=".68"/>
+      <path d="M-65 -47Q-54 -76 -11 -78L39 -104Q56 -112 101 -113L138 -137 177 -34 124 -16Q106 12 62 12L9 5 -34 -13Z" fill="url(#canvas-glove)" stroke-width="6"/>
+      <path d="M-45 -54L7 -64 53 -92Q33 -58 95 -77L59 -53 111 -52 97 -20 137 -52 143 -32 88 1 43 2Z" fill="url(#halftone)" stroke="none"/>
+      <path d="M107 -126L154 -151 187 -17 143 -4Z" fill="url(#canvas-glove)" stroke-width="6"/>
+      <path d="M122 -121L149 -24M135 -127L160 -29M147 -129L170 -31" fill="none" stroke="#6b6963" stroke-width="5"/>
+      <path d="M65 -78L97 -83 73 -82M73 -70L113 -77M40 -88L57 -99" fill="none" stroke="#55544e" stroke-width="3"/>
+    </g>
+    <g id="fingers" stroke="#211f1a" stroke-width="5" stroke-linejoin="round" fill="url(#canvas-glove)">
+      <path d="M-35 -65Q-58 -70 -68 -39L-74 -11Q-78 7 -63 10Q-49 14 -44 -7L-34 -27Z"/>
+      <path d="M-9 -71Q-34 -85 -46 -54L-55 -17 -50 6Q-37 25 -25 6L-23 -22 -12 -39Z"/>
+      <path d="M22 -72Q-3 -86 -14 -58L-27 -17 -19 11Q-8 26 6 10L4 -16 21 -34Z"/>
+      <path d="M47 -77Q26 -86 13 -59L-1 -16 9 9Q24 22 33 4L29 -18 50 -39Z"/>
+      <path d="M98 -56Q81 -62 60 -49L32 -13Q15 16 42 17Q66 9 73 -5L103 -17"/>
+      <path d="M-62 -22L-51 -20M-46 -25L-29 -21M-16 -23L0 -18M11 -23L26 -18M51 -13L66 -1M-29 -57L-25 -45M8 -59L10 -41" stroke="#6e6960" stroke-width="3" fill="none"/>
+      <path d="M-62 -44L-55 -55M-38 -48L-33 -61M-6 -45L0 -61M19 -42L27 -60M48 -18L69 -41" stroke="#fffdf6" stroke-width="6" fill="none"/>
+    </g>
+    <!-- The photo and bear fall behind the near edge of the liner. -->
+    <linearGradient id="plastic" gradientUnits="userSpaceOnUse" x1="-190" y1="50" x2="190" y2="111">
+      <stop stop-color="#0b0b0b"/><stop offset=".18" stop-color="#383837"/>
+      <stop offset=".37" stop-color="#131312"/><stop offset=".65" stop-color="#282827"/>
+      <stop offset=".82" stop-color="#0c0c0b"/><stop offset="1" stop-color="#353534"/>
+    </linearGradient>
+    <g id="bag-back">
+      <path d="M-131 38L-150 -33Q-116 -52 -88 -42L-17 -53 58 -39 107 -51 148 -28 130 42Z" fill="#060605" stroke="#a9a8a2" stroke-width="5"/>
+      <path d="M-139 -30Q-116 -45 -86 -37L-14 -47 57 -34 104 -45 140 -27" fill="none" stroke="#e83623" stroke-width="10"/>
+      <path d="M-127 -19L-94 -24 -54 -14 -74 -26ZM44 -24L103 -33 120 -20 103 -26Z" fill="#565655"/>
+    </g>
+    <!-- Rounded, uneven base and radiating folds stay in place as the neck gathers. -->
+    <path id="sack" d="M-144 70Q-160 83 -169 119L-181 137Q-202 191 -171 220L-177 236 -126 238Q-91 253 -43 244L12 250 83 243Q134 254 163 226L187 221 177 200Q196 157 166 119L160 96 138 66"/>
+    <g id="bag-front">
+      <ellipse cx="0" cy="239" rx="188" ry="15" opacity=".48"/>
+      <use href="#sack" fill="url(#plastic)" stroke="#0c0c0b" stroke-width="6"/>
+      <path d="M-133 68Q-184 127 -167 188L-149 116 -109 91ZM-96 85L-135 179 -76 105ZM-75 230Q-113 217 -101 168L-120 186 -149 179 -122 205ZM71 241Q142 195 136 111L116 147 90 116 109 173ZM159 118L172 177 134 222 162 215 145 236 173 204Z" fill="#060606"/>
+      <path d="M-172 149Q-177 194 -152 209L-166 179ZM-166 129L-151 99 -119 77 -147 111ZM-146 160Q-134 97 -74 72L-118 114ZM-108 195L-85 133 -83 155ZM-137 222L-99 210 -113 223 -55 231ZM97 76L146 95 166 141 136 105ZM130 106L146 183 153 149ZM122 194L145 181 110 221Z" fill="#626260"/>
+      <path d="M-151 118L-141 104 -125 95M-168 167L-159 191M-118 137L-111 121M137 98L151 114M140 131L145 153M112 216L127 204" fill="none" stroke="#c6c5bf" stroke-width="4"/>
+      <use href="#sack" fill="url(#toner)" opacity=".16"/>
+    </g>
+    <g id="open-rim">
+      <path d="M-147 74L-128 33 -151 -30 -71 -9 -28 -16 36 -4 88 -10 147 -30 130 21 141 70" fill="url(#plastic)" stroke="#10100f" stroke-width="5"/>
+      <path d="M-151 99L-105 27 -89 36ZM-90 104L-55 17 -38 23ZM6 35L24 70 5 54ZM48 24L129 110 82 32ZM119 31L143 83 101 49Z" fill="#555554"/>
+      <path d="M-151 -30L-76 -12 -32 -18 33 -7 76 -14 149 -32 142 -4Q87 28 31 16L-30 10 -68 17 -143 -2Z" fill="#383735" stroke="#0c0c0c" stroke-width="5"/>
+      <path d="M-144 -18L-73 1 -32 -4 34 8 77 2 142 -17M-115 -9Q-160 -7 -160 50M125 -11Q159 -11 155 43" fill="none" stroke="#ef3821" stroke-width="10"/>
+      <path d="M-96 -8L-75 -3 -48 -7M51 2L78 -3 111 -11" fill="none" stroke="#ffaf8a" stroke-width="3"/>
+    </g>
+    <g id="tied-neck">
+      <path d="M-147 74Q-99 32 -59 17L-23 -22 -64 -74 -30 -68 -20 -99 16 -79 57 -92 42 -48 25 -24 63 19Q117 42 141 70" fill="url(#plastic)" stroke="#10100f" stroke-width="6"/>
+      <path d="M-49 -66L-22 -35 -32 -64ZM-14 -89L2 -41 10 -73ZM23 -44L50 -82 27 -74ZM-151 99L-28 -10 -71 49ZM-85 112L-12 2 -31 50ZM5 8L28 63 30 45ZM26 -3L70 63 137 101Z" fill="#686866"/>
+      <path d="M-101 61L-50 26M-55 58L-23 23M51 34L88 61M-15 -80L-7 -61" stroke="#e0e0da" stroke-width="4"/>
+      <path d="M-30 -25L28 -20M-26 -13L32 -24M18 -21Q56 -52 88 -33M27 -21Q58 -13 67 15" stroke="#e52b17" stroke-width="12" fill="none"/>
+      <path d="M-24 -28L15 -25M31 -31L52 -39" stroke="#ffb196" stroke-width="4"/>
+    </g>
     <g id="rib">
       <path fill="url(#slat-paint)" d="M0 0H830V29L0 35Z"/>
       <path d="M0 12 830 10" stroke="#f4ffaf" stroke-width="1.8" opacity=".8"/>
       <path d="M0 33 830 27" stroke="#2e3900" stroke-width="3"/>
     </g>
     <g id="tape" filter="url(#fibers)" fill="#141313">
-      <path id="tape-piece" d="M-91 -31H92L89 -14 94 -6 92 25 86 31H-87L-92 13 -89 2Z"/>
-      <use href="#tape-piece" fill="url(#toner)" opacity=".35" style="mix-blend-mode:screen"/>
-      <path d="M-86 24 83 21 M-25 -26 -7 -12 32 -14" stroke="#565450" stroke-width="2" fill="none"/>
+      <path id="tape-piece" d="M-91 -31H92L89 -14 94 -6 88 1 93 9 86 31H-87L-92 13 -89 2 -94 -5 -89 -9Z" opacity=".94"/>
+      <use href="#tape-piece" fill="url(#toner)" opacity=".33" style="mix-blend-mode:screen"/>
+      <path d="M-84 23L32 16 88 25 29 20ZM-60 -30L-30 27 -40 -4ZM40 -28L15 0 57 -30Z" fill="#ada99f" opacity=".4"/>
+      <path d="M-86 24 83 21M-25 -26 -7 -12 32 -14" stroke="#565450" stroke-width="2" fill="none"/>
     </g>
     <path id="bill" d="M1 5 41 2 62 6 81 0 132 3 154 1 270 3 341 -3 379 7 430 1 476 -4 468 54 476 78 470 115 478 169 470 215 475 252 472 295 480 373 473 417 449 413 392 421 365 415 298 420 258 414 231 417 198 411 100 422 70 416 35 420 -7 414 0 383 -5 360 2 307 0 278 9 250 0 219 8 177 1 145 6 113 -3 77Z"/>
-    <path id="sheet" d="M0 3 74 1 118 5 236 0 371 7 366 68 373 164 368 264 340 261 301 265 57 257 30 262 -3 254 3 175Z"/>
+    <path id="sheet" d="M0 3 74 1 118 5 236 0 371 7 366 68 373 164 369 219 323 263 301 265 57 257 30 262 -3 254 3 175Z"/>
+    <linearGradient id="curl" x1="0" y1="0" x2=".6" y2=".6">
+      <stop stop-color="#958e81"/><stop offset=".58" stop-color="#d8d1c5"/>
+      <stop offset="1" stop-color="#fffdf3"/>
+    </linearGradient>
     <g id="notice-paper">
-      <use href="#sheet" transform="translate(5 10)" fill="#111" opacity=".42"/>
-      <use href="#sheet" fill="#efe9da" stroke="#fff9ee" stroke-width="4"/>
-      <use href="#sheet" fill="url(#toner)" opacity=".26"/>
-      <path d="M2 91 366 53 53 91Z M288 2 314 258 298 6Z" fill="#99896c" opacity=".16"/>
-      <path stroke="#302e2a" stroke-width="6" d="M24 37H137M147 37H194M277 37H342M24 164H342M24 181H320M24 198H244"/>
-      <path stroke="#101010" stroke-width="12" d="M24 224H134M270 224H342"/>
+      <use href="#sheet" transform="translate(4 7)" fill="#0f0d09" opacity=".6"/>
+      <use href="#sheet" fill="#f3eddf" stroke="#fff9ee" stroke-width="4"/>
+      <path d="M2 91 366 53 53 91Z M288 2 314 258 298 6ZM6 243L136 201 49 243Z" fill="#857657" opacity=".18"/>
+      <path d="M6 95L334 56M290 3L316 253" fill="none" stroke="#fffef2" stroke-width="3"/>
+      <path stroke="#302e2a" stroke-width="5" d="M24 34H137M147 34H194M277 34H342M24 166H342M24 181H311M24 196H244"/>
+      <path stroke="#101010" stroke-width="12" d="M24 224H134M248 224H310"/>
+      <use href="#sheet" fill="url(#toner)" opacity=".29"/>
     </g>
-    <path pathLength="1" id="currency" d="M91 43C80 13 3 49 17 70S105 82 83 112Q62 142 6 136M69 4 38 159"/>
-    <path pathLength="1" id="two" d="M2 47Q47 11 67 30C90 52 6 109 1 139Q31 127 78 131"/>
-    <path pathLength="1" id="zero" d="M54 26C8 17 -16 140 30 140C83 141 109 21 54 26"/>
+    <g id="dogear">
+      <path d="M369 219L321 264 309 217Z" fill="#554d41" opacity=".6"/>
+      <path d="M369 219Q344 220 315 210L323 263Z" fill="url(#curl)" stroke="#fff9ee" stroke-width="2"/>
+    </g>
   </defs>
 
-  <!-- Draw the graph above the roofline. -->
-  <g class="marker graph" stroke="#141311" filter="url(#fibers)">
-    <path class="trend" pathLength="1" stroke-width="39" stroke-linecap="butt" d="M692 271 794 213 862 297 1025 140 1094 216 1274 43"/>
-    <path class="arrow-tip" pathLength="1" stroke-width="37" d="M1142 84 1284 34 1238 149"/>
-  </g>
-
-  <!-- A fixed mask keeps the moving metal curtain inside the two guide rails. -->
+  <!-- The bay covers the boxes in the static illustration. Everything inside
+       the opening shares the same rails and concrete threshold. -->
   <g clip-path="url(#doorway)" class="roller" opacity="0">
-    <g transform="translate(380 856) skewY(.86)">
+    <g class="interior">
+      <path d="M378 350H1204V1082H378Z" fill="url(#panel)"/>
+      <path d="M378 350H786V962L378 974Z" opacity=".56"/>
+      <path d="M378 350H1203V1058L785 960 378 973Z" fill="url(#halftone)" opacity=".68"/>
+      <path d="M786 520V962L1204 1054" stroke="#080808" stroke-width="12" fill="none"/>
+      <path d="M378 350H1204V471L786 531 378 505Z" fill="#121210"/>
+      <path d="M378 508L786 533 1204 473M378 678L786 694 1204 705" stroke="#080807" stroke-width="13" fill="none"/>
+      <path d="M378 514L786 539 1204 479M378 684L786 700 1204 711" stroke="#676660" stroke-width="3" fill="none" opacity=".55"/>
+      <path d="M395 384L786 531M653 403L894 515M898 438L1024 493" stroke="#383835" stroke-width="8" fill="none"/>
+      <path d="M378 973L787 960 1204 1051V1082H378Z" fill="url(#concrete)"/>
+      <path d="M384 1061L936 993 1201 1051 386 1082Z" fill="#f6f4ec" opacity=".23"/>
+      <path d="M548 966L833 1069M378 1013L986 1003" fill="none" stroke="#0a0a09" stroke-width="3" opacity=".54"/>
+      <path d="M380 1078L1203 1047" stroke="#dfddd4" stroke-width="7"/>
+      <!-- Stacks slide into the back of the unit first. -->
+      <g class="cargo">
+        <g class="stack back-row" opacity="0">
+          <use href="#carton" transform="translate(572 1006) scale(.91 .86)"/>
+          <use href="#carton" transform="translate(586 894) scale(.78 .6)"/>
+          <use href="#carton" transform="translate(745 1008) scale(.94 1.24)"/>
+          <path d="M572 996V890L586 887V812L729 817V889L745 893V844L918 852V1004L572 1012Z" opacity=".44"/>
+        </g>
+        <g class="stack left-box" opacity="0">
+          <use href="#carton" transform="translate(405 1048) scale(1.05 1.04)"/>
+          <use href="#camera" x="490" y="799"/>
+          <use href="#upright" transform="translate(475 970) scale(1.25)"/>
+          <path d="M406 994L450 1006 542 1004" stroke="#716d64" stroke-width="3" fill="none"/>
+        </g>
+        <g class="stack right-box" opacity="0">
+          <use href="#carton" transform="translate(701 1043) scale(1.12 1.15)"/>
+          <use href="#toolbox" x="798" y="781"/>
+        </g>
+        <g class="stack keepsakes" opacity="0">
+          <use href="#open-carton" x="532" y="1060"/>
+          <use href="#box-toy" x="532" y="1060"/>
+          <use href="#framed-photo" transform="translate(807 976) rotate(7)"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(380 735) skewY(2.6)">
       <g class="curtain">
+        <rect width="830" height="94" fill="url(#door-shadow)"/>
         <g class="slats"></g>
         <path d="M0 -16H830V7H0Z" fill="url(#steel)" stroke="#141414" stroke-width="3"/>
         <path d="M0 -15H830" stroke="#ddd" stroke-width="4"/>
@@ -96,6 +351,54 @@
         <rect x="280" y="-49" width="82" height="33" rx="4" fill="url(#chrome)" stroke="#282726" stroke-width="3"/>
         <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#171717" stroke-width="12"/>
         <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#ddd" stroke-width="5"/>
+        <path class="shade" d="M0 -745L830 -610V0H0Z" fill="url(#exposure)" opacity="0"/>
+        <!-- Counter the closed shutter's offset and tilt. Both papers then
+             travel with the slats and disappear under the lintel. -->
+        <g class="posted-notices" transform="skewY(2.1) translate(-380 -1075)">
+          <g class="due-sheet" transform="translate(424 448) rotate(4.5) scale(1.11)">
+            <g class="notice due" opacity="0" aria-hidden="true">
+              <use class="paper-shadow" href="#sheet" fill="#0d0e0a" opacity=".34"/>
+              <use href="#notice-paper"/>
+              <path d="M14 15H354V220L322 248H13ZM24 151H344" fill="none" stroke="#bd1d13" stroke-width="6"/>
+              <text x="25" y="135" fill="#c51e12" font-size="96" textLength="316" lengthAdjust="spacingAndGlyphs">{{late}}</text>
+              <path d="M24 47H343V140H24Z" fill="url(#toner)" opacity=".14"/>
+              <use class="corner" href="#dogear"/>
+              <use href="#tape" transform="translate(194 3) rotate(-8) scale(.76)"/>
+            </g>
+          </g>
+          <g class="auction-sheet" transform="translate(462 709) rotate(-8.5) scale(1.035 1.12)">
+            <g class="notice auction" opacity="0" aria-hidden="true">
+              <use class="paper-shadow" href="#sheet" fill="#0d0e0a" opacity=".34"/>
+              <use href="#notice-paper"/>
+              <path d="M9 43H362V142H9Z" fill="#171611"/>
+              <text x="18" y="126" fill="#fffdf5" font-size="82" textLength="335" lengthAdjust="spacingAndGlyphs">{{auction}}</text>
+              <path d="M9 43H362V142H9Z" fill="url(#toner)" opacity=".16"/>
+              <use class="corner" href="#dogear"/>
+              <use href="#tape" transform="translate(56 7) rotate(-12) scale(.74)"/>
+
+              <!-- Stamp the lower half of the notice, clear of the auction heading. -->
+              <g transform="translate(201 221) rotate(-4) scale(.54)">
+                <g class="sold pivot" opacity="0">
+                  <g filter="url(#fibers)">
+                    <rect x="-322" y="-115" width="644" height="230" rx="9" fill="#f6eddd" opacity=".96"/>
+                    <rect x="-313" y="-107" width="626" height="214" rx="10" fill="none" stroke="#c3180c" stroke-width="15"/>
+                    <path d="M-293 -87H293V87H-293Z" fill="none" stroke="#ce1d11" stroke-width="5"/>
+                    <text x="-273" y="70" font-size="161" fill="#c3180c" textLength="546" lengthAdjust="spacingAndGlyphs">{{sold}}</text>
+                    <path d="M-316 -41L-191 -52 -310 -35ZM-233 46L-47 34 -185 48ZM32 107L214 96 87 108ZM118 -57L205 -67 175 -56ZM245 50L317 35 289 51Z" fill="#fff8e9" opacity=".72"/>
+                    <rect x="-319" y="-113" width="638" height="226" rx="16" fill="url(#toner)" opacity=".28"/>
+                  </g>
+                </g>
+                <g class="flecks" opacity="0" fill="#ce1d11">
+                  <path d="M-364 -90l31 7-6 7z M-295 -143l18 13-3 6z M326 -42l53 -11-50 20z M-355 91l24 -13 3 10z"/>
+                  <circle cx="-324" cy="-128" r="6"/><circle cx="-366" cy="-62" r="4"/>
+                  <circle cx="-337" cy="36" r="8"/><circle cx="331" cy="-97" r="6"/>
+                  <circle cx="348" cy="72" r="7"/><circle cx="356" cy="-73" r="4"/>
+                  <circle cx="363" cy="61" r="3"/><circle cx="-308" cy="-153" r="4"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
       </g>
     </g>
     <rect x="380" y="350" width="830" height="742" fill="url(#toner)" opacity=".15"/>
@@ -103,108 +406,146 @@
     <path d="M379 350H1210V1092H379Z" fill="url(#lintel-shade)"/>
   </g>
 
-  <g transform="translate(475 649) rotate(3.3)">
-    <g class="notice due" opacity="0">
-      <use href="#notice-paper"/>
-      <text x="21" y="136" fill="#ca1c10" font-size="93" textLength="322" lengthAdjust="spacingAndGlyphs">{{late}}</text>
-      <use href="#tape" transform="translate(194 3) rotate(-5) scale(.7)"/>
+  <!-- Objects lifted out of the bay can cross the sill in front of the building. -->
+  <g class="sorting" opacity="0" aria-hidden="true" clip-path="url(#cutout-edge)">
+    <g class="take-camera">
+      <use href="#glove" transform="scale(-1 1)"/>
+      <use href="#camera" opacity="0"/>
+      <g transform="scale(-1 1)"><use href="#fingers"/></g>
+    </g>
+    <g class="take-toolbox">
+      <use href="#glove"/>
+      <use href="#toolbox" opacity="0"/>
+      <use href="#fingers"/>
+    </g>
+    <g class="bag"><use class="bag-mouth" href="#bag-back"/></g>
+    <g class="tipping" opacity="0">
+      <use href="#open-carton"/>
+      <use href="#box-toy"/>
+    </g>
+    <g class="tip-hand">
+      <g transform="scale(-.8 .8)">
+        <use href="#glove"/>
+        <use href="#fingers"/>
+      </g>
+    </g>
+    <g class="discard-photo" opacity="0"><use href="#framed-photo"/></g>
+    <g class="papers" opacity="0" fill="#f3edde" stroke="#403d37" stroke-width="4">
+      <path d="M-71 -38L42 -51 59 29 -53 42Z"/>
+      <path d="M-53 -44L62 -24 46 56 -67 37Z"/>
+      <path d="M-43 -17L33 -4M-47 -5L22 7M-48 12L1 21" stroke-width="5"/>
+    </g>
+    <ellipse class="toy-shadow" cx="731" cy="1057" rx="126" ry="13" opacity="0"/>
+    <g class="fallen-toy" opacity="0"><use href="#loose-bear"/></g>
+    <g class="bag">
+      <use href="#bag-front"/>
+      <use class="bag-knot" href="#tied-neck" opacity="0"/>
+      <use class="bag-mouth" href="#open-rim"/>
+    </g>
+    <g class="last-grab">
+      <use href="#glove"/>
+      <use href="#fingers"/>
     </g>
   </g>
 
-  <!-- The bolt slides into the side wall before the lock is fastened. -->
-  <g transform="translate(429 838) scale(.84)">
+  <!-- The renter's lock and the facility's red lock share a two-hole latch. -->
+  <g transform="translate(427 866) scale(.65)">
     <g class="hasp" opacity="0">
-      <rect x="-84" y="-36" width="162" height="77" rx="7" stroke="#151515" stroke-width="6" fill="url(#chrome)"/>
+      <rect x="-133" y="-36" width="211" height="77" rx="7" stroke="#151515" stroke-width="6" fill="url(#chrome)"/>
       <g class="bolt">
-        <path d="M-69 -16H28V17H-69Z" fill="url(#steel)" stroke="#222" stroke-width="5"/>
+        <path d="M-124 -16H28V17H-124Z" fill="url(#steel)" stroke="#222" stroke-width="5"/>
+        <circle cx="-94" cy="0" r="19" fill="#1a1918" stroke="#ccc" stroke-width="6"/>
         <circle cx="22" cy="0" r="22" fill="#1a1918" stroke="#ccc" stroke-width="6"/>
       </g>
       <rect x="-63" y="-28" width="29" height="53" rx="3" fill="url(#chrome)" stroke="#222" stroke-width="4"/>
       <circle cx="64" cy="-19" r="7" fill="#272423"/>
     </g>
-    <g class="padlock" opacity="0">
-      <g class="marker">
-        <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="#111" stroke-width="42"/>
-        <path d="M-29 116V58C-29 -14 69 -31 69 51V87" stroke="url(#chrome)" stroke-width="30"/>
-        <path d="M-35 117V58Q-34 16 -1 9" stroke="#fff" stroke-width="6"/>
+    <g transform="translate(-110 0) scale(.8)">
+      <g class="renter-lock" opacity="0">
+        <use href="#shackle"/>
+        <g class="lock-body">
+          <rect x="-67" y="71" width="178" height="148" rx="14" fill="#171717" stroke="#101010" stroke-width="6"/>
+          <rect x="-72" y="67" width="173" height="133" rx="10" fill="url(#chrome)" stroke="#222" stroke-width="7"/>
+          <path d="M-67 88H97M-67 101H97M-67 177H97M-67 190H97" stroke="#222" stroke-width="5" opacity=".7"/>
+          <use href="#keyhole"/>
+        </g>
       </g>
+    </g>
+    <g class="padlock" opacity="0">
+      <use href="#shackle"/>
       <g class="lock-body">
         <rect x="-67" y="77" width="192" height="146" rx="16" fill="#161106" opacity=".47"/>
         <rect x="-73" y="68" width="187" height="143" rx="14" fill="#750b07" stroke="#21100d" stroke-width="6"/>
         <rect x="-72" y="67" width="173" height="132" rx="10" fill="url(#red-enamel)" stroke="#910f07" stroke-width="5"/>
         <path d="M-60 86H90M-61 181H90" stroke="#ff9881" stroke-width="3"/>
         <path d="M-60 92H90M-61 187H90" stroke="#941007" stroke-width="4"/>
-        <circle cx="16" cy="141" r="33" fill="url(#chrome)" stroke="#000" stroke-width="5"/>
-        <path d="M11 141a11 11 0 1 1 10 0L26 161H6Z"/>
+        <use href="#keyhole"/>
         <rect x="-72" y="67" width="183" height="139" rx="10" fill="url(#toner)" opacity=".3"/>
       </g>
     </g>
   </g>
 
-  <g transform="translate(513 831) rotate(-6)">
-    <g class="notice auction" opacity="0">
-      <use href="#notice-paper"/>
-      <path d="M15 52H357V150H15Z" fill="#171611"/>
-      <text x="25" y="132" fill="#fffdf5" font-size="79" textLength="318" lengthAdjust="spacingAndGlyphs">{{auction}}</text>
-      <path d="M12 216Q194 188 284 197" fill="none" stroke="#d92416" stroke-width="10" filter="url(#ink)"/>
-      <use href="#tape" transform="translate(54 14) rotate(-15) scale(.63)"/>
-    </g>
-  </g>
-
-  <!-- Price card pinned to the right jamb. Each price is hand lettered. -->
-  <g transform="translate(844 682) rotate(-10)">
+  <!-- The printed offer stays behind the handwritten rent increase. -->
+  <g transform="translate(854 677) rotate(-9)">
     <g class="price">
-      <g filter="url(#fibers)">
-        <use href="#bill" fill="#141009" opacity=".28" transform="translate(-8 9)"/>
-        <use href="#bill" fill="#f3ece0" stroke="#fffdf2" stroke-width="7"/>
-        <use href="#bill" fill="url(#toner)" opacity=".27"/>
-        <path d="M3 149 410 98 0 163Z M75 415 456 264 438 274Z M11 255 89 236 9 269Z" fill="#746859" opacity=".17"/>
-        <path d="M0 165 321 111M68 415 368 300" stroke="white" opacity=".65" stroke-width="3"/>
+      <g transform="translate(0 -117) scale(1 1.28)" filter="url(#fibers)">
+        <use href="#bill" fill="#141009" opacity=".26" transform="translate(-4 14) skewX(-2)"/>
+        <use href="#bill" fill="#141009" opacity=".44" transform="translate(-6 6)"/>
+        <use href="#bill" fill="#f6efe0" stroke="#fffdf2" stroke-width="7"/>
+        <path d="M3 149 410 98 0 163Z M75 415 456 264 438 274Z M11 255 89 236 9 269Z M282 3L271 234 294 6Z" fill="#746859" opacity=".18"/>
+        <path d="M0 165 321 111M68 415 368 300M277 198 293 3" stroke="white" opacity=".75" stroke-width="4"/>
+        <path d="M1 22L5 5 41 2 62 6 81 0 118 3 12 10ZM479 327L473 403 439 407 455 397Z" fill="#fffcf4"/>
       </g>
-      <use href="#tape" transform="translate(268 -4) rotate(-4)"/>
-      <g class="marker" stroke="#12110f" stroke-width="19" filter="url(#ink)">
-        <g transform="translate(81 26) skewX(-5)">
-          <use href="#currency"/>
-          <path d="M112 50 146 24 126 136M106 140 152 134"/>
-          <use href="#two" x="177"/>
-          <use href="#zero" x="273"/>
+      <g class="offer" fill="#131410" text-anchor="middle">
+        <path d="M20 -92H455V-5H20Z"/>
+        <text aria-hidden="true" x="238" y="-21" fill="#c6ff32" font-size="63" textLength="397" lengthAdjust="spacingAndGlyphs">{{rateHeading}}</text>
+        <text class="offer-price" aria-hidden="true" x="238" y="179" font-size="180" textLength="364" lengthAdjust="spacingAndGlyphs">{{fact.nycOriginalRent}}</text>
+        <g class="monthly" opacity="0" visibility="hidden">
+          <g class="rent-today" aria-label="{{rentToday}} {{playAnimation}}">
+            <path class="rent-strip" d="M21 264H455V391H21Z" fill="#c6ff32" stroke="transparent" stroke-width="20"/>
+            <path d="M38 301H54L72 327 54 353H38L56 327ZM62 301H78L96 327 78 353H62L80 327Z" id="offer-arrows"/>
+            <use href="#offer-arrows" transform="translate(476 0) scale(-1 1)"/>
+            <text x="238" y="356" font-size="69" textLength="255" lengthAdjust="spacingAndGlyphs">{{rentToday}}</text>
+          </g>
         </g>
-        <g transform="translate(41 210) skewX(-5) scale(1.13)">
-          <use class="digit" href="#currency"/>
-          <path class="digit" pathLength="1" d="M119 43Q153 12 174 32C190 52 133 81 133 81C185 65 193 106 144 132Q102 153 97 120"/>
-          <use class="digit" href="#two" x="194"/>
-          <use class="digit" href="#zero" x="290"/>
+      </g>
+      <use href="#bill" transform="translate(0 -117) scale(1 1.28)" fill="url(#toner)" opacity=".22"/>
+      <use href="#tape" transform="translate(255 -123) rotate(-4) scale(.9)"/>
+      <!-- Thin, offset strokes give the broad marker a chisel edge on the downstrokes. -->
+      <g class="marker increase" stroke="#12110f" stroke-width="21" filter="url(#ink)">
+        <g class="digit">
+          <path pathLength="1" d="M145 260C132 226 51 272 72 294S157 301 121 336Q98 356 54 342"/>
+          <path pathLength="1" stroke-width="7" d="M141 255C122 217 49 267 63 292S148 307 115 333Q99 351 60 335"/>
+        </g>
+        <path class="digit" pathLength="1" stroke-width="13" d="M127 226Q108 281 80 365"/>
+        <g class="digit">
+          <path pathLength="1" d="M173 259C210 223 249 237 218 272Q202 290 179 301C234 285 239 335 190 354Q161 365 149 345"/>
+          <path pathLength="1" stroke-width="7" d="M173 254C210 214 257 234 224 274Q203 294 183 301C239 277 253 343 192 361Q161 371 150 351"/>
+        </g>
+        <g class="digit">
+          <path pathLength="1" d="M261 264C279 236 342 213 323 263C311 293 263 316 246 353Q291 342 320 347"/>
+          <path pathLength="1" stroke-width="6" d="M255 260C280 221 333 214 315 261C302 291 254 310 241 346Q297 334 325 340"/>
+        </g>
+        <g class="digit">
+          <path pathLength="1" d="M401 242C353 226 315 352 364 353C416 355 445 224 394 239"/>
+          <path pathLength="1" stroke-width="7" d="M399 245C362 225 320 349 368 355C423 359 453 222 394 237"/>
         </g>
       </g>
-      <g class="monthly" opacity="0" fill="#282521" text-anchor="middle">
-        <text x="240" y="304">{{monthly}}</text>
-        <path d="M47 228H428M47 351H428" stroke="#302e2a" stroke-width="3"/>
+      <g class="marker increase" fill="none" stroke="#e22112" filter="url(#ink)">
+        <path class="heading-strike" pathLength="1" stroke-width="11" stroke="#f33823"
+          d="M27 -31Q69 -60 149 -77C178 -84 78 -40 51 -20
+             C40 -10 188 -67 236 -74Q253 -77 143 -25
+             C116 -9 239 -58 286 -70Q339 -84 222 -20
+             C207 -11 364 -71 399 -75Q413 -77 316 -24
+             C300 -12 405 -48 449 -66Q456 -62 379 -20
+             Q364 -13 437 -40C364 -50 155 -35 24 -57"/>
+        <g class="strike">
+          <path pathLength="1" stroke-width="15" d="M34 146Q197 94 445 71"/>
+          <path pathLength="1" stroke-width="4" d="M29 139Q244 84 448 61"/>
+        </g>
+        <path class="ring" pathLength="1" stroke-width="11" d="M340 204C71 151 -86 327 84 380C232 426 456 396 463 281Q468 173 229 193"/>
+        <path class="ring" pathLength="1" stroke-width="6" d="M232 190C-13 194 -61 392 184 405S473 340 456 263Q442 185 288 199"/>
       </g>
-      <g class="marker" fill="none" stroke="#e22112" filter="url(#ink)">
-        <path class="strike" pathLength="1" stroke-width="13" d="M36 139Q235 91 442 85"/>
-        <path class="ring" pathLength="1" stroke-width="11" d="M340 194C53 152 -58 322 71 377C199 431 462 413 469 277Q475 160 249 192"/>
-        <path class="ring" pathLength="1" stroke-width="6" d="M247 185C-21 189 -77 410 198 405S475 332 461 251Q450 177 300 186"/>
-      </g>
-    </g>
-  </g>
-
-  <!-- The auction stamp lands on the door, leaving the two prices legible. -->
-  <g transform="translate(770 554) rotate(-8)">
-    <g class="sold pivot" opacity="0">
-      <g filter="url(#fibers)">
-        <rect x="-315" y="-109" width="630" height="218" rx="12" fill="#fff8e9" stroke="#fff8e9" stroke-width="16"/>
-        <rect x="-313" y="-107" width="626" height="214" rx="10" fill="none" stroke="#ce1d11" stroke-width="14"/>
-        <path d="M-293 -87H293V87H-293Z" fill="none" stroke="#ce1d11" stroke-width="5"/>
-        <text x="-273" y="70" font-size="161" fill="#ce1d11" textLength="546" lengthAdjust="spacingAndGlyphs">{{sold}}</text>
-        <rect x="-319" y="-113" width="638" height="226" rx="16" fill="url(#toner)" opacity=".31"/>
-      </g>
-    </g>
-    <g class="flecks" opacity="0" fill="#ce1d11">
-      <path d="M-364 -90l31 7-6 7z M-295 -143l18 13-3 6z M326 -42l53 -11-50 20z M-355 91l24 -13 3 10z"/>
-      <circle cx="-324" cy="-128" r="6"/><circle cx="-366" cy="-62" r="4"/>
-      <circle cx="-337" cy="36" r="8"/><circle cx="331" cy="-97" r="6"/>
-      <circle cx="348" cy="72" r="7"/><circle cx="356" cy="-73" r="4"/>
-      <circle cx="363" cy="61" r="3"/><circle cx="-308" cy="-153" r="4"/>
     </g>
   </g>
 </svg>

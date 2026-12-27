@@ -18,18 +18,62 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal(doc.querySelectorAll('.scene').length, home ? 1 : 0);
     if (!home) continue;
 
-    const scene = doc.querySelector('.scene[role="img"]');
+    const scene = doc.querySelector('.scene[role="group"]');
     const description = scene.getAttribute('aria-label');
-    assert(description.includes(facts.nycOriginalRent) && description.includes(facts.nycIncreasedRent));
+    assert.deepEqual(description.match(/\$\d+/g), [
+      facts.nycOriginalRent, facts.nycIncreasedRent, facts.nycOriginalRent,
+    ]);
     // The marker paths and share images are drawn for this particular example.
     assert.deepEqual([facts.nycOriginalRent, facts.nycIncreasedRent], ['$120', '$320']);
-    const words = ['.monthly', '.due', '.auction', '.sold'].map(selector =>
+    assert.match(description, lang === 'es' ? /osito de peluche.*bolsa de basura/ : /teddy bear.*trash bag/);
+    const caption = doc.querySelector('.hero-art figcaption > span');
+    assert.equal(caption.textContent, lang === 'es'
+      ? 'Manual del gancho y cambio · Demanda de NYC'
+      : 'Bait and Switch Playbook · NYC complaint');
+    const source = caption.querySelector('a');
+    assert.equal(source.textContent, lang === 'es' ? 'Demanda de NYC' : 'NYC complaint');
+    assert(source.getAttribute('href').endsWith('#page=17'));
+    // The four moving loads and five pen strokes each have an individual cue.
+    assert.equal(scene.querySelectorAll('.cargo .stack').length, 4);
+    assert.equal(scene.querySelectorAll('.increase .digit').length, 5);
+    assert(scene.querySelector('.increase .heading-strike[pathLength="1"]'));
+    // Both shots use the same prop drawings on either side of the door clip.
+    const sorting = scene.querySelector('.sorting[opacity="0"][aria-hidden="true"]');
+    assert(!sorting.closest('.roller'));
+    for (const id of ['camera', 'toolbox', 'framed-photo', 'open-carton', 'box-toy']) {
+      assert(scene.querySelector(`.cargo .stack use[href="#${id}"]`));
+      assert(sorting.querySelector(`use[href="#${id}"]`));
+    }
+    assert(scene.querySelector('#box-toy use[href="#bear"]'));
+    assert(scene.querySelector('#loose-bear use[href="#bear"]'));
+    assert.equal(sorting.querySelectorAll('.bag').length, 2);
+    assert.equal(sorting.querySelectorAll('.bag .bag-mouth').length, 2);
+    assert(sorting.querySelector('.bag .bag-knot[href="#tied-neck"]'));
+    assert(scene.querySelector('.curtain .posted-notices .due'));
+    assert(scene.querySelector('.curtain .posted-notices .auction .sold'));
+    assert(!scene.querySelector('.curtain .bolt'));
+    assert(scene.querySelector('.hasp[opacity="0"] .bolt'));
+    // Without JavaScript, the background and handwritten increase are visible.
+    assert.equal(scene.querySelector('.roller').getAttribute('opacity'), '0');
+    assert.equal(scene.querySelector('.monthly').getAttribute('visibility'), 'hidden');
+    const offer = Array.from(scene.querySelectorAll('.offer text'), node => node.textContent);
+    assert.deepEqual(offer, lang === 'es'
+      ? ['TARIFA MENSUAL BAJA', facts.nycOriginalRent, '¡RENTE HOY!']
+      : ['LOW MONTHLY RATE', facts.nycOriginalRent, 'RENT TODAY!']);
+    const strip = scene.querySelector('.monthly .rent-today');
+    assert.equal(strip.getAttribute('aria-label'), lang === 'es'
+      ? '¡RENTE HOY! Reproducir la animación desde el inicio'
+      : 'RENT TODAY! Play the animation from the start');
+    assert(!strip.closest('[aria-hidden="true"]'));
+    const words = ['.due', '.auction', '.sold'].map(selector =>
       scene.querySelector(selector + ' text').textContent);
     assert.deepEqual(words, lang === 'es'
-      ? ['POR MES', 'PAGO VENCIDO', 'AVISO DE SUBASTA', 'VENDIDO']
-      : ['PER MONTH', 'PAST DUE', 'AUCTION NOTICE', 'SOLD']);
+      ? ['PAGO VENCIDO', 'AVISO DE SUBASTA', 'VENDIDO']
+      : ['PAST DUE', 'AUCTION NOTICE', 'SOLD']);
     const button = doc.querySelector('button.scene-control[hidden]');
-    for (const state of ['pause', 'play', 'replay']) assert(button.getAttribute('data-' + state));
+    assert.equal(button.getAttribute('data-begin'), lang === 'es' ? 'Iniciar mudanza' : 'Move in');
+    assert(button.querySelector('path.play'));
+    for (const state of ['pause', 'play']) assert(button.getAttribute('data-' + state));
   }
 });
 

@@ -15,7 +15,7 @@
         </div>
       </div>
       <figure class="hero-art">
-        <div class="scene" role="img" aria-label="Illustrative scenario. Monthly rent rises from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}. The shutter closes. A past-due notice appears as a red padlock snaps shut. An auction notice appears, then the contents are sold.">
+        <div class="scene" role="group" aria-label="Illustrative scenario. Only the rents come from the NYC complaint. A flyer advertises a low monthly rate of {{fact.nycOriginalRent}}. A renter moves in. A teddy bear peeks out of the last box. Once the renter locks the unit, a red marker scribbles out “Low Monthly Rate” and crosses out the price. The rent jumps to {{fact.nycIncreasedRent}}. A red padlock and past-due notice appear. The contents are sold at auction. Both locks come off and the door rolls up. Gloved hands take a camera and a toolbox. A framed photo falls into a trash bag. The bear lands on the floor. A hand picks it up by one paw, drops it into the bag, pulls the bag shut and drags it away. The empty unit is advertised again for {{fact.nycOriginalRent}} a month.">
           <img src="/img/lockup-1040.webp"
             srcset="/img/lockup-640.webp 640w, /img/lockup-1040.webp 1040w, /img/lockup-1402.webp 1402w"
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
@@ -24,15 +24,14 @@
         </div>
         <figcaption>
           <button type="button" class="scene-control" hidden
-            data-pause="Pause" data-play="Play" data-replay="Replay">
+            data-begin="Move in" data-pause="Pause" data-play="Resume">
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path class="pause" d="M5 3h4v14H5zM12 3h4v14h-4z"/>
               <path class="play" d="M5 2l12 8-12 8z"/>
-              <path class="replay" d="M3 3v5h5M3 8a7 7 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
             <span></span>
           </button>
-          <span>Illustrative scenario · <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Rent figures, NYC ¶57 ↗</a></span>
+          <span>Bait and Switch Playbook · <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">NYC complaint</a></span>
         </figcaption>
       </figure>
       <script src="/scene.js" defer></script>
