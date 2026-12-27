@@ -1,119 +1,92 @@
-    <nav class="section-rail" id="sectionRail" aria-label="Navegación de secciones">
-    <span class="rail-fill" aria-hidden="true"></span>
-    <a class="rail-link" href="#lawsuits"><span class="rail-label">Demandas</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#hidden"><span class="rail-label">A Plena Vista</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#faq"><span class="rail-label">Preguntas</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#action"><span class="rail-label">Tomar Acción</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#protect"><span class="rail-label">Protéjase</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#deep-dive"><span class="rail-label">A Fondo</span><span class="rail-dot" aria-hidden="true"></span></a>
-  </nav>
-
   <!-- include nav -->
 
   <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-layout">
-        <div class="hero-media">
-          <div class="hero-video-frame" id="heroVideoHost">
-            <a
-              class="hero-video-facade js-yt-facade"
-              id="heroVideoTrigger"
-              href="https://www.youtube.com/watch?v=ZHKLErRY-Zo"
-              target="_blank"
-              rel="noopener"
-              data-yt-id="ZHKLErRY-Zo"
-              aria-label="Reproducir video (en inglés): panorama de Extra Space Storage y las quejas de consumidores"
-            >
-              <img
-                class="hero-video-poster"
-                src="/img/hero-video-poster-960.webp"
-                srcset="/img/hero-video-poster-480.webp 480w, /img/hero-video-poster-960.webp 960w, /img/hero-video-poster-1280.webp 1280w"
-                sizes="(max-width: 900px) calc(100vw - 44px), 340px"
-                alt=""
-                width="1280"
-                height="720"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              >
-              <div class="yt-facade-chrome" aria-hidden="true">
-                <div class="yt-facade-top">
-                  <div class="yt-facade-meta">
-                    <span class="yt-facade-title">NYC sues self-storage company over pricing</span>
-                    <span class="yt-facade-channel">CBS New York</span>
-                  </div>
-                </div>
-                <div class="yt-facade-play-wrap">
-                  <span class="yt-facade-play-btn">
-                    <svg class="yt-facade-play-triangle" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path fill="#ffffff" d="M8 4 L8 20 L20 12 Z"/>
-                    </svg>
-                  </span>
-                </div>
-                <div class="yt-facade-bottom">
-                  <span class="yt-facade-watermark">CBS NEWS <em>NEW YORK</em></span>
-                  <span class="yt-facade-watch-pill">
-                    <span class="yt-facade-brand">
-                      <svg class="yt-facade-brand-mark" viewBox="0 0 24 18" width="22" height="17" focusable="false" aria-hidden="true">
-                        <rect width="24" height="18" rx="4" fill="#ff0000"/>
-                        <path fill="#ffffff" d="M9.5 4.5v9l7.5-4.5-7.5-4.5z"/>
-                      </svg>
-                      <span class="yt-facade-brand-name">YouTube</span>
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="hero-copy">
-          <h1 class="hero-megatitle">
-            <span class="hero-megatitle-line">No Es Una</span>
-            <span class="hero-megatitle-line">Bodega.</span>
-            <span class="hero-megatitle-line hero-megatitle-line--accent">Es Una Trampa.</span>
-          </h1>
-          <div class="hero-text">
-            <p class="hero-lead">Extra Space Storage no es una empresa de almacenamiento de barrio: es un REIT de Wall Street (NYSE: EXR).</p>
-            <p class="hero-sub">El acuerdo de cumplimiento de NYC de {{date.settled.month}} y varias demandas colectivas describen el mismo manual: anunciar una tarifa baja y luego usar precios algorítmicos y consolidación de mercado para subirla una vez que sus pertenencias están adentro. El Better Business Bureau ha registrado más de {{fact.bbbComplaints}} quejas.</p>
-          </div>
-          <div class="hero-ctas">
-            <a href="#action" class="cta-btn hero-cta">Presentar una Queja &darr;</a>
-            <a href="how-it-works.html" class="cta-btn cta-btn--outline hero-cta">Ver el Modelo de Negocio &rarr;</a>
-            <p class="cta-note">¿Tiene su propia historia? <a href="mailto:stories@extraspacescam.com">Compártala con nosotros</a></p>
-          </div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Investigación independiente</span>
+        <h1>No es una<br> bodega.<br> <mark>Es una trampa.</mark></h1>
+        <p>Los clientes de <strong>Extra Space Storage</strong> denuncian que la empresa los atrae con precios bajos y sube la renta una vez que guardan sus cosas. Conozca las pruebas y cómo defenderse.</p>
+        <div class="hero-ctas">
+          <a class="cta-btn" href="#lawsuits">Ver las pruebas <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v24M6 18l10 10 10-10"/></svg></a>
+          <a class="watch" id="heroVideoTrigger" href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" data-yt-id="ZHKLErRY-Zo">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M13 10v12l10-6z" fill="currentColor"/></svg>
+            Ver video de CBS
+          </a>
         </div>
       </div>
+      <figure class="hero-art">
+        <img src="/img/storage-1040.webp"
+          srcset="/img/storage-640.webp 640w, /img/storage-1040.webp 1040w, /img/storage-1402.webp 1402w"
+          sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
+          width="1402" height="1122" fetchpriority="high"
+          alt="Ilustración de una bodega con un aumento de renta de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}.">
+        <figcaption>
+          <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Harlem, NY &nbsp;/&nbsp; Demanda de NYC, párr. 57 ↗</a>
+        </figcaption>
+      </figure>
     </div>
+    <dialog aria-labelledby="videoTitle" id="report">
+      <div class="video-head">
+        <strong id="videoTitle">CBS New York · NYC demanda a empresa de almacenamiento por sus tarifas (en inglés)</strong>
+        <form method="dialog"><button aria-label="Cerrar video">×</button></form>
+      </div>
+      <div id="heroVideoHost"></div>
+      <a href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+    </dialog>
   </header>
 
-  <!-- ─── DEMANDAS ─── -->
-  <section id="lawsuits" class="section band-alt">
+  <div class="record">
     <div class="container">
-      <span class="section-label">En el Registro</span>
-      <h2>Demandas</h2>
-      <p class="section-intro">
-        En febrero de 2026, la Ciudad de Nueva York demandó a Extra Space
-        Storage. El caso se resolvió el {{date.settled}} por {{fact.settlementMillions}} millones
-        ({{fact.restitutionMillions}} millón en restitución más {{fact.penalties}} en sanciones), sin admisión de
-        responsabilidad. Agencias de gobierno y tribunales ya han tomado
-        acciones formales antes. Esto es lo que consta en el registro.
-      </p>
+      <a href="#calculator">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 25 12 15l6 6L30 7M20 7h10v10"/></svg>
+        <strong>{{fact.nycRentIncrease}}</strong>
+        <span>Aumento en un caso de NYC</span>
+      </a>
+      <a href="#complaints">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h20q3 0 3 3v14q0 3-3 3H14l-8 6v-6q-3 0-3-3V7q0-3 3-3ZM9 11h14M9 17h9"/></svg>
+        <strong>{{fact.bbbComplaints}}+</strong>
+        <span>Quejas ante el BBB en 3 años</span>
+      </a>
+      <a href="#lawsuits">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 15 2l10 10-9 9zM8 9l10 10M13 4l10 10M21 16l9 9-3 3-9-9M2 29h15M5 25h9"/></svg>
+        <strong>{{fact.settlementMillions}}M</strong>
+        <span>Acuerdo con NYC</span>
+      </a>
+      <a href="how-it-works.html#monopoly">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 28V10L16 3l14 7v18h-6V14H8v14ZM8 28h16M8 19h16M8 24h16"/></svg>
+        <strong>{{fact.stores}}</strong>
+        <span>Instalaciones de almacenaje</span>
+      </a>
+    </div>
+  </div>
 
-      <div class="claim-callout" role="note">
-        <span class="claim-callout-badge">Podrían deberle dinero</span>
-        <div class="claim-callout-body">
-          <h4>¿Alquiló con Extra Space en la Ciudad de Nueva York entre el {{date.claimStart}} y el {{date.claimEnd}}?</h4>
-          <p>El acuerdo creó un <strong>fondo de restitución de {{fact.restitutionMillions}} millón</strong> para clientes cuyas pertenencias se dañaron por plagas, moho o filtraciones, cuya renta subió dentro de los primeros seis meses o más de un {{fact.claimRateThreshold}}, o cuyas pertenencias se subastaron sin el aviso debido. Presentar un reclamo es gratis, pero el plazo cierra el <strong>{{date.claimDeadline}}</strong>, o antes si se agota el fondo.</p>
+  <section id="lawsuits" class="section">
+    <div class="container">
+      <div class="case-lead">
+        <div>
+          <span class="section-label">En el expediente</span>
+          <h2>Demandas y acuerdos</h2>
+          <p class="section-intro">En febrero de 2026, la Ciudad de Nueva York demandó a Extra Space Storage por presuntos precios engañosos, cargos y condiciones insalubres. El {{date.settled}}, la empresa acordó pagar <strong>{{fact.settlementMillions}} millones</strong> sin admitir responsabilidad.</p>
+          <a class="source-link" href="{{cite.nycComplaint}}" target="_blank" rel="noopener">Leer la demanda (PDF en inglés) ↗</a>
+          <a class="source-link" href="how-it-works.html#response">La respuesta de Extra Space →</a>
         </div>
-        <a href="{{cite.nycSettlement}}" class="cta-btn cta-btn--green claim-callout-cta" target="_blank" rel="noopener">Vea si califica &rarr;</a>
+        <aside class="claim-callout">
+          <span class="recourse-label">Fondo de restitución de NYC</span>
+          <h3>¿Alquiló en la ciudad de Nueva York?</h3>
+          <p>Si alquiló con Extra Space entre el {{date.claimStart}} y el {{date.claimEnd}}, podría recibir parte del fondo de {{fact.restitutionMillions}} millón por daños, aumentos de renta o subastas indebidas. Se incluyen aumentos en los primeros seis meses o superiores al {{fact.claimRateThreshold}} durante el alquiler.</p>
+          <p>El plazo vence el <strong>{{date.claimDeadline}}</strong> o antes si se agota el fondo.</p>
+          <a href="{{cite.nycSettlement}}" class="cta-btn" target="_blank" rel="noopener">Ver requisitos en NYC.gov ↗</a>
+        </aside>
       </div>
 
-      <div class="case-featured case-card">
-        <div class="case-badge case-badge--lead">2026 &middot; Resuelta &middot; Acción gubernamental</div>
-        <h3>Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) v. Extra Space Storage</h3>
+      <details class="case-entry">
+        <summary>
+          <span class="case-badge case-badge--lead">2026 &middot; Resuelta &middot; Acción gubernamental</span>
+          <span>Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) v. Extra Space Storage</span>
+        </summary>
         <p class="case-court">Tribunal Supremo de Nueva York (Condado de Nueva York) &mdash; presentada por el DCWP de NYC</p>
         <div class="case-highlights">
-          <p class="case-highlight">Documenta aumentos de tarifa de hasta <strong>{{fact.nycRentIncrease}} en un solo mes</strong></p>
+          <p class="case-highlight">Describe un aumento de <strong>aproximadamente el {{fact.nycRentIncrease}} en el plazo de un año</strong> para una clienta de Harlem</p>
           <p class="case-highlight">Alega precios con gancho y cambio (bait-and-switch), cargos basura, unidades infestadas de plagas y prácticas predatorias</p>
           <p class="case-highlight">Resuelta por <strong>{{fact.settlementMillions}} millones</strong> el {{date.settled}} &mdash; {{fact.restitutionMillions}} millón en restitución más {{fact.penalties}} en sanciones (sin admisión de responsabilidad)</p>
         </div>
@@ -126,21 +99,24 @@
           <li>Desde el 25 de agosto de 2026, bajo la <strong>Ley Local 171 de 2025</strong>, toda instalación de autoalmacenamiento en NYC debe tener licencia del DCWP, una norma que el Concejo Municipal adoptó en respuesta a los precios con gancho y cambio en toda la industria</li>
         </ul>
         <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">Fuente: comunicado oficial de NYC.gov (en inglés) &rarr;</a>
-      </div>
+      </details>
 
-      <div class="case-card case-card--pending">
-        <div class="case-badge">2026 &middot; En curso &middot; Demanda colectiva propuesta</div>
-        <h3>Reyes v. Extra Space Storage, Inc.</h3>
+      <details class="case-entry">
+        <summary>
+          <span class="case-badge">2026 &middot; En curso &middot; Demanda colectiva propuesta</span>
+          <span>Reyes v. Extra Space Storage, Inc.</span>
+        </summary>
         <p class="case-court">Tribunal Federal de Distrito, Distrito Oeste de Nueva York (6:26-cv-06494)</p>
         <ul>
           <li>Alega que Extra Space <strong>subastó las pertenencias de miembros del servicio militar sin una orden judicial</strong>, como lo exige la Ley de Alivio Civil para Miembros del Servicio (SCRA), mientras estaban en servicio activo o dentro de los 90 días posteriores</li>
           <li>Alega que Extra Space <strong>se benefició de esas ventas</strong> y se apropió indebidamente de los bienes de los miembros del servicio, mientras promocionaba su almacenamiento directamente al personal militar cerca de las bases</li>
           <li>Busca el valor de las pertenencias perdidas, las ganancias de las ventas y una orden que obligue a Extra Space a obtener una orden judicial antes de vender la unidad de un miembro del servicio en activo</li>
-          <li>Extra Space busca llevar el caso a arbitraje individual; el tribunal aún no ha decidido</li>        </ul>
+          <li>Extra Space busca llevar el caso a arbitraje individual; el tribunal aún no ha decidido</li>
+        </ul>
         <p class="source-link">Fuente: PACER &mdash; demanda enmendada (ECF No. 20) y moción de desestimación de Extra Space (ECF No. 40), en inglés</p>
-      </div>
+      </details>
 
-      <details class="case-collapse" open>
+      <details class="case-collapse">
         <summary class="cases-subhead">Casos anteriores</summary>
 
         <div class="cases-grid cases-grid--archive">
@@ -199,8 +175,10 @@
         </div>
       </details>
 
-      <div class="bbb-note">
-        <h3>Más de {{fact.bbbComplaints}} Quejas ante el Better Business Bureau</h3>
+      <details class="case-entry" id="complaints">
+        <summary>
+          <span>Más de {{fact.bbbComplaints}} Quejas ante el Better Business Bureau</span>
+        </summary>
         <p>
           Además de las demandas, el Better Business Bureau ha registrado
           <strong>más de {{fact.bbbComplaints}} quejas</strong> contra Extra Space Storage tan
@@ -211,6 +189,35 @@
           empresa.
         </p>
         <a href="{{cite.bbbComplaints}}" class="source-link" target="_blank" rel="noopener">Ver el perfil de quejas en el Better Business Bureau (en inglés) &rarr;</a>
+      </details>
+    </div>
+  </section>
+
+  <section class="calculator" id="calculator" aria-labelledby="calc-heading">
+    <div class="container">
+      <div>
+        <span class="section-label">Calculadora de renta</span>
+        <h2 id="calc-heading">¿Cuánto más está pagando?</h2>
+        <p>Según la <a href="{{cite.nycComplaint}}#page=17">demanda de NYC</a>, la renta mensual de una clienta de Harlem pasó de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en el plazo de un año. <span class="calc-prompt">Ingrese sus tarifas para ver la diferencia.</span></p>
+      </div>
+      <div class="comparison">
+        <div class="rates">
+          <label>Renta original
+            <input id="original" inputmode="decimal" value="{{fact.nycOriginalRent}}" maxlength="12" autocomplete="off">
+          </label>
+          <label>Renta actual
+            <input id="current" inputmode="decimal" value="{{fact.nycIncreasedRent}}" maxlength="12" autocomplete="off">
+          </label>
+        </div>
+        <output for="original current" aria-live="polite">
+          <span class="calc-error" hidden>Ingrese dos cantidades positivas en dólares, con hasta dos decimales.</span>
+          <span class="totals">
+            <span><b></b>Cambio</span>
+            <span><b></b>Al mes</span>
+            <span><b></b>En 12 meses</span>
+          </span>
+        </output>
+        <a href="#action">Denunciar un aumento ↓</a>
       </div>
     </div>
   </section>
@@ -227,8 +234,8 @@
       </p>
 
       <div class="reveal-grid">
-        <div class="reveal-card">
-          <h3>El Arbitraje Forzoso Lo Mantiene en Silencio</h3>
+        <details>
+          <summary>El Arbitraje Forzoso Lo Mantiene en Silencio</summary>
           <p>
             Sus contratos de renta incluyen cláusulas de arbitraje obligatorio.
             Si usted intenta demandar, el caso se traslada a un procedimiento
@@ -237,10 +244,10 @@
             arbitraje por encima de la objeción del demandante. Así es como los
             patrones permanecen ocultos.
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Pueden Subastar Sus Pertenencias</h3>
+        <details>
+          <summary>Pueden Subastar Sus Pertenencias</summary>
           <p>
             Según la demanda de NYC, cuando los clientes reclaman por los
             aumentos o se atrasan en pagos inflados, Extra Space ha amenazado
@@ -248,10 +255,10 @@
             candados cambiados y pertenencias retiradas sin el debido aviso
             legal.
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>El Seguro Que Venden Puede Cubrir Poco</h3>
+        <details>
+          <summary>El Seguro Que Venden Puede Cubrir Poco</summary>
           <p>
             Extra Space ofrece insistentemente su propio "plan de protección"
             al firmar. Pero según la queja del Departamento de Protección al
@@ -266,10 +273,10 @@
             ingreso neto, unos {{fact.insuranceMargin}} centavos de cada dólar de prima.
             <a href="how-it-works.html#insurance">Cómo funciona el circuito del seguro &rarr;</a>
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Los Plazos de Aviso Son Más Cortos de lo Que Cree</h3>
+        <details>
+          <summary>Los Plazos de Aviso Son Más Cortos de lo Que Cree</summary>
           <p>
             La demanda de NYC alega que Extra Space subió tarifas sin dar ni
             siquiera el aviso de 30 días que sus propios contratos establecen.
@@ -277,7 +284,7 @@
             tener días, no semanas, para decidir. Abra todo lo que le envíen
             el mismo día que llegue.
           </p>
-        </div>
+        </details>
       </div>
 
       <p class="section-source">
@@ -319,9 +326,10 @@
             <p>
               Mucho, y rápido. El Departamento de Protección al Consumidor y al
               Trabajador de la Ciudad de Nueva York (DCWP) documentó la renta
-              de un cliente que saltó {{fact.nycRentIncrease}} en un solo mes, de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}.
+              de una clienta que subió alrededor de un {{fact.nycRentIncrease}} en el plazo de un año, de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}.
               Las quejas de clientes describen tarifas que se duplican o
               triplican en un año. Nadie puede predecir su aumento exacto.
+              <a href="#calculator">Compare su renta original y la actual.</a>
             </p>
           </div>
         </details>
@@ -434,24 +442,18 @@
   <!-- ─── TOMAR ACCIÓN: LAS TRES QUEJAS ─── -->
   <section id="action" class="section band-alt">
     <div class="container">
-      <span class="section-label">Tomar Acción</span>
-      <h2>Presente Tres Quejas. Es Gratis.</h2>
-      <p class="section-intro">
-        El caso de NYC no empezó con abogados. Empezó con {{fact.nycComplaints}} quejas de
-        consumidores ante una agencia de la ciudad. Los reguladores
-        actúan según el volumen, presentar quejas no cuesta nada, y
-        ningún otro uso de su tiempo les genera más presión. Hágalas en este
-        orden.
-      </p>
+      <span class="section-label">Tome medidas</span>
+      <h2>Dónde presentar una queja</h2>
+      <p class="section-intro">La Ciudad de Nueva York citó {{fact.nycComplaints}} quejas de consumidores en su demanda. Aquí tiene tres opciones para denunciar su experiencia gratis.</p>
 
       <div class="prep-note">
         <h3>Tenga esto a la mano antes de empezar</h3>
         <ul>
-          <li>La tarifa anunciada original (una captura de pantalla o el anuncio mismo)</li>
-          <li>Cada aviso de aumento de tarifa, con fechas</li>
-          <li>Su contrato, en especial las cláusulas de aumento de tarifa y de arbitraje</li>
-          <li>Fotos del estado de la unidad y de cualquier daño</li>
-          <li>¿Lo amenazan con una subasta? Consulte también la Ley de Instalaciones de Autoalmacenamiento de su estado. Vender antes de tiempo o con avisos defectuosos es, por lo general, una violación de la ley estatal</li>
+          <li><label><input type="checkbox"> <span>La tarifa anunciada original (una captura de pantalla o el anuncio mismo)</span></label></li>
+          <li><label><input type="checkbox"> <span>Cada aviso de aumento de tarifa, con fechas</span></label></li>
+          <li><label><input type="checkbox"> <span>Su contrato, en especial las cláusulas de aumento de tarifa y de arbitraje</span></label></li>
+          <li><label><input type="checkbox"> <span>Fotos del estado de la unidad y de cualquier daño</span></label></li>
+          <li><label><input type="checkbox"> <span>¿Lo amenazan con una subasta? Consulte también la Ley de Instalaciones de Autoalmacenamiento de su estado. Vender antes de tiempo o con avisos defectuosos es, por lo general, una violación de la ley estatal</span></label></li>
         </ul>
       </div>
 
@@ -493,38 +495,16 @@
         </div>
       </div>
 
-      <div class="bbb-note">
-        <h3>Funcionó en Nueva York.</h3>
-        <p>
-          El Departamento de Protección al Consumidor y al Trabajador de la
-          Ciudad de Nueva York (DCWP) citó {{fact.nycComplaints}} quejas de consumidores en
-          su demanda contra Extra Space. El caso se resolvió en {{date.settled.month}} por {{fact.settlementMillions}} millones. Las quejas funcionan como
-          los votos: ninguna decide el resultado por sí sola, pero solo cuentan
-          si se emiten, y el volumen lo es todo. Si usted está en NYC,
-          presente también su queja directamente ante el
-          <a href="{{cite.nycFileComplaint}}" target="_blank" rel="noopener">DCWP</a>,
-          y revise si califica para el fondo de restitución en
-          <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener">página de reclamos del acuerdo del DCWP</a>
-          (fecha límite {{date.claimDeadline.short}}, o antes si se agota el fondo). Viva
-          donde viva, su queja acerca a su propio estado a actuar, y cuando
-          varios estados se mueven, los reguladores federales toman nota.
-        </p>
-        <p>
-          Cada queja también reconstruye el registro público que el arbitraje
-          forzoso está diseñado para borrar. Sus contratos mantienen las
-          disputas selladas en procedimientos privados. Las quejas quedan
-          públicas.
-        </p>
-      </div>
+      <p class="nyc-note">En la ciudad de Nueva York también puede <a href="{{cite.nycFileComplaint}}">presentar una queja ante el DCWP</a> y <a href="{{cite.nycSettlement}}">consultar si califica para el fondo</a>.</p>
 
       <div class="story-cta">
         <div class="story-cta-text">
-          <h3>¿Tiene Su Propia Historia con Extra Space?</h3>
-          <p>Si le pasó a usted, es evidencia.</p>
+          <h3>¿Qué le pasó a usted?</h3>
+          <p>Solo publicamos con su permiso. Puede mantener el anonimato.</p>
         </div>
         <div class="story-cta-actions">
-          <a href="#escalate" class="cta-btn cta-btn--green">¿Quiere Ir Más Lejos? &darr;</a>
-          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Comparta Su Historia &rarr;</a>
+          <a href="stories.html" class="cta-btn cta-btn--outline">Leer historias →</a>
+          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Comparta su historia ↗</a>
         </div>
       </div>
 

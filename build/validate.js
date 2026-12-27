@@ -59,6 +59,9 @@ function validateMetadata({ doc, page, lang, url, file }) {
 
 function references(doc) {
   const links = [];
+  for (const meta of doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')) {
+    links.push(meta.content);
+  }
   for (const attr of ['href', 'src']) {
     for (const node of doc.querySelectorAll(`[${attr}]`)) links.push(node.getAttribute(attr));
   }

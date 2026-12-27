@@ -10,6 +10,10 @@ export function renderMetadata(edition) {
   const socialTitle = meta.socialTitle ? escapeHtml(text(meta.socialTitle)) : title;
   const social = escapeHtml(text(meta.socialDescription));
   const twitter = meta.twitterDescription ? escapeHtml(text(meta.twitterDescription)) : social;
+  const image = ORIGIN + '/img/share-' + lang + '.jpg';
+  const imageAlt = lang === 'es'
+    ? 'No es una bodega. Es una trampa. ExtraSpaceScam.com'
+    : 'It’s not a storage unit. It’s a trap. ExtraSpaceScam.com';
   const metadata = [
     `<meta name="description" content="${escapeHtml(description)}">`,
     !page.indexable && '<meta name="robots" content="noindex">',
@@ -17,14 +21,15 @@ export function renderMetadata(edition) {
     `<meta property="og:description" content="${social}">`,
     '<meta property="og:type" content="website">',
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${ORIGIN}/og-image.png">`,
+    `<meta property="og:image" content="${image}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    `<meta property="og:image:alt" content="It's Not a Storage Unit. It's a Trap. ExtraSpaceScam.com">`,
+    `<meta property="og:image:alt" content="${imageAlt}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${socialTitle}">`,
     `<meta name="twitter:description" content="${twitter}">`,
-    `<meta name="twitter:image" content="${ORIGIN}/og-image.png">`,
+    `<meta name="twitter:image" content="${image}">`,
+    `<meta name="twitter:image:alt" content="${imageAlt}">`,
     `<link rel="canonical" href="${url}">`,
     ...[...LANGS, 'x-default'].map(code => {
       const target = pagePath(page, code === 'x-default' ? 'en' : code);

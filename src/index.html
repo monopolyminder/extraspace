@@ -1,119 +1,92 @@
-    <nav class="section-rail" id="sectionRail" aria-label="Section navigation">
-    <span class="rail-fill" aria-hidden="true"></span>
-    <a class="rail-link" href="#lawsuits"><span class="rail-label">Lawsuits</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#hidden"><span class="rail-label">Hidden in Plain Sight</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#faq"><span class="rail-label">FAQ</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#action"><span class="rail-label">Take Action</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#protect"><span class="rail-label">Protect Yourself</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#deep-dive"><span class="rail-label">Deep Dive</span><span class="rail-dot" aria-hidden="true"></span></a>
-  </nav>
-
   <!-- include nav -->
 
   <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-layout">
-        <div class="hero-media">
-          <div class="hero-video-frame" id="heroVideoHost">
-            <a
-              class="hero-video-facade js-yt-facade"
-              id="heroVideoTrigger"
-              href="https://www.youtube.com/watch?v=ZHKLErRY-Zo"
-              target="_blank"
-              rel="noopener"
-              data-yt-id="ZHKLErRY-Zo"
-              aria-label="Play video: overview of Extra Space Storage and consumer complaints"
-            >
-              <img
-                class="hero-video-poster"
-                src="/img/hero-video-poster-960.webp"
-                srcset="/img/hero-video-poster-480.webp 480w, /img/hero-video-poster-960.webp 960w, /img/hero-video-poster-1280.webp 1280w"
-                sizes="(max-width: 900px) calc(100vw - 44px), 340px"
-                alt=""
-                width="1280"
-                height="720"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              >
-              <div class="yt-facade-chrome" aria-hidden="true">
-                <div class="yt-facade-top">
-                  <div class="yt-facade-meta">
-                    <span class="yt-facade-title">NYC sues self-storage company over pricing</span>
-                    <span class="yt-facade-channel">CBS New York</span>
-                  </div>
-                </div>
-                <div class="yt-facade-play-wrap">
-                  <span class="yt-facade-play-btn">
-                    <svg class="yt-facade-play-triangle" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path fill="#ffffff" d="M8 4 L8 20 L20 12 Z"/>
-                    </svg>
-                  </span>
-                </div>
-                <div class="yt-facade-bottom">
-                  <span class="yt-facade-watermark">CBS NEWS <em>NEW YORK</em></span>
-                  <span class="yt-facade-watch-pill">
-                    <span class="yt-facade-brand">
-                      <svg class="yt-facade-brand-mark" viewBox="0 0 24 18" width="22" height="17" focusable="false" aria-hidden="true">
-                        <rect width="24" height="18" rx="4" fill="#ff0000"/>
-                        <path fill="#ffffff" d="M9.5 4.5v9l7.5-4.5-7.5-4.5z"/>
-                      </svg>
-                      <span class="yt-facade-brand-name">YouTube</span>
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="hero-copy">
-          <h1 class="hero-megatitle">
-            <span class="hero-megatitle-line">It's Not a</span>
-            <span class="hero-megatitle-line">Storage Unit.</span>
-            <span class="hero-megatitle-line hero-megatitle-line--accent">It's a Trap.</span>
-          </h1>
-          <div class="hero-text">
-            <p class="hero-lead">Extra Space Storage is not a neighborhood storage company, it's a Wall Street REIT (NYSE: EXR).</p>
-            <p class="hero-sub">NYC's {{date.settled.month}} enforcement settlement and multiple class actions describe the same playbook: advertise a low rate, then use algorithmic pricing and market consolidation to raise it once your belongings are locked in. The Better Business Bureau has logged over {{fact.bbbComplaints}} complaints.</p>
-          </div>
-          <div class="hero-ctas">
-            <a href="#action" class="cta-btn hero-cta">File a Complaint &darr;</a>
-            <a href="how-it-works.html" class="cta-btn cta-btn--outline hero-cta">See the Business Model &rarr;</a>
-            <p class="cta-note">Have your own story? <a href="mailto:stories@extraspacescam.com">Share it with us</a></p>
-          </div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Independent consumer investigation</span>
+        <h1>It’s not a<br> storage unit.<br> <mark>It’s a trap.</mark></h1>
+        <p>Renters say <strong>Extra Space Storage</strong> lures them in with low rates, then hikes the rent once their belongings are inside. Here’s what the records show and how to fight back.</p>
+        <div class="hero-ctas">
+          <a class="cta-btn" href="#lawsuits">See the evidence <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v24M6 18l10 10 10-10"/></svg></a>
+          <a class="watch" id="heroVideoTrigger" href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" data-yt-id="ZHKLErRY-Zo">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M13 10v12l10-6z" fill="currentColor"/></svg>
+            <span><span class="watch-verb">Watch </span>CBS report</span>
+          </a>
         </div>
       </div>
+      <figure class="hero-art">
+        <img src="/img/storage-1040.webp"
+          srcset="/img/storage-640.webp 640w, /img/storage-1040.webp 1040w, /img/storage-1402.webp 1402w"
+          sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
+          width="1402" height="1122" fetchpriority="high"
+          alt="Illustration of a storage unit with a rent increase from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}.">
+        <figcaption>
+          <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Harlem, NY &nbsp;/&nbsp; NYC complaint, ¶57 ↗</a>
+        </figcaption>
+      </figure>
     </div>
+    <dialog aria-labelledby="videoTitle" id="report">
+      <div class="video-head">
+        <strong id="videoTitle">CBS New York · NYC sues self-storage company over pricing</strong>
+        <form method="dialog"><button aria-label="Close video">×</button></form>
+      </div>
+      <div id="heroVideoHost"></div>
+      <a href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </dialog>
   </header>
 
-  <!-- ─── LAWSUITS ─── -->
-  <section id="lawsuits" class="section band-alt">
+  <div class="record">
     <div class="container">
-      <span class="section-label">On the Record</span>
-      <h2>Lawsuits</h2>
-      <p class="section-intro">
-        In February 2026, New York City sued Extra Space Storage. The case
-        settled on {{date.settled}} for {{fact.settlementMillions}} million ({{fact.restitutionMillions}} million in restitution
-        plus {{fact.penalties}} in penalties), with no admission of liability.
-        Government agencies and courts have taken formal action before.
-        Here's what's on record.
-      </p>
+      <a href="#calculator">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 25 12 15l6 6L30 7M20 7h10v10"/></svg>
+        <strong>{{fact.nycRentIncrease}}</strong>
+        <span>Rent hike in one NYC case</span>
+      </a>
+      <a href="#complaints">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h20q3 0 3 3v14q0 3-3 3H14l-8 6v-6q-3 0-3-3V7q0-3 3-3ZM9 11h14M9 17h9"/></svg>
+        <strong>{{fact.bbbComplaints}}+</strong>
+        <span>BBB complaints in 3 years</span>
+      </a>
+      <a href="#lawsuits">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 15 2l10 10-9 9zM8 9l10 10M13 4l10 10M21 16l9 9-3 3-9-9M2 29h15M5 25h9"/></svg>
+        <strong>{{fact.settlementMillions}}M</strong>
+        <span>NYC settlement</span>
+      </a>
+      <a href="how-it-works.html#monopoly">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 28V10L16 3l14 7v18h-6V14H8v14ZM8 28h16M8 19h16M8 24h16"/></svg>
+        <strong>{{fact.stores}}</strong>
+        <span>Storage locations</span>
+      </a>
+    </div>
+  </div>
 
-      <div class="claim-callout" role="note">
-        <span class="claim-callout-badge">You may be owed money</span>
-        <div class="claim-callout-body">
-          <h4>Did you rent from Extra Space in New York City between {{date.claimStart}} and {{date.claimEnd}}?</h4>
-          <p>The settlement created a <strong>{{fact.restitutionMillions}} million restitution fund</strong> for customers whose belongings were damaged by pests, mold, or leaks, whose rent rose within six months or by more than {{fact.claimRateThreshold}}, or whose belongings were auctioned without proper notice. Filing a claim is free, but the window closes <strong>{{date.claimDeadline}}</strong>, or sooner if the fund runs out.</p>
+  <section id="lawsuits" class="section">
+    <div class="container">
+      <div class="case-lead">
+        <div>
+          <span class="section-label">On the record</span>
+          <h2>Lawsuits &amp; settlements</h2>
+          <p class="section-intro">New York City sued Extra Space Storage in February 2026 over alleged bait-and-switch pricing, fees and unsafe conditions. On {{date.settled}}, the company agreed to pay <strong>{{fact.settlementMillions}} million</strong> without admitting liability.</p>
+          <a class="source-link" href="{{cite.nycComplaint}}" target="_blank" rel="noopener">Read the city’s complaint (PDF) ↗</a>
+          <a class="source-link" href="how-it-works.html#response">What Extra Space says →</a>
         </div>
-        <a href="{{cite.nycSettlement}}" class="cta-btn cta-btn--green claim-callout-cta" target="_blank" rel="noopener">Check If You Qualify &rarr;</a>
+        <aside class="claim-callout">
+          <span class="recourse-label">NYC settlement fund</span>
+          <h3>Did you rent in New York City?</h3>
+          <p>If you rented from Extra Space between {{date.claimStart}} and {{date.claimEnd}}, you may qualify for a share of the {{fact.restitutionMillions}} million fund for property damage, rent increases or improper auctions. This includes rent increases within the first six months or of more than {{fact.claimRateThreshold}} during your rental.</p>
+          <p>Claims close on <strong>{{date.claimDeadline}}</strong> or when the fund runs out, whichever comes first.</p>
+          <a href="{{cite.nycSettlement}}" class="cta-btn" target="_blank" rel="noopener">Check eligibility on NYC.gov ↗</a>
+        </aside>
       </div>
 
-      <div class="case-featured case-card">
-        <div class="case-badge case-badge--lead">2026 &middot; Settled &middot; Government enforcement</div>
-        <h3>NYC Department of Consumer and Worker Protection (DCWP) v. Extra Space Storage</h3>
+      <details class="case-entry">
+        <summary>
+          <span class="case-badge case-badge--lead">2026 &middot; Settled &middot; Government enforcement</span>
+          <span>NYC Department of Consumer and Worker Protection (DCWP) v. Extra Space Storage</span>
+        </summary>
         <p class="case-court">New York Supreme Court (County of New York) &mdash; brought by NYC DCWP</p>
         <div class="case-highlights">
-          <p class="case-highlight">Documents rate increases of up to <strong>{{fact.nycRentIncrease}} in a single month</strong></p>
+          <p class="case-highlight">Describes a Harlem renter’s rate increasing by <strong>about {{fact.nycRentIncrease}} within a year</strong></p>
           <p class="case-highlight">Alleges bait-and-switch pricing, junk fees, vermin-infested units, and predatory practices</p>
           <p class="case-highlight">Settled for <strong>{{fact.settlementMillions}} million</strong> on {{date.settled}} &mdash; {{fact.restitutionMillions}} million in restitution plus {{fact.penalties}} in penalties (admitted no liability)</p>
         </div>
@@ -126,21 +99,24 @@
           <li>Since August 25, 2026, under <strong>Local Law 171 of 2025</strong>, every NYC self-storage facility must be licensed by DCWP, a rule the City Council adopted in response to industry-wide bait-and-switch pricing</li>
         </ul>
         <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">Source: NYC.gov Official Press Release &rarr;</a>
-      </div>
+      </details>
 
-      <div class="case-card case-card--pending">
-        <div class="case-badge">2026 &middot; Pending &middot; Proposed class action</div>
-        <h3>Reyes v. Extra Space Storage, Inc.</h3>
+      <details class="case-entry">
+        <summary>
+          <span class="case-badge">2026 &middot; Pending &middot; Proposed class action</span>
+          <span>Reyes v. Extra Space Storage, Inc.</span>
+        </summary>
         <p class="case-court">U.S. District Court, Western District of New York (6:26-cv-06494)</p>
         <ul>
           <li>Alleges Extra Space <strong>auctioned servicemembers' belongings without a court order</strong>, as required under the Servicemembers Civil Relief Act (SCRA), while they were on active duty or within 90 days after</li>
           <li>Alleges Extra Space <strong>profited from those sales</strong> and unlawfully took servicemembers' property, while marketing its storage directly to military members near bases</li>
           <li>Seeks the value of the lost belongings, the profits from the sales, and an order requiring Extra Space to get a court order before selling an active-duty servicemember's unit</li>
-          <li>Extra Space is seeking to move the case into individual arbitration; the court has not yet ruled</li>        </ul>
+          <li>Extra Space is seeking to move the case into individual arbitration; the court has not yet ruled</li>
+        </ul>
         <p class="source-link">Source: PACER &mdash; amended complaint (ECF No. 20) and Extra Space's motion to dismiss (ECF No. 40)</p>
-      </div>
+      </details>
 
-      <details class="case-collapse" open>
+      <details class="case-collapse">
         <summary class="cases-subhead">Earlier cases</summary>
 
         <div class="cases-grid cases-grid--archive">
@@ -197,8 +173,10 @@
         </div>
       </details>
 
-      <div class="bbb-note">
-        <h3>{{fact.bbbComplaints}}+ Better Business Bureau Complaints</h3>
+      <details class="case-entry" id="complaints">
+        <summary>
+          <span>{{fact.bbbComplaints}}+ Better Business Bureau Complaints</span>
+        </summary>
         <p>
           On top of the lawsuits, the Better Business Bureau has logged
           <strong>{{fact.bbbComplaints}}+ complaints</strong> against Extra Space Storage in just
@@ -208,6 +186,35 @@
           enforcement settlement on the company's profile.
         </p>
         <a href="{{cite.bbbComplaints}}" class="source-link" target="_blank" rel="noopener">View Better Business Bureau Complaint Profile &rarr;</a>
+      </details>
+    </div>
+  </section>
+
+  <section class="calculator" id="calculator" aria-labelledby="calc-heading">
+    <div class="container">
+      <div>
+        <span class="section-label">Rent calculator</span>
+        <h2 id="calc-heading">How much more are you paying?</h2>
+        <p>A Harlem renter’s monthly bill went from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year, according to the <a href="{{cite.nycComplaint}}#page=17">NYC complaint</a>. <span class="calc-prompt">Enter your own rates to see the difference.</span></p>
+      </div>
+      <div class="comparison">
+        <div class="rates">
+          <label>Original rent
+            <input id="original" inputmode="decimal" value="{{fact.nycOriginalRent}}" maxlength="12" autocomplete="off">
+          </label>
+          <label>Current rent
+            <input id="current" inputmode="decimal" value="{{fact.nycIncreasedRent}}" maxlength="12" autocomplete="off">
+          </label>
+        </div>
+        <output for="original current" aria-live="polite">
+          <span class="calc-error" hidden>Enter two positive amounts in dollars, with up to two decimal places.</span>
+          <span class="totals">
+            <span><b></b>Change</span>
+            <span><b></b>Per month</span>
+            <span><b></b>Over 12 months</span>
+          </span>
+        </output>
+        <a href="#action">Report a rent increase ↓</a>
       </div>
     </div>
   </section>
@@ -223,8 +230,8 @@
       </p>
 
       <div class="reveal-grid">
-        <div class="reveal-card">
-          <h3>Forced Arbitration Keeps It Quiet</h3>
+        <details>
+          <summary>Forced Arbitration Keeps It Quiet</summary>
           <p>
             Their rental agreements include mandatory arbitration clauses.
             If you try to sue, the case gets pushed into a private proceeding
@@ -232,10 +239,10 @@
             The Ionescu case in California was sent to arbitration over the
             plaintiff's objection. This is how patterns stay hidden.
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>They Can Auction Your Belongings</h3>
+        <details>
+          <summary>They Can Auction Your Belongings</summary>
           <p>
             According to the NYC lawsuit, when customers push back on rate
             increases or fall behind on inflated payments, Extra Space has
@@ -243,10 +250,10 @@
             reported locks being changed and belongings cleared without
             proper legal notice.
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Insurance They Sell May Not Cover Much</h3>
+        <details>
+          <summary>Insurance They Sell May Not Cover Much</summary>
           <p>
             Extra Space pushes its own "protection plan" at sign-up. But per
             the NYC Department of Consumer and Worker Protection (DCWP)
@@ -259,10 +266,10 @@
             roughly {{fact.insuranceMargin}} cents of every premium dollar.
             <a href="how-it-works.html#insurance">How the insurance loop works &rarr;</a>
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Notice Periods Are Shorter Than You Think</h3>
+        <details>
+          <summary>Notice Periods Are Shorter Than You Think</summary>
           <p>
             The NYC lawsuit alleges that Extra Space raised rates without
             even the 30-day notice specified in their own contracts. Don't
@@ -270,7 +277,7 @@
             you may have days, not weeks, to decide. Open everything they
             send you the day it comes.
           </p>
-        </div>
+        </details>
       </div>
 
       <p class="section-source">
@@ -312,9 +319,10 @@
             <p>
               A lot, and fast. NYC's Department of Consumer and Worker
               Protection (DCWP) documented one customer's rent
-              jumping {{fact.nycRentIncrease}} in a single month, from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}. Customer
+              rising about {{fact.nycRentIncrease}} within a year, from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}. Customer
               complaints describe rates doubling or tripling within a year.
               Nobody can predict your exact increase.
+              <a href="#calculator">Compare your original and current rent.</a>
             </p>
           </div>
         </details>
@@ -418,23 +426,18 @@
   <!-- ─── TAKE ACTION: FILE THE THREE COMPLAINTS ─── -->
   <section id="action" class="section band-alt">
     <div class="container">
-      <span class="section-label">Take Action</span>
-      <h2>File Three Complaints. It's Free.</h2>
-      <p class="section-intro">
-        NYC's case didn't start with lawyers. It started with {{fact.nycComplaints}} consumer
-        complaints filed with a city agency. Regulators act on volume,
-        filing is free, and no other use of your time puts more
-        pressure on them. Do them in this order.
-      </p>
+      <span class="section-label">Take action</span>
+      <h2>Where to file a complaint</h2>
+      <p class="section-intro">New York City cited {{fact.nycComplaints}} consumer complaints in its case. Here are three places you can report your experience for free.</p>
 
       <div class="prep-note">
         <h3>Grab these before you start</h3>
         <ul>
-          <li>The original advertised rate (a screenshot or the ad itself)</li>
-          <li>Every rate-increase notice, with dates</li>
-          <li>Your lease, especially the rate-increase and arbitration clauses</li>
-          <li>Photos of the unit's condition and any damage</li>
-          <li>Facing an auction threat? Also look up your state's Self-Storage Facility Act. Selling early or with defective notices is generally a violation of state law</li>
+          <li><label><input type="checkbox"> <span>The original advertised rate (a screenshot or the ad itself)</span></label></li>
+          <li><label><input type="checkbox"> <span>Every rate-increase notice, with dates</span></label></li>
+          <li><label><input type="checkbox"> <span>Your lease, especially the rate-increase and arbitration clauses</span></label></li>
+          <li><label><input type="checkbox"> <span>Photos of the unit's condition and any damage</span></label></li>
+          <li><label><input type="checkbox"> <span>Facing an auction threat? Also look up your state's Self-Storage Facility Act. Selling early or with defective notices is generally a violation of state law</span></label></li>
         </ul>
       </div>
 
@@ -474,37 +477,16 @@
         </div>
       </div>
 
-      <div class="bbb-note">
-        <h3>It Worked in New York.</h3>
-        <p>
-          New York City's Department of Consumer and Worker Protection (DCWP)
-          cited {{fact.nycComplaints}} consumer complaints in its lawsuit against Extra Space.
-          The case settled in {{date.settled.month}} for {{fact.settlementMillions}} million.
-          Complaints work like votes: no single one decides the
-          outcome, but they only count if they're cast, and volume is the
-          whole game. If you're in NYC, also file directly with the
-          <a href="{{cite.nycFileComplaint}}" target="_blank" rel="noopener">DCWP</a>,
-          and check whether you qualify for the restitution fund at
-          <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener">DCWP settlement claim page</a>
-          (deadline {{date.claimDeadline.short}}, or sooner if the fund runs out). Wherever you live, your complaint pushes your own state closer
-          to acting, and when several states move, federal regulators take
-          notice.
-        </p>
-        <p>
-          Every complaint also rebuilds the public record that forced
-          arbitration is designed to erase. Their contracts keep disputes
-          sealed in private proceedings. Complaints stay public.
-        </p>
-      </div>
+      <p class="nyc-note">In New York City, you can also <a href="{{cite.nycFileComplaint}}">file directly with DCWP</a> and <a href="{{cite.nycSettlement}}">check settlement eligibility</a>.</p>
 
       <div class="story-cta">
         <div class="story-cta-text">
-          <h3>Have Your Own Extra Space Story?</h3>
-          <p>If it happened to you, it's evidence.</p>
+          <h3>What happened to you?</h3>
+          <p>We only publish with your permission. You can stay anonymous.</p>
         </div>
         <div class="story-cta-actions">
-          <a href="#escalate" class="cta-btn cta-btn--green">Want to Go Further? &darr;</a>
-          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Share Your Story &rarr;</a>
+          <a href="stories.html" class="cta-btn cta-btn--outline">Read stories →</a>
+          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Share your story ↗</a>
         </div>
       </div>
 

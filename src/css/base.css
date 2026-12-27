@@ -1,203 +1,116 @@
-/*
-  Watchdog / investigative system built on semantic theme tokens that follow the
-  OS light/dark preference. Extra Space wasabi green is the single brand accent,
-  with a bold green hero + "Protect Yourself" bookend. Red is reserved for genuine
-  danger callouts. Paper cards with hairline borders and soft shadows.
-
-  The stylesheet is split into ordered modules; every page links them in this
-  cascade-significant order:
-    base.css       — reset, fonts, design tokens, light/dark themes, globals
-    chrome.css     — fixed chrome: top nav, wordmark, section rail, toggles
-    layout.css     — hero, page headers, video facade, CTAs, section bands
-    components.css — content components: steps, stats, cases, FAQ, etc.
-    footer.css     — site footer + scroll-reveal
-    responsive.css — breakpoints and no-JS fallbacks (must load last)
-*/
-
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/*
-  Self-hosted, latin-subset web fonts (served from this origin via the same CDN
-  as the rest of the site). font-display: swap shows text immediately in the
-  metric-matched fallback below and swaps in the real font as soon as it loads.
-  Because the fallback is sized to match, that swap causes no layout shift — and
-  the preload hints in the <head> make the real fonts available almost
-  immediately, so the swap is usually imperceptible. Only DM Sans and Bebas Neue
-  are preloaded (above-the-fold); Kalam loads on demand for no-JS wordmarks.
-*/
+/* Bundle order: base, chrome, layout, components, footer, responsive. */
 @font-face {
-  font-family: 'Bebas Neue';
-  font-style: normal;
-  font-weight: 400;
+  font-family: Anton;
+  src: url('/fonts/anton-latin-400.woff2') format('woff2');
   font-display: swap;
-  src: url('/fonts/bebas-neue-latin-400.woff2') format('woff2');
 }
-
 @font-face {
   font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
   src: url('/fonts/dm-sans-latin-var.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'DM Sans';
-  font-style: italic;
   font-weight: 400 700;
   font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
   src: url('/fonts/dm-sans-latin-italic-var.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Kalam';
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
-  src: url('/fonts/kalam-latin-700.woff2') format('woff2');
 }
 
-/*
-  Metric-matched fallback faces. Each is Arial re-scaled (via size-adjust and
-  ascent/descent overrides derived from the real font's own metrics) so it
-  occupies the exact same space as the web font. While the web font loads, text
-  renders in the matched fallback and then swaps in with no layout shift — you
-  get fast text and the brand fonts, without the "pop".
-*/
-@font-face {
-  font-family: 'DM Sans Fallback';
-  src: local('Arial');
-  size-adjust: 104.531%;
-  ascent-override: 94.900%;
-  descent-override: 29.656%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Bebas Neue Fallback';
-  src: local('Arial');
-  size-adjust: 76.716%;
-  ascent-override: 117.316%;
-  descent-override: 39.105%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Kalam Fallback';
-  src: local('Arial');
-  size-adjust: 97.577%;
-  ascent-override: 108.939%;
-  descent-override: 54.418%;
-  line-gap-override: 0%;
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  color-scheme: light dark;
-
-  /* Fixed brand palette (theme-independent) */
-  --green: #7ab800; /* Extra Space wasabi green (Pantone 376C) — brand fields */
-  --green-strong: #356b00; /* legible deep green on light */
-  --green-bright: #a6e22e; /* bright green on dark */
-  --alert: #c2161f; /* reserved strictly for genuine danger callouts */
-  --alert-soft: rgba(194, 22, 31, 0.1);
-  --pen-red: #f5232b; /* bright "red pen" ink — wordmark correction only */
-  --ink: #15191e; /* fixed dark — buttons, accent box */
-  --on-green: #15191e; /* text on green fields (both themes) */
-
-  /* Semantic theme tokens — LIGHT defaults */
-  --page-bg: #ffffff;
-  --section-bg: #ffffff;
-  --section-bg-alt: #f3f5ef;
-  --text: #15191e;
-  --text-muted: #51616e;
-  --card-bg: #ffffff;
-  --card-border: rgba(21, 25, 30, 0.12);
-  --card-shadow:
-    0 1px 2px rgba(21, 25, 30, 0.05),
-    0 10px 30px rgba(21, 25, 30, 0.07);
-  --hairline: rgba(21, 25, 30, 0.12);
-  --accent: var(--green-strong); /* labels, links, figures — adapts per theme */
-
-  /* Legacy aliases → semantic tokens (keeps component rules unchanged) */
-  --ttpf-white: #ffffff;
-  --danger: var(--alert);
-  --danger-soft: var(--alert-soft);
-  --accent-bright: var(--green-bright);
-
-  --font-megatype: 'Bebas Neue', 'Bebas Neue Fallback', Impact, sans-serif;
-  --font-body: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
-  --max-width: min(1180px, 100%);
-  --ease: ease;
-}
-
-/* ─── DARK THEME — set via [data-theme] (JS) or the no-JS "Dark" radio ─── */
-:root[data-theme='dark'],
-:root.no-js:has(#themeDark:checked) {
-  --page-bg: #0f1216;
-  --section-bg: #14181d;
-  --section-bg-alt: #1a1f25;
-  --text: #eef1f3;
-  --text-muted: #9aa6b0;
-  --card-bg: #1b212a;
-  --card-border: rgba(255, 255, 255, 0.12);
-  --card-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 16px 36px rgba(0, 0, 0, 0.5);
-  --hairline: rgba(255, 255, 255, 0.1);
-  --accent: var(--green-bright);
-}
-
-/* ─── Shared accent tokens (one accent, inherited for cohesive UI) ─── */
-.section {
-  --band-label: var(--accent);
-  --band-accent-strong: var(--accent);
-  --band-card-ring: var(--card-border);
-  --band-pop: var(--card-shadow);
-}
-
-html {
-  scroll-behavior: smooth;
+  --ink: #141512;
+  --lime: #bef536;
+  --paper: #faf9f3;
+  --surface: #efefe7;
+  --card: #fffef9;
+  --text: var(--ink);
+  --text-muted: #50514c;
+  --rule: #c5c6bb;
+  --accent: #426700;
+  --signal: #e53925;
+  --display: Anton, Impact, 'Arial Narrow', sans-serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --width: min(87%, 1260px);
+  --nav: 82px;
+  --space: clamp(56px, 6vw, 94px);
+  color-scheme: light;
+  scroll-padding-top: calc(var(--nav) + 10px);
   -webkit-font-smoothing: antialiased;
 }
-
-[id].section,
-header.hero {
-  scroll-margin-top: 28px;
+:root[data-theme='dark'], :root.no-js:has(#themeDark:checked) {
+  color-scheme: dark;
+  --paper: #20211f;
+  --surface: #282a26;
+  --card: #30322d;
+  --text: #faf9f3;
+  --text-muted: #d3d4ca;
+  --rule: #4f534b;
+  --accent: var(--lime);
+  --signal: #ff685c;
 }
-
-body.ttpf-ui {
-  font-family: var(--font-body);
-  background: var(--page-bg);
+body {
+  font: 400 17px/1.6 'DM Sans', system-ui, sans-serif;
+  background: var(--paper);
   color: var(--text);
-  font-size: 17px;
-  line-height: 1.62;
+  overflow-wrap: anywhere;
 }
-
-a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition:
-    background-color 0.15s var(--ease),
-    color 0.15s var(--ease);
+::selection { color: white; background: #455f19; }
+.container { width: var(--width); margin-inline: auto; }
+.container > *, main * { min-width: 0; }
+a { color: inherit; text-underline-offset: .21em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+a, button, summary { transition: color .16s, background-color .16s, transform .16s; }
+button, summary { font: inherit; color: inherit; border: 0; background: transparent; cursor: pointer; }
+input { font: inherit; }
+:focus-visible { outline: 3px solid #377be8; outline-offset: 4px; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+[hidden] { display: none !important; }
+h1, h2 {
+  font: 400 clamp(46px, 4.65vw, 68px)/1.07 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.012em;
+  text-wrap: balance;
 }
-
-a:hover {
-  color: var(--accent);
+h3, h4 {
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
 }
-
-img {
-  max-width: 100%;
+p { text-wrap: pretty; }
+p + p, h3 + p, h3 + ul, p + ul { margin-top: 14px; }
+main ul { padding-left: 1.25em; }
+li + li { margin-top: .5em; }
+main li::marker { color: var(--accent); }
+.section-label, .recourse-label, .case-badge, .story-file-id, .loop-kicker, .chain-kicker {
+  display: block;
+  font: 700 13px/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 14px;
 }
-
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 24px;
+.section-label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.section-label::before {
+  content: '';
+  flex: none;
+  width: 35px;
+  height: 14px;
+  transform: skew(-25deg);
+  margin-left: 3px;
+  background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 8px);
+}
+.recourse-label, .case-badge, .loop-kicker, .chain-kicker { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }

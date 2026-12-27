@@ -19,6 +19,7 @@ Open [the local site](http://localhost:8000/). After edits, run `npm run check` 
 | Shared figures and dates | [src/data/facts.json](src/data/facts.json) |
 | Citation URLs and language-specific links | [src/data/citations.json](src/data/citations.json) |
 | Navigation, footer, wordmark and page layout | [src/partials/](src/partials/) |
+| Illustrations and social previews | [src/img/](src/img/) and [artwork notes](ARTWORK.md) |
 | Curated summary and source list | [src/llms.txt](src/llms.txt) |
 | Domain and favicon | [src/CNAME](src/CNAME) and [src/favicon.svg](src/favicon.svg) |
 
@@ -30,9 +31,13 @@ Use `{{fact.managedStores}}` for a shared figure and `href="{{cite.nycComplaint}
 
 Edit FAQ text directly in the homepage HTML. Each `.faq-item` needs a `.faq-q` and a `.faq-a`. The build extracts the question and answer for JSON-LD.
 
+The Stories index comes from each `article.story-file` ID and its `h2`. Keep the same IDs in both editions so readers can switch languages while reading an account.
+
+The homepage calculator starts with the two Harlem rents from `facts.json`. Changes are calculated in cents in the browser. The annual figure is the monthly difference multiplied by 12, assuming both rates stay constant for a year.
+
 ### Pages and publication
 
-Register each slug once in [build/pages.js](build/pages.js), add both HTML files and set `modified` to the editorial update date. Each file contains the page body with one `<!-- include nav -->` marker. An optional section rail goes before the marker. The article follows it. The build supplies the surrounding layout, language switch, alternate links and footer.
+Register each slug once in [build/pages.js](build/pages.js), add both HTML files and set `modified` to the editorial update date. Each file contains the page body with one `<!-- include nav -->` marker. The article follows it. The build supplies the surrounding layout, main landmark, language switch, alternate links and footer.
 
 - `indexable` controls the robots tag and sitemap inclusion in both languages.
 - The optional `llms` field adds an indexable page to the English and Spanish lists in `llms.txt` and its English content to `llms-full.txt`.

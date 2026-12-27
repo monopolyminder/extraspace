@@ -29,13 +29,7 @@ turndown.remove(['script', 'style']);
 function pageMarkdown({ doc, url }) {
   // Work on a copy of the exact article used to generate the page.
   const body = doc.body.cloneNode(true);
-  for (const video of body.querySelectorAll('.hero-video-facade')) {
-    video.textContent = 'Hero video: ' + video.querySelector('.yt-facade-title').textContent.trim();
-    const paragraph = doc.createElement('p');
-    video.parentNode.replaceChild(paragraph, video);
-    paragraph.appendChild(video);
-  }
-  for (const node of body.querySelectorAll('svg, img, span.section-label')) node.remove();
+  for (const node of body.querySelectorAll('svg, img, span.section-label, dialog, nav, .calculator')) node.remove();
   for (const label of body.querySelectorAll('span.recourse-label')) {
     const paragraph = doc.createElement('p');
     paragraph.textContent = label.textContent;

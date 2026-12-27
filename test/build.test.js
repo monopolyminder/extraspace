@@ -6,7 +6,38 @@ import test from 'node:test';
 import { createDocument } from '@mixmark-io/domino';
 import { formatDate, interpolate } from '../build/content.js';
 import { structuredData } from '../build/metadata.js';
+import { editions } from '../build/pages.js';
+import facts from '../src/data/facts.json' with { type: 'json' };
 import { validateSite } from '../build/validate.js';
+
+test('both editions expose the corresponding social card, story index and reader controls', () => {
+  for (const { page, lang, file } of editions) {
+    const doc = createDocument(readFileSync(join('dist', file), 'utf8'));
+    const main = doc.querySelector('main');
+    assert.equal(doc.querySelector('.skip').getAttribute('href'), '#' + main.id);
+    assert.equal(doc.querySelector('.nav-toggle').getAttribute('aria-controls'), doc.querySelector('.nav-links').id);
+    const image = doc.querySelector('meta[property="og:image"]').content;
+    assert(image.endsWith('/img/share-' + lang + '.jpg'));
+    assert.equal(doc.querySelector('meta[name="twitter:image"]').content, image);
+
+    if (page.slug === 'stories') {
+      const links = [...main.querySelectorAll('.story-index a')];
+      const stories = [...main.querySelectorAll('.story-file')];
+      assert(stories.length);
+      assert.deepEqual(links.map(a => [a.getAttribute('href'), a.textContent]),
+        stories.map(article => ['#' + article.id, article.querySelector('h2').textContent.trim()]));
+    }
+    if (page.slug === 'index') {
+      assert.equal(main.querySelector('#original').getAttribute('value'), facts.nycOriginalRent);
+      assert.equal(main.querySelector('#current').getAttribute('value'), facts.nycIncreasedRent);
+      assert.equal(main.querySelector('.comparison output').getAttribute('for'), 'original current');
+      assert.equal(main.querySelectorAll('.complaint-grid a').length, 3);
+      assert.equal(doc.querySelectorAll('iframe').length, 0);
+      const video = main.querySelector('#heroVideoTrigger');
+      assert.equal(new URL(video.getAttribute('href')).searchParams.get('v'), video.getAttribute('data-yt-id'));
+    }
+  }
+});
 
 test('FAQ schema preserves inline text and escapes closing script tags', () => {
   const doc = createDocument(`<details class="faq-item">
@@ -54,10 +85,11 @@ test('a broken build fails validation before publication', async t => {
     });
   }
 
-  await reject('duplicate SVG id', 'index.html', 'id="wmink-footer"', 'id="wmink-nav"', /duplicate.*wmink-nav/);
-  await reject('missing SVG filter', 'index.html', 'url(#wmink-nav)', 'url(#missing)', /missing anchor/);
+  await reject('duplicate id', 'index.html', 'id="main"', 'id="top"', /duplicate.*top/);
+  await reject('missing SVG filter', 'index.html', '<svg ', '<svg filter="url(#missing)" ', /missing anchor/);
   await reject('cross-page anchor', 'es/about.html', '</body>', '<a href="index.html#absent"></a></body>', /missing anchor/);
   await reject('broken image candidate', 'index.html', 'srcset="', 'srcset="/missing.png 1w, ', /missing local target/);
+  await reject('broken social image', 'es/index.html', '/img/share-es.jpg', '/img/absent.jpg', /missing local target/);
   await reject('translation mismatch', 'es/about.html', '</body>', '<section></section></body>', /section count/);
   await reject('wrong canonical', 'index.html', 'rel="canonical" href="', 'rel="canonical" href="/', /wrong canonical/);
   await reject('wrong alternate', 'es/index.html', 'hreflang="en" href="', 'hreflang="en" href="/', /wrong hreflang/);

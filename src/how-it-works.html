@@ -1,24 +1,21 @@
-    <nav class="section-rail" id="sectionRail" aria-label="Section navigation">
-    <span class="rail-fill" aria-hidden="true"></span>
-    <a class="rail-link" href="#model"><span class="rail-label">The Model</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#insurance"><span class="rail-label">The Insurance</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#algorithm"><span class="rail-label">The Algorithm</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#platform"><span class="rail-label">The Platform</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#monopoly"><span class="rail-label">The Monopoly</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#response"><span class="rail-label">Their Side</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#machine"><span class="rail-label">The Machine</span><span class="rail-dot" aria-hidden="true"></span></a>
-  </nav>
-
   <!-- include nav -->
 
-    <header class="page-head page-head--green">
+  <header class="page-head illustrated how-it-works">
     <div class="container">
-      <a href="index.html" class="back-home">&larr; Back to overview</a>
       <span class="section-label">Deep Dive &middot; The Business Model</span>
       <h1>How It Works</h1>
-      <p class="section-intro">A teardown of the business model behind the storage units, in the order you'd meet it: the bait-and-switch playbook, the in-house insurance business sold at the same counter, the pricing algorithm, the platform running "independent" stores, the consolidation that closed the exits, and what Extra Space says in its own defense.</p>
+      <p class="section-intro">What happens after you move in? Follow the money from the introductory rate and insurance premium to the software that sets your next rent, then read the company’s response.</p>
     </div>
   </header>
+  <nav class="chapter-index container" aria-label="Section navigation">
+    <a href="#model">The Model</a>
+    <a href="#insurance">The Insurance</a>
+    <a href="#algorithm">The Algorithm</a>
+    <a href="#platform">The Platform</a>
+    <a href="#monopoly">The Monopoly</a>
+    <a href="#response">Their Side</a>
+    <a href="#machine">The Machine</a>
+  </nav>
 
   <!-- ─── SECTION 1: THE BUSINESS MODEL ─── -->
   <section id="model" class="section">
@@ -62,8 +59,7 @@
           <p>
             Within months, your rate starts climbing. NYC's Department of
             Consumer and Worker Protection (DCWP) documented a
-            case where a customer's rent went <strong>from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} in a
-            single month</strong> &mdash; a {{fact.nycRentIncrease}} increase.
+            case where a customer's rent went <strong>from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year</strong>, an increase of about {{fact.nycRentIncrease}}.
             According to NYC's lawsuit, these increases "have no correlation to any
             market conditions or costs." They come from a pricing algorithm whose
             stated goal, in the company's own published paper, is revenue growth
