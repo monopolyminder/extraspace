@@ -148,11 +148,16 @@
    The next empty file slot sits underneath, waiting for its story. */
 .story-file {
   max-width: 860px;
+  scroll-margin-top: 28px;
   padding: 36px 40px 28px;
   background: var(--card-bg);
   border: 1px solid var(--band-card-ring);
   border-radius: 4px;
   box-shadow: var(--band-pop);
+}
+
+.story-file + .story-file {
+  margin-top: 24px;
 }
 
 .story-file-head {

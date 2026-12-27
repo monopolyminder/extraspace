@@ -30,6 +30,7 @@
   }
 
   [id].section,
+  .story-file,
   header.hero,
   #escalate {
     scroll-margin-top: 76px;
