@@ -27,9 +27,9 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.deepEqual([facts.nycOriginalRent, facts.nycIncreasedRent], ['$120', '$320']);
     assert.match(description, lang === 'es' ? /osito de peluche.*bolsa de basura/ : /teddy bear.*trash bag/);
     const caption = doc.querySelector('.hero-art figcaption > span');
-    assert.equal(caption.textContent, lang === 'es'
-      ? 'Manual del gancho y cambio · Demanda de NYC'
-      : 'Bait and Switch Playbook · NYC complaint');
+    const title = lang === 'es' ? 'MANUAL DEL GANCHO Y CAMBIO' : 'BAIT AND SWITCH PLAYBOOK';
+    assert.equal(caption.querySelector('strong').textContent, title);
+    assert.equal(caption.querySelector('span').textContent, title + (lang === 'es' ? ' Ilustrado' : ' Illustrated'));
     const source = caption.querySelector('a');
     assert.equal(source.textContent, lang === 'es' ? 'Demanda de NYC' : 'NYC complaint');
     assert(source.getAttribute('href').endsWith('#page=17'));
@@ -104,7 +104,11 @@ test('both editions expose the corresponding social card, story index and reader
       assert.equal(main.querySelector('#original').getAttribute('value'), facts.nycOriginalRent);
       assert.equal(main.querySelector('#current').getAttribute('value'), facts.nycIncreasedRent);
       assert.equal(main.querySelector('.comparison output').getAttribute('for'), 'original current');
-      assert.equal(main.querySelectorAll('.complaint-grid a').length, 3);
+      const filingLinks = [...main.querySelectorAll('.complaint-grid a')];
+      assert.deepEqual(filingLinks.map(a => a.getAttribute('href')),
+        ['attorneyGeneral', 'reportFraud', 'bbbComplaints'].map(key =>
+          interpolate('{{cite.' + key + '}}', { lang, file, plain: true })));
+      assert.deepEqual([...main.querySelectorAll('.complaint-card--featured a')], [filingLinks[0]]);
       assert.equal(doc.querySelectorAll('iframe').length, 0);
       const video = main.querySelector('#heroVideoTrigger');
       assert.equal(new URL(video.getAttribute('href')).searchParams.get('v'), video.getAttribute('data-yt-id'));

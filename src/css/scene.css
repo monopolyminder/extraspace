@@ -14,12 +14,12 @@
   gap: 8px;
   font: 500 11px/1.35 var(--mono);
   text-align: right;
-  text-transform: uppercase;
   letter-spacing: .025em;
   color: var(--text-muted);
 }
-.hero-art figcaption > span { margin-left: auto; }
-.hero-art a { color: var(--text); }
+.hero-art figcaption > span { margin-left: auto; text-wrap: balance; }
+.hero-art figcaption strong { font-weight: 700; color: var(--text); }
+.hero-art a { display: block; width: fit-content; margin-left: auto; color: var(--text); text-transform: uppercase; }
 .hero-art a:hover { color: var(--accent); }
 .scene-control {
   display: flex;

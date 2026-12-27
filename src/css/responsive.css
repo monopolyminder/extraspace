@@ -49,11 +49,22 @@
   .record span { max-width: 18ch; text-wrap: balance; }
   .calculator .container { grid-template-columns: .9fr 1.1fr; }
   .complaint-grid, .protect-grid, .cases-grid--archive { grid-template-columns: 1fr; }
-  .complaint-card, .protect-card { padding-bottom: 12px; }
   .story-file, .reveal-card, #sources .case-card { column-gap: 5%; }
   .footer-disclaimer { grid-template-columns: 1fr; }
   .footer-disclaimer p { max-width: 86ch; }
   .back-to-top { bottom: 10px; right: 8px; }
+}
+@media (min-width: 761px) and (max-width: 1010px) {
+  .complaint-card { grid-template-columns: 1fr 30%; grid-template-rows: auto auto auto; column-gap: 24px; }
+  .complaint-card p { margin-bottom: 0; }
+  .complaint-card .cta-btn { grid-column: 2; grid-row: 1 / 4; height: auto; align-self: center; }
+  .protect-card { display: grid; grid-template-columns: 28% 1fr; gap: 24px; align-items: center; }
+  .protect-card h3 { flex-direction: column; text-align: center; }
+  .protect-card h3::before { width: 106px; }
+  .protect-card ul { margin: 0; border: 0; padding-top: 0; }
+}
+@media (max-width: 870px) {
+  .fine-print .reveal-grid { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (min-width: 761px) and (max-width: 870px) {
   .hero-ctas { gap: 10px; }
@@ -90,8 +101,14 @@
   .totals b { font-size: clamp(22px, 5vw, 33px); }
   .totals, .rates label { font-size: 14px; }
   .rates { gap: 12px; }
-  #hidden .container, #faq .container { display: block; }
-  #faq h2, .section-intro { margin-bottom: 28px; }
+  #faq .container { display: block; }
+  .faq-heading { position: static; margin-bottom: 32px; }
+  .faq-heading .source-link { margin-top: 12px; }
+  .section-intro { margin-bottom: 28px; }
+  .fine-print summary { padding-block: 16px; }
+  .prep-note ul { gap: 14px; }
+  .moving-feature { grid-template-columns: 1fr; margin-bottom: 26px; }
+  .moving-feature img { width: min(80vw, 360px); }
   .illustrated .container {
     display: grid;
     grid-template-columns: 70% 27%;
@@ -148,6 +165,11 @@
   .take-action svg { display: none; }
 }
 @media (max-width: 590px) {
+  .fine-print summary { padding-right: 40px; font-size: 18px; gap: 12px; }
+  .fine-print summary::before { width: clamp(54px, 16vw, 76px); }
+  .case-file summary { padding-right: 42px; }
+  .case-file .case-badge { font-size: 12px; }
+  .complaint-card, .protect-card { padding: 20px; }
   .hero-ctas { gap: 14px; }
   .hero-ctas .cta-btn { gap: 6px; padding-inline: 12px; }
   .hero-ctas :is(.cta-btn, .watch) { font-size: 14px; }

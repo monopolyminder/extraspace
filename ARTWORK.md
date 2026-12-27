@@ -46,6 +46,18 @@ BOTTOM LEFT: a black and white megaphone pointed upward towards the right with t
 BOTTOM RIGHT: a messy stack of court document pages with small illegible black redaction bars, a big black binder clip on the top and a red marker circle.
 ```
 
+## Homepage fine print
+
+The built-in ImageGen tool generated the [fine print illustration sheet](src/img/fine-print.webp). Both languages use the same transparent 640 × 640 WebP. The expandable panels select one quadrant each.
+
+```text
+Create ONE square spot illustration sprite sheet for a bilingual investigative consumer magazine website with 4 distinct cut-paper photocollage symbols on true transparent background. Square canvas divided into a precise invisible 2 x 2 grid. Each symbol is centered in its own quarter, takes up about 80 percent of the quadrant and is fully isolated with empty margin on all four sides. Leave clear transparent gutters between symbols. No gridlines. Each is a small, punchy underground investigative journalism zine collage of 1 or 2 objects at a jaunty angle on a small irregular scrap of torn fluorescent yellow-green paper behind the object. Photographic cutouts, irregular white contours, high-contrast black and white xerox, visible print halftone and deeply tactile grain, crisp graphic silhouettes to read at thumbnail size. Colors strictly black, white and electric yellow-lime (#bef536), with a single small hand-drawn red marker accent per object. No words, no letters, no readable text or numbers anywhere, no shadows outside the cutouts, no people, no logos.
+TOP LEFT: a black and white judge's gavel lying diagonally on a signed contract with illegible horizontal ink strokes, with a red underline.
+TOP RIGHT: a large closed steel padlock in front of one taped cardboard moving box, an energetic rough red marker circle around the lock.
+BOTTOM LEFT: a black and white open umbrella with a jagged tear in its canopy and a curved black handle, three little red hand-drawn rain marks above the tear.
+BOTTOM RIGHT: a black and white vintage round twin bell alarm clock, tick marks only, rising out of an open white mailing envelope. Two short red ringing lines by its bell.
+```
+
 ## How It Works
 
 The built-in ImageGen tool generated the moving truck. The [small](src/img/moving-truck-600.webp) and [large](src/img/moving-truck-1100.webp) WebP files preserve its transparent background. The [neighborhood diagram](src/img/storage-map.svg) is a fictional map with a separate HTML legend in each language.
