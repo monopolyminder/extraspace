@@ -121,11 +121,11 @@ test('the six-stage renter journey ends with the original offer on an empty unit
     const art = doc.querySelector('.hero-art');
     const stages = [...art.querySelectorAll('.scene-journey li span')].map(label => label.textContent);
     assert.deepEqual(stages, lang === 'es' ? [
-      'Anuncian una tarifa «mensual» baja', 'Le suben la tarifa enseguida', 'Intenta mantenerse al día',
-      'Le bloquean el acceso', 'Subastan sus pertenencias', 'Atraen a la próxima víctima',
+      'Anuncie una tarifa «mensual» baja', 'Suba la renta enseguida', 'A los inquilinos les cuesta pagar',
+      'Bloquéeles el acceso', 'Subaste sus pertenencias', 'Atraiga a la próxima víctima',
     ] : [
-      'They advertise a low “monthly” rate', 'They raise your rate fast', 'You try to keep up',
-      'They lock you out', 'They auction off your belongings', 'They lure in the next victim',
+      'Advertise a low “monthly” rate', 'Raise the rent fast', 'Renters struggle to keep up',
+      'Lock them out', 'Auction off their belongings', 'Lure in the next victim',
     ]);
     // All the belongings are in the move-in stacks that the auction clears.
     for (const carton of art.querySelectorAll('.interior use[href="#carton"]')) {
@@ -133,19 +133,19 @@ test('the six-stage renter journey ends with the original offer on an empty unit
     }
     const money = art.querySelector('.rent-money[opacity="0"][aria-hidden="true"][pointer-events="none"]');
     assert(!money.closest('.roller'));
-    assert.equal(money.querySelectorAll('.rent-wallet .banknote[href="#rent-note"]').length, 3);
+    assert.equal(money.querySelectorAll('.rent-wallet .banknote[href="#rent-note"]').length, 2);
     assert.equal(money.querySelector('.penny[opacity="0"] .coin-face text').textContent, '1¢');
     const ledger = art.querySelector('.posted-notices .ledger[opacity="0"]');
     assert.equal(art.querySelector('#payment-amount').textContent, facts.nycIncreasedRent);
-    assert.equal(ledger.querySelectorAll('.payment use[href="#payment-amount"]').length, 4);
+    assert.equal(ledger.querySelectorAll('.payment use[href="#payment-amount"]').length, 3);
     assert.deepEqual([...ledger.querySelectorAll('.payment-stamp[opacity="0"]')].map(mark => mark.getAttribute('href')),
-      ['#paid-mark', '#paid-mark', '#paid-mark', '#unpaid-mark']);
+      ['#paid-mark', '#paid-mark', '#unpaid-mark']);
     assert.deepEqual(['#paid-mark', '#unpaid-mark'].map(selector =>
       art.querySelector(selector + ' text').textContent), lang === 'es'
       ? ['PAGADO', 'IMPAGO'] : ['PAID', 'UNPAID']);
     assert.match(art.querySelector('.scene').getAttribute('aria-label'), lang === 'es'
-      ? /tres meses.*cuarto mes.*se atrasa en el pago.*pago vencido.*candado rojo.*subasta.*unidad queda vacía.*anuncio de \$\d+ al mes\.$/
-      : /three months.*fourth month.*falls behind.*past-due notice.*red padlock.*auction.*unit stands empty.*offer returns\.$/);
+      ? /dos meses.*tercer mes.*se atrasa en el pago.*pago vencido.*candado rojo.*subasta.*unidad queda vacía.*anuncio de \$\d+ al mes\.$/
+      : /two months.*third month.*falls behind.*past-due notice.*red padlock.*auction.*unit stands empty.*offer returns\.$/);
   }
 });
 

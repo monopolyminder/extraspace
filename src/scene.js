@@ -74,7 +74,7 @@ function sendPostcard(cue, start) {
   cue('.card-shadow', start + landed - 140, 140, { opacity: [0, .65] }, 'ease-in');
 }
 
-function payRent(scene, cue, start, first, month, missed, due) {
+function payRent(scene, cue, bills, start, first, month, missed, due) {
   const move = motionFrom(cue, start);
   const turn = missed - start;
   const impact = 830;
@@ -112,8 +112,7 @@ function payRent(scene, cue, start, first, month, missed, due) {
   }
 
   // Peel from the front of the fan. Endpoints are the receipt amounts in wallet coordinates.
-  const fan = [[30, -89, 17], [2, -112, 0], [-31, -121, -17]];
-  const bills = [...scene.querySelectorAll('.banknote')].reverse();
+  const fan = [[30, -89, 17], [-31, -121, -17]];
   bills.forEach((bill, index) => {
     const at = first + index * month;
     const lift = at - start;
@@ -131,7 +130,7 @@ function payRent(scene, cue, start, first, month, missed, due) {
     stamp(rows[index], at + 465);
   });
 
-  // On the fourth beat only a penny comes out. The red stamp lands on its first bounce.
+  // When the bills run out, the red stamp lands on the penny's first bounce.
   const last = rows[rows.length - 1];
   cue(last, missed, 120, { opacity: [0, 1] });
   stamp(last, missed + impact);
@@ -359,7 +358,8 @@ function makeTimeline(scene) {
   const paymentsAt = circledAt + 2000;
   const firstPaymentAt = paymentsAt + 350;
   const month = 750;
-  const missedAt = firstPaymentAt + 3 * month;
+  const bills = [...scene.querySelectorAll('.banknote')].reverse();
+  const missedAt = firstPaymentAt + bills.length * month;
   const dueAt = missedAt + 1650;
   const redLockAt = dueAt + 1390;
   const auctionAt = redLockAt + 1500;
@@ -521,7 +521,7 @@ function makeTimeline(scene) {
   draw(rings[0], ringAt, retraceAt - ringAt, 'ease-in');
   draw(rings[1], retraceAt, circledAt - retraceAt, 'ease-out');
 
-  payRent(scene, cue, paymentsAt, firstPaymentAt, month, missedAt, dueAt);
+  payRent(scene, cue, bills, paymentsAt, firstPaymentAt, month, missedAt, dueAt);
   // The past-due notice covers the payment record before the second lock arrives.
   post('.due', dueAt, -13);
   follow('.ledger', dueAt + 70, 110, { opacity: [1, 0] });

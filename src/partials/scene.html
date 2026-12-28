@@ -363,7 +363,7 @@
       <path d="M-84 -13L-58 13M-58 -13L-84 13" stroke="currentColor" stroke-width="8"/>
       <text x="-43" y="16" font-size="40" textLength="127" lengthAdjust="spacingAndGlyphs">{{unpaid}}</text>
     </g>
-    <path id="receipt" d="M0 2L97 0 202 4 282 1 385 4 384 140 388 230 384 384 369 380 354 387 341 381 322 385 306 380 290 386 271 382 253 387 230 382 203 386 175 381 157 385 141 379 125 384 107 378 89 385 73 381 57 386 44 380 25 385 0 380 3 209 -2 167Z"/>
+    <path id="receipt" d="M0 2L97 0 202 4 282 1 385 4 384 140 388 230 384 313 369 309 354 316 341 310 322 314 306 309 290 315 271 311 253 316 230 311 203 315 175 310 157 314 141 308 125 313 107 307 89 314 73 310 57 315 44 309 25 314 0 309 3 209 -2 167Z"/>
   </defs>
 
   <!-- The bay covers the boxes in the static illustration. Everything inside
@@ -425,11 +425,11 @@
             <g class="ledger" opacity="0" aria-hidden="true">
               <use href="#receipt" transform="translate(6 10)" fill="#14110a" opacity=".48"/>
               <use href="#receipt" fill="#faf4e5" stroke="#fffdf3" stroke-width="5"/>
-              <path d="M4 178L383 159 14 188ZM151 5L167 378 146 228Z" fill="#aa9773" opacity=".19"/>
-              <path d="M6 182L382 160M154 9L166 377" stroke="#fffef6" stroke-width="3"/>
+              <path d="M4 178L383 159 14 188ZM151 5L167 307 146 228Z" fill="#aa9773" opacity=".19"/>
+              <path d="M6 182L382 160M154 9L166 306" stroke="#fffef6" stroke-width="3"/>
               <text x="26" y="68" font-size="50" textLength="331" lengthAdjust="spacingAndGlyphs" fill="#151412">{{monthlyRent}}</text>
-              <path d="M24 81H359M24 366H359" stroke="#24211c" stroke-width="4"/>
-              <path d="M24 153H359M24 224H359M24 295H359" stroke="#8c8370" stroke-width="2" stroke-dasharray="8 6"/>
+              <path d="M24 81H359M24 295H359" stroke="#24211c" stroke-width="4"/>
+              <path d="M24 153H359M24 224H359" stroke="#8c8370" stroke-width="2" stroke-dasharray="8 6"/>
               <g class="payment" opacity="0" transform="translate(27 116)">
                 <use href="#payment-amount"/>
                 <g transform="translate(226 0) rotate(-4)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
@@ -439,10 +439,6 @@
                 <g transform="translate(231 0) rotate(2)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
               </g>
               <g class="payment" opacity="0" transform="translate(27 258)">
-                <use href="#payment-amount"/>
-                <g transform="translate(225 0) rotate(-2)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
-              </g>
-              <g class="payment" opacity="0" transform="translate(27 329)">
                 <use href="#payment-amount"/>
                 <g transform="translate(232 0) rotate(-4)"><use class="payment-stamp pivot" href="#unpaid-mark" opacity="0"/></g>
               </g>
@@ -669,7 +665,6 @@
       <path d="M-143 50L-143 -67Q-141 -92 -117 -92L112 -93Q135 -92 135 -72L140 42Z" fill="#49423b" stroke="#fffdf5" stroke-width="11"/>
       <path d="M-143 50L-143 -67Q-141 -92 -117 -92L112 -93Q135 -92 135 -72L140 42Z" fill="none" stroke="#161411" stroke-width="6"/>
       <path d="M-135 -57Q-132 -83 -108 -81L121 -80 131 -64 131 10H-135Z" fill="#100f0e"/>
-      <use class="banknote" href="#rent-note"/>
       <use class="banknote" href="#rent-note"/>
       <use class="banknote" href="#rent-note"/>
       <path d="M-143 -65Q-137 -52 -116 -53L128 -61Q144 -62 144 -44L145 61Q143 79 124 80L-117 85Q-142 83 -142 64Z" fill="#302b27" stroke="#fffdf4" stroke-width="9"/>
