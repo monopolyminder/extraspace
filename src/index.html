@@ -286,13 +286,13 @@
         </details>
 
         <details class="insurance">
-          <summary>Insurance had an {{fact.insuranceMargin}}% operating margin in 2025</summary>
+          <summary>Extra Space made {{fact.insuranceNetMillions}} million on tenant insurance in 2025</summary>
           <p>
-            An outside insurer issues the policy. An Extra Space subsidiary
-            takes on the risk and receives nearly the entire premium.
-            After claims and other operating costs, <a href="{{cite.reinsurance2025}}">Extra Space reported
-            <strong>{{fact.insuranceNetMillions}} million in net operating income</strong></a> from tenant reinsurance.
-            <a href="how-it-works.html#insurance">See what the plan pays and what it excludes →</a>
+            An outside insurer issues the policy, but nearly all of your premium
+            goes to a company Extra Space owns. After claims and other operating costs,
+            <a href="{{cite.reinsurance2025}}">Extra Space kept <strong>about {{fact.insuranceMargin}}¢ of every $1</strong>
+            in tenant reinsurance revenue</a>, before corporate overhead and taxes.
+            <a href="how-it-works.html#insurance">See where the money goes and what the plan covers →</a>
           </p>
         </details>
 
@@ -534,9 +534,10 @@
             <details class="faq-item" id="faq-insurance-profit">
               <summary class="faq-q">Why is storage insurance so profitable for Extra Space?</summary>
               <div class="faq-a">
-                <p>Extra Space owns the company that reinsures the policies. It collects nearly the full monthly premium on each policy, but its risk on each claim stops at the coverage limit. At the end of 2025 the program had about {{fact.insurancePoliciesMillions}} million policies.</p>
-                <p><a href="{{cite.reinsurance2025}}">Extra Space reported {{fact.insurancePremiumsMillions}} million in tenant reinsurance revenue for 2025</a>. Claims and other operating costs totaled {{fact.insuranceExpensesMillions}} million, leaving <strong>{{fact.insuranceNetMillions}} million in net operating income</strong>. That’s about {{fact.insuranceMargin}}¢ per dollar of revenue.</p>
-                <p>Those figures don’t tell us how often valid claims go unpaid. <a href="how-it-works.html#insurance">See what happened to two renters</a>. One received the policy maximum. The other reported a cut lock, but the insurer denied her burglary claim.</p>
+                <p>In 2025, <strong>Extra Space kept about {{fact.insuranceMargin}}¢ of every $1 it took in from tenant reinsurance.</strong> The other {{fact.insuranceExpenseShare}}¢ covered claims and other operating costs.</p>
+                <p>Extra Space owns the company that takes on the risk and collects nearly the full monthly premium. The program had about {{fact.insurancePoliciesMillions}} million policies at year’s end. Each policy caps what the insurer pays on a claim.</p>
+                <p><a href="{{cite.reinsurance2025}}">Extra Space reported {{fact.insurancePremiumsMillions}} million in reinsurance revenue</a> and {{fact.insuranceExpensesMillions}} million in costs. That left <strong>{{fact.insuranceNetMillions}} million in operating profit</strong> before corporate overhead and taxes.</p>
+                <p>The report doesn’t say how much renters received in claims. <a href="how-it-works.html#insurance">See what happened to two renters</a>. One received the policy maximum. The other reported a cut lock, but the insurer denied her burglary claim.</p>
               </div>
             </details>
 

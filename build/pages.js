@@ -8,7 +8,7 @@ export const LANGS = ['en', 'es'];
 // curated page lists and English full-text export.
 export const PAGES = [
   {
-    slug: 'index', modified: '2026-12-27', indexable: true,
+    slug: 'index', modified: '2026-12-28', indexable: true,
     published: '2026-02-01', faq: true,
     priority: { en: 1.0, es: 0.9 },
     llms: {
@@ -31,7 +31,7 @@ export const PAGES = [
     },
   },
   {
-    slug: 'how-it-works', modified: '2026-12-27', indexable: true,
+    slug: 'how-it-works', modified: '2026-12-28', indexable: true,
     priority: { en: 0.8, es: 0.7 },
     llms: {
       en: 'How It Works', es: 'Cómo Funciona',
@@ -71,7 +71,7 @@ export const PAGES = [
     },
   },
   {
-    slug: 'sources', modified: '2026-12-27', indexable: true,
+    slug: 'sources', modified: '2026-12-28', indexable: true,
     priority: { en: 0.5, es: 0.4 },
     llms: {
       en: 'Sources & Standards', es: 'Fuentes',

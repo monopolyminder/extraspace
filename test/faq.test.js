@@ -49,9 +49,15 @@ for (const es of [false, true]) {
     const guide = createWindow(read(es ? 'es/how-it-works.html' : 'how-it-works.html')).document;
     const insurance = guide.getElementById('insurance');
     const results = insurance.querySelector('.insurance-ledger');
-    for (const key of ['insurancePremiumsMillions', 'insuranceExpensesMillions', 'insuranceNetMillions']) {
-      assert(results.textContent.includes(facts[key]), key);
-      assert(doc.getElementById('faq-insurance-profit').textContent.includes(facts[key]), key);
+    const rows = Array.from(results.querySelectorAll('li'));
+    for (const [share, total] of [
+      [facts.insuranceMargin + '¢', facts.insuranceNetMillions],
+      [facts.insuranceExpenseShare + '¢', facts.insuranceExpensesMillions],
+      ['$1', facts.insurancePremiumsMillions],
+    ]) {
+      const row = rows.find(item => item.firstElementChild.textContent === share);
+      assert(row?.lastElementChild.textContent.startsWith(total + ' '), share + ' → ' + total);
+      assert(doc.getElementById('faq-insurance-profit').textContent.includes(total), total);
     }
     assert(doc.querySelector('#faq-insurance-profit a[href="how-it-works.html#insurance"]'));
     assert(doc.querySelector('#faq-insurance a[href="' + citations.insuranceRates + '"]'));
