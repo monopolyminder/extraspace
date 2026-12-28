@@ -68,5 +68,6 @@ async function buildFavicons() {
 }
 
 export async function buildAssets() {
-  await Promise.all([buildJs('head.js'), buildJs('script.js'), buildJs('scene.js'), buildJs('complaints.js'), buildFavicons(), copyStatic()]);
+  const scripts = ['head.js', 'script.js', 'scene.js', 'complaints.js', 'sources.js'];
+  await Promise.all([...scripts.map(buildJs), buildFavicons(), copyStatic()]);
 }

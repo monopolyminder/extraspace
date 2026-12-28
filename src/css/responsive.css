@@ -48,7 +48,8 @@
   .record span { max-width: 18ch; text-wrap: balance; }
   .calculator .container { grid-template-columns: .9fr 1.1fr; }
   .complaint-grid, .protect-grid, .cases-grid--archive { grid-template-columns: 1fr; }
-  .story-file, #sources .case-card { column-gap: 5%; }
+  .story-file, #sources, #standards .container { column-gap: 5%; }
+  #sources { grid-template-columns: 35% 1fr; }
   .footer-disclaimer { grid-template-columns: 1fr; }
   .footer-disclaimer p { max-width: 86ch; }
   .back-to-top { bottom: 10px; right: 8px; }
@@ -64,6 +65,10 @@
 }
 @media (max-width: 870px) {
   .fine-print .reveal-grid { grid-template-columns: 1fr; gap: 14px; }
+  .source-excerpt { align-self: center; width: min(100%, 460px); }
+  .source-excerpt::before { width: 56%; margin-bottom: 13%; }
+  .source-excerpt span { width: 70%; font-size: clamp(17px, 2vw, 20px); padding-inline: .65em; }
+  .source-excerpt b { font-size: 12px; }
 }
 @media (min-width: 761px) and (max-width: 870px) {
   .hero-ctas { gap: 10px; }
@@ -87,8 +92,7 @@
   .record a:nth-child(odd) { border-left: none; }
   .record strong { text-align: left; font-size: 34px; }
   .record span { margin: auto; font-size: 13px; }
-  .case-lead, .calculator .container, #sources .case-card,
-  .story-file, .prep-note ul, .two-col, .action-matrix, .cases-grid {
+  .case-lead, .calculator .container, .story-file, .prep-note ul, .action-matrix, .cases-grid {
     grid-template-columns: 1fr;
     gap: 22px;
   }
@@ -127,10 +131,21 @@
   .hero.about h1 { font-size: min(14vw, 85px); }
   :lang(es) .hero.about h1 { font-size: min(12.4vw, 76px); }
   .about img { align-self: center; width: min(84vw, 400px); }
-  .about-links .container { padding-block: 12px; }
-  .about-links a { flex-direction: column; justify-content: end; gap: 6px; padding: 4px; font-size: 15px; }
+  .page-links .container { padding-block: 12px; }
+  .page-links a { flex-direction: column; justify-content: end; gap: 6px; padding: 4px; font-size: 15px; }
   .about-cta .container > :is(p, .page-return-actions) { grid-column: 1 / -1; }
   .about-cta .page-return-actions { gap: 12px; }
+  .sources .hero-layout { gap: 22px; }
+  .sources + .page-links .container { grid-template-columns: 1fr 1fr 1.18fr; }
+  .sources + .page-links a { font-size: clamp(13px, 3.8vw, 15px); }
+  .source-excerpt span { font-size: clamp(17px, 4vw, 21px); }
+  #sources, #standards .container, .source-notes { grid-template-columns: 1fr; }
+  .source-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .source-topics a { gap: 7px; padding-block: 12px; font-size: clamp(14px, 4vw, 15px); }
+  .source-topics a::after { display: none; }
+  .source-list li { padding-right: 0; }
+  .source-list a { display: block; padding-right: 32px; }
+  .source-notes .cta-btn { padding-inline: 12px; font-size: 15px; }
   .page-head h1 { font-size: clamp(50px, 12vw, 74px); }
   h2 { font-size: clamp(38px, 9.5vw, 54px); }
   .topic-index { justify-content: start; }

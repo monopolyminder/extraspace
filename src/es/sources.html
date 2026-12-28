@@ -1,176 +1,235 @@
   <!-- include nav -->
 
-  <header class="page-head illustrated sources">
-    <div class="container">
-      <span class="section-label">En el Registro</span>
-      <h1>Fuentes y Estándares</h1>
+  <header class="hero sources">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Compruébelo usted mismo</span>
+        <h1><span>Fuentes y</span> <mark>estándares</mark></h1>
+        <p>¿Cómo decidió Extra Space cuánto subirme la renta? Leí lo que la empresa dijo a sus inversionistas y lo que otros clientes contaron a la ciudad de Nueva York.</p>
+      </div>
+      <a class="source-excerpt" href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">
+        <span>«Extra Space le subió la renta de <strong>{{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}</strong>»
+          <b>Demanda de NYC · pág. 17, ¶ 57 (PDF en inglés) ↗</b>
+        </span>
+      </a>
     </div>
   </header>
 
-  <!-- ─── ESTÁNDARES EDITORIALES ─── -->
-  <section id="standards" class="section">
+  <nav class="page-links" aria-label="En esta página">
     <div class="container">
-      <h2>Estándares Editoriales</h2>
+      <a href="#sources">Consultar fuentes</a>
+      <a href="#standards">Criterios editoriales</a>
+      <a href="#corrections">Correcciones y uso</a>
+    </div>
+  </nav>
 
-      <div class="two-col">
-        <div class="case-card">
-          <h3>Lo Que Citamos</h3>
-          <ul>
-            <li>Expedientes judiciales, registros de casos y acuerdos</li>
-            <li>Comunicados de agencias gubernamentales y portales de quejas</li>
-            <li>Declaraciones públicas de la empresa, presentaciones ante la SEC y materiales para inversionistas</li>
-            <li>Publicaciones académicas o revisadas por pares que describen las prácticas de la empresa</li>
-            <li>Bases de datos de quejas de consumidores con perfiles públicos</li>
-            <li>Reportajes de medios establecidos y prensa especializada del sector</li>
-          </ul>
+  <section id="sources" class="section container">
+    <div class="source-index">
+      <h2 id="source-heading">Buscar una fuente</h2>
+      <p>La mayoría de los documentos están en inglés.</p>
+      <nav aria-labelledby="source-heading">
+        <div class="source-search" hidden>
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+            <input type="search" aria-label="Buscar en las fuentes" placeholder="Pruebe «renta» o «SEC»" autocomplete="off">
+          </label>
+          <div class="search-feedback">
+            <span role="status"></span>
+            <button type="button" hidden>Borrar búsqueda</button>
+          </div>
         </div>
-
-        <div class="case-card">
-          <h3>Las Reglas</h3>
-          <ul>
-            <li>Las afirmaciones de hecho principales enlazan a una fuente verificable; el testimonio en primera persona está claramente identificado</li>
-            <li>Las alegaciones se identifican como tales. Cuando un caso se resolvió por acuerdo, lo decimos, incluso cuando la empresa no admitió nada</li>
-            <li>Palabras como "trampa" y "estafa" son nuestra opinión sobre lo que muestra el registro</li>
-          </ul>
+        <div class="source-topics">
+          <a href="#nyc">Demanda de NYC</a>
+          <a href="#rates">Aumentos de renta</a>
+          <a href="#cases">Casos y quejas</a>
+          <a href="#management">Administración</a>
+          <a href="#acquisitions">Adquisiciones</a>
+          <a href="#pricing">Leyes de precios</a>
         </div>
+      </nav>
+    </div>
+
+    <div class="source-list">
+      <section id="nyc">
+        <h3>La demanda de Nueva York</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.nycComplaint}}" target="_blank" rel="noopener">NYC DCWP v. Extra Space Storage (PDF en inglés)</a>
+            <p>Tribunal Supremo de Nueva York · Demanda del 9 de febrero de 2026. El párrafo 57 relata cómo la renta mensual de una clienta de Harlem pasó de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en el plazo de un año.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycPress}}" target="_blank" rel="noopener">Qué alegó la ciudad</a>
+            <p>Departamento de Protección al Consumidor y al Trabajador de Nueva York (DCWP) · La agencia describe las presuntas tarifas gancho, los cargos abusivos y las plagas.</p>
+          </li>
+          <li>
+            <a href="{{cite.ksl}}" target="_blank" rel="noopener">La respuesta de Extra Space a la demanda</a>
+            <p>KSL · Extra Space rechazó las acusaciones. Dijo que las sucursales de donde provenían las {{fact.nycComplaints}} quejas habían atendido a más de {{fact.nycCustomers}} clientes.</p>
+          </li>
+          <li>
+            <a href="{{cite.modernStorage}}" target="_blank" rel="noopener">Qué dijo el director ejecutivo sobre los descuentos en línea</a>
+            <p>Modern Storage Media · El reportaje sobre la demanda recoge lo que dijo Joe Margolis sobre avisarles a los clientes que el precio puede cambiar.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycSettlementNews}}" target="_blank" rel="noopener">El acuerdo por {{fact.settlementMillions}} millones</a>
+            <p>Alcaldía de Nueva York · El comunicado de {{date.settled.month}} explica el fondo de restitución, las multas y los cambios en las prácticas de la empresa.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener">Quién puede presentar un reclamo y cómo hacerlo</a>
+            <p>DCWP de Nueva York · Requisitos, fecha límite y formularios en español, inglés y chino.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="rates">
+        <h3>Aumentos de renta</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.earningsQ12025}}" target="_blank" rel="noopener">Cómo registra la empresa las salidas tras un aumento</a>
+            <p>Insider Monkey · Resultados del primer trimestre de 2025. Busque «ECRI» en la transcripción para ver cómo Extra Space cuenta cada mes a los clientes que se van tras un aumento de renta.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ22025}}" target="_blank" rel="noopener">Cómo reaccionan los clientes cuando sube la renta</a>
+            <p>The Motley Fool · Resultados del segundo trimestre de 2025. Los ejecutivos comentan si los clientes actuales se resisten más a aceptar los aumentos.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ12026}}" target="_blank" rel="noopener">Cómo fija Extra Space el precio de {{fact.unitsMillions}} millones de unidades cada noche</a>
+            <p>The Motley Fool · Resultados del primer trimestre de 2026. Joe Margolis, director ejecutivo, explica cómo los algoritmos fijan precios por edificio y tipo de unidad.</p>
+          </li>
+          <li>
+            <a href="{{cite.pricingPaper}}" target="_blank" rel="noopener">Revenue Management at Extra Space Storage LLC</a>
+            <p>Chen y Sondhi · <em>International Journal of Revenue Management</em>, 2009. Los autores explican cómo la empresa ajustaba los descuentos según los resultados de cada sucursal.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="cases">
+        <h3>Otros casos y quejas</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.bbbComplaints}}" target="_blank" rel="noopener">Quejas de clientes y respuestas de la empresa</a>
+            <p>Better Business Bureau · El perfil del BBB recoge más de {{fact.bbbComplaints}} quejas en tres años. Cada una refleja la experiencia de un cliente.</p>
+          </li>
+          <li>
+            <a href="{{cite.reyes}}" target="_blank" rel="noopener">Reyes v. Extra Space Storage, Inc.</a>
+            <p>Justia · Distrito Oeste de Nueva York, 6:26-cv-06494. La demanda colectiva propuesta trata de subastas de bienes de militares bajo la Ley de Alivio Civil para Miembros del Servicio. En PACER figuran la demanda enmendada (ECF 20) y la moción de desestimación (ECF 40).</p>
+          </li>
+          <li>
+            <a href="{{cite.gomes}}" target="_blank" rel="noopener">Gomes v. Extra Space Storage Inc.</a>
+            <p>Inside Self-Storage · Reportaje sobre el acuerdo colectivo de {{fact.gomesMillions}} millones por una subasta que, según la demanda, se adelantó al plazo de pago.</p>
+          </li>
+          <li>
+            <a href="{{cite.ionescu}}" target="_blank" rel="noopener">Ionescu v. Extra Space Storage Inc.</a>
+            <p>CourtListener · Expediente del Distrito Norte de California sobre una disputa de precios que pasó a arbitraje.</p>
+          </li>
+          <li>
+            <a href="{{cite.curtis}}" target="_blank" rel="noopener">Curtis v. Extra Space Storage</a>
+            <p>Top Class Actions · Por qué el tribunal rechazó tramitar como demanda colectiva un caso sobre avisos de subasta.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="management">
+        <h3>¿Quién administra las bodegas?</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.filingQ32026}}" target="_blank" rel="noopener">Bodegas propias y de terceros · Formulario 10-Q del tercer trimestre de 2026</a>
+            <p>SEC · Desglose de las {{fact.stores}} sucursales al {{date.storeReport}}, incluidas las {{fact.managedStores}} que Extra Space administraba para terceros.</p>
+          </li>
+          <li>
+            <a href="{{cite.annualReport2025}}" target="_blank" rel="noopener">Informe anual de 2025 y formulario 10-K (PDF en inglés)</a>
+            <p>SEC · Contratos de mes a mes, honorarios de administración, préstamos puente e ingresos de Extra Space por el reaseguro de inquilinos.</p>
+          </li>
+          <li>
+            <a href="{{cite.managementPlus}}" target="_blank" rel="noopener">Why ManagementPlus</a>
+            <p>Extra Space · Los servicios que ofrece la empresa a los propietarios que la contratan para administrar sus bodegas.</p>
+          </li>
+          <li>
+            <a href="{{cite.managementBenefits}}" target="_blank" rel="noopener">¿Quién fija los precios si el edificio es de otro dueño?</a>
+            <p>Extra Space · Un vicepresidente describe los modelos de precios que usa la empresa en las bodegas propias y en las de terceros.</p>
+          </li>
+          <li>
+            <a href="{{cite.kirkInterview}}" target="_blank" rel="noopener">Qué indica el letrero de Extra Space</a>
+            <p>Inside Self-Storage · Spencer Kirk, entonces director ejecutivo, explica qué marca usaba la empresa en las bodegas que administraba para otros dueños.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="acquisitions">
+        <h3>Adquisiciones y fusiones</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.storageUSA}}" target="_blank" rel="noopener">Storage USA · 2005</a>
+            <p>Documento presentado ante la SEC · Extra Space y un socio acordaron comprar una cadena que operaba 458 propiedades.</p>
+          </li>
+          <li>
+            <a href="{{cite.smartStop}}" target="_blank" rel="noopener">SmartStop · 2015</a>
+            <p>Documento presentado ante la SEC · La compra sumó 122 bodegas propias y 43 administradas para terceros.</p>
+          </li>
+          <li>
+            <a href="{{cite.lifeStorage}}" target="_blank" rel="noopener">Life Storage · 2023</a>
+            <p>Extra Space · El comunicado sobre la fusión identifica las marcas que quedaron en manos de una misma empresa.</p>
+          </li>
+          <li>
+            <a href="{{cite.companyHistory}}" target="_blank" rel="noopener">Cuánto pagó Extra Space por Life Storage</a>
+            <p>Extra Space · Según el informe anual de 2023, el precio de compra fue de unos {{fact.lifeStorageBillions}} mil millones, incluida la deuda.</p>
+          </li>
+          <li>
+            <a href="{{cite.results2025}}" target="_blank" rel="noopener">Resultados de cierre de 2025</a>
+            <p>Extra Space · La empresa informó que compró {{fact.acquisitions2025}} bodegas por {{fact.acquisitionCost2025Millions}} millones.</p>
+          </li>
+          <li>
+            <a href="{{cite.resultsQ32026}}" target="_blank" rel="noopener">Resultados del tercer trimestre de 2026</a>
+            <p>Extra Space · Hasta septiembre, las compras incluían {{fact.acquisitions2026}} bodegas y la participación de un socio en una empresa conjunta.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="pricing">
+        <h3>Leyes sobre precios y su aplicación</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.nyPricingLaw}}" target="_blank" rel="noopener">Ley General de Comercio de Nueva York, § 349-a</a>
+            <p>Senado del estado de Nueva York · La norma de noviembre de 2025 sobre el aviso al consumidor cuando un algoritmo usa sus datos personales para fijarle un precio personalizado.</p>
+          </li>
+          <li>
+            <a href="{{cite.realPage}}" target="_blank" rel="noopener">Estados Unidos y estados demandantes v. RealPage, Inc.</a>
+            <p>Departamento de Justicia de EE. UU. · Antecedentes sobre el uso de programas compartidos para fijar alquileres de apartamentos. Extra Space no fue parte de esta demanda.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <script src="/sources.js" defer></script>
+
+  <section id="standards" class="section band-alt">
+    <div class="container">
+      <header>
+        <span class="section-label">Criterios editoriales</span>
+        <h2>Cómo uso estas fuentes</h2>
+        <a class="source-link" href="about.html#questions">Quién dirige y financia el sitio →</a>
+      </header>
+      <div>
+        <h3>Qué puede aclarar un documento</h3>
+        <p>Enlazo las principales afirmaciones de hecho con los documentos que las respaldan. En una <a href="{{cite.earningsQ12026}}">llamada con inversionistas</a>, Extra Space explica cómo fija los precios cada noche. Queda por saber cómo calculó el aumento que le llegó a usted.</p>
+        <h3>Qué ocurrió en los tribunales</h3>
+        <p>Identifico las alegaciones y explico cómo terminó cada caso. La ciudad de Nueva York acusó a Extra Space de usar tarifas gancho. La empresa <a href="how-it-works.html#response">rechazó las acusaciones</a> y llegó a un acuerdo sin admitir responsabilidad.</p>
+        <h3>Quién cuenta cada historia</h3>
+        <p>Identifico los <a href="stories.html">relatos de clientes</a> como experiencias personales. También puede leer <a href="about.html#story">mi historia</a>. Cuando uso palabras como «trampa» o «estafa», expreso mi opinión.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─── FUENTES PRIMARIAS ─── -->
-  <section id="sources" class="section band-alt">
-    <div class="container">
-      <h2>Fuentes</h2>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Registros Gubernamentales y Judiciales</h3>
-        <ul>
-          <li>
-            <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">Comunicado del Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) — demanda por precios engañosos, unidades infestadas de roedores y cargos abusivos (feb. 2026, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.nycComplaint}}" class="source-link" target="_blank" rel="noopener">Demanda verificada en <em>NYC DCWP v. Extra Space Storage</em> (PDF, presentada el 9 feb. 2026, Corte Suprema de N.Y.) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.nycSettlement}}" class="source-link" target="_blank" rel="noopener">Requisitos, fecha límite y formularios de reclamo del acuerdo de NYC &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.gomes}}" class="source-link" target="_blank" rel="noopener"><em>Gomes v. Extra Space Storage Inc.</em> — acuerdo de demanda colectiva por {{fact.gomesMillions}} millones (Inside Self-Storage, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.ionescu}}" class="source-link" target="_blank" rel="noopener"><em>Ionescu v. Extra Space Storage Inc.</em> — expediente en CourtListener (N.D. Cal., en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.curtis}}" class="source-link" target="_blank" rel="noopener"><em>Curtis v. Extra Space Storage</em> — certificación de clase denegada (Top Class Actions, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <span class="source-link"><em>Reyes v. Extra Space Storage, Inc.</em> — demanda colectiva en curso bajo la Ley de Alivio Civil para Miembros del Servicio (W.D.N.Y., 6:26-cv-06494): demanda enmendada (ECF No. 20) y moción de desestimación de Extra Space (ECF No. 40), vía PACER, en inglés</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Registros de la Empresa y Trabajo Académico</h3>
-        <ul>
-          <li>
-            <a href="{{cite.pricingPaper}}" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC," <em>International Journal of Revenue Management</em> (2009, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.storageUSA}}" class="source-link" target="_blank" rel="noopener">Adquisición de Storage USA — presentación ante la SEC (2005, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.smartStop}}" class="source-link" target="_blank" rel="noopener">Cierre de adquisición de SmartStop — presentación ante la SEC (2015, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.lifeStorage}}" class="source-link" target="_blank" rel="noopener">Cierre de fusión con Life Storage — comunicado de Extra Space (2023, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.results2025}}" class="source-link" target="_blank" rel="noopener">Resultados de cierre de 2025 — comunicado de Extra Space (2026, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">Informe anual 2025 y Formulario 10-K — SEC (administración para terceros, préstamos puente, estructura y resultados del reaseguro de inquilinos, contratos de mes a mes, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Formulario 10-Q del Q3 2026 — SEC (desglose de propiedad de tiendas y tiendas administradas para terceros al 30 de sept. de 2026, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.managementPlus}}" class="source-link" target="_blank" rel="noopener">"Why ManagementPlus" — página de reclutamiento de administración para terceros de Extra Space (en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.managementBenefits}}" class="source-link" target="_blank" rel="noopener">Beneficios de la administración para terceros — Extra Space (VP sobre modelos de precios compartidos, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ12026}}" class="source-link" target="_blank" rel="noopener">Transcripción de la llamada de resultados del Q1 2026 — The Motley Fool (precios nocturnos de {{fact.unitsMillions}}M de unidades, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ12025}}" class="source-link" target="_blank" rel="noopener">Transcripción de la llamada de resultados del Q1 2025 — Insider Monkey (programa ECRI y rastreo mensual de salidas, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ22025}}" class="source-link" target="_blank" rel="noopener">Transcripción de la llamada de resultados del Q2 2025 — The Motley Fool (aceptación del ECRI por clientes existentes, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.kirkInterview}}" class="source-link" target="_blank" rel="noopener">Entrevista de Inside Self-Storage con el entonces CEO Spencer Kirk (rotulado de tiendas administradas, en inglés) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Contexto Regulatorio</h3>
-        <ul>
-          <li>
-            <a href="{{cite.realPage}}" class="source-link" target="_blank" rel="noopener">DOJ, <em>U.S. v. RealPage</em> — acuerdo de consentimiento y sentencia final (dictada en mayo de 2026; citado como contexto, no es un caso contra Extra Space, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.nyPricingLaw}}" class="source-link" target="_blank" rel="noopener">Ley General de Comercio de N.Y. &sect; 349-a — requisito de divulgación de precios algorítmicos (vigente desde nov. 2025, en inglés) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Reportajes de Prensa</h3>
-        <ul>
-          <li>
-            <a href="{{cite.ksl}}" class="source-link" target="_blank" rel="noopener">KSL.com — cobertura de la demanda de NYC, incluidas declaraciones de la empresa (2026, en inglés) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Modern Storage Media — demanda de NYC y respuesta de la empresa (2026, en inglés) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted">
-        <h3>Quejas de Consumidores</h3>
-        <ul>
-          <li>
-            <a href="{{cite.bbbComplaints}}" class="source-link" target="_blank" rel="noopener">Perfil de quejas del Better Business Bureau — más de {{fact.bbbComplaints}} quejas en los últimos tres años (en inglés) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── LICENCIA ─── -->
-  <section id="license" class="section band-alt">
-    <div class="container">
-      <span class="section-label">Compartir</span>
-      <h2>Reutilización</h2>
-      <p class="section-intro" style="margin-bottom: 0;">
-        Los textos originales de este sitio están bajo la licencia
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">Creative Commons Atribución-NoComercial 4.0</a>:
-        comparta y adapte libremente con crédito, incluido para noticias y defensa del consumidor; no se permite reutilización comercial (como empaquetar este contenido para venderlo).
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── CORRECCIONES ─── -->
-  <section id="corrections" class="section">
-    <div class="container">
+  <div class="section container source-notes">
+    <section id="corrections">
       <span class="section-label">Correcciones</span>
-      <h2>¿Encontró un Error?</h2>
-      <p class="section-intro" style="margin-bottom: 0;">
-        Envíe sus correcciones a
-        <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>.
-        Las revisaremos con prontitud.
-      </p>
-    </div>
-  </section>
+      <h2>¿Me equivoqué en algo?</h2>
+      <p>Envíeme el enlace a la página, el pasaje que quiere señalar y cualquier documento que ayude a explicar el error. Lo revisaré cuanto antes.</p>
+      <a class="cta-btn" href="mailto:editor@extraspacescam.com">editor@extraspacescam.com ↗</a>
+    </section>
+    <section id="license">
+      <span class="section-label">Reutilización</span>
+      <h2>Cómo compartir los textos</h2>
+      <p>Puede compartir y adaptar los textos originales de este sitio con fines no comerciales. Dé crédito a ExtraSpaceScam.com, incluya un enlace a la licencia e indique qué cambió.</p>
+      <a class="source-link" href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">Creative Commons Atribución-NoComercial 4.0 ↗</a>
+    </section>
+  </div>

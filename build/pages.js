@@ -75,16 +75,16 @@ export const PAGES = [
     priority: { en: 0.5, es: 0.4 },
     llms: {
       en: 'Sources & Standards', es: 'Fuentes',
-      summary: "Primary source list and editorial rules for how factual claims are verified and cited.",
+      summary: "A topic index of court records, company disclosures, reporting and renter complaints, with editorial standards and a contact for corrections.",
     },
     en: {
       title: "Sources & Standards | ExtraSpaceScam.com",
-      description: "Primary sources and editorial standards for ExtraSpaceScam.com: court filings, government records, company statements, and how factual claims are verified.",
+      description: "Find the records behind Extra Space Storage rent increases, lawsuits and acquisitions. Read how the site uses sources and report an error.",
       socialDescription: "Read the NYC complaint, court records, Extra Space Storage’s SEC filings and earnings call transcripts.",
     },
     es: {
       title: "Fuentes y Estándares | ExtraSpaceScam.com",
-      description: "Fuentes primarias y estándares editoriales de ExtraSpaceScam.com: expedientes judiciales, registros gubernamentales, declaraciones de la empresa y cómo se verifican los hechos.",
+      description: "Consulte documentos sobre aumentos de renta, demandas y adquisiciones de Extra Space Storage. Vea cómo se usan las fuentes y cómo señalar un error.",
       socialDescription: "Consulte la demanda de la Ciudad de Nueva York, los expedientes judiciales, los informes de Extra Space Storage ante la SEC y las transcripciones de sus llamadas de resultados.",
     },
   },
