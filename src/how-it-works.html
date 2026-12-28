@@ -163,33 +163,56 @@
     <div class="container">
       <span class="section-label">Insurance</span>
       <h2>Where does my insurance payment go?</h2>
-      <p class="section-intro">If you bought coverage at the counter, look for the insurance charge on your bill. The name on the policy may be unfamiliar. Follow that payment and you get back to Extra Space.</p>
+      <p class="section-intro">The name on your policy may belong to another insurer. So how did Extra Space earn {{fact.insuranceNetMillions}} million in net operating income from tenant reinsurance in 2025?</p>
       <ol class="money-loop" role="list">
         <li>
           <span class="loop-kicker">Your bill</span>
-          You pay a premium along with your rent to cover the belongings inside your unit.
+          You pay a monthly premium alongside your rent. You pick a coverage limit, the most the policy will pay for a covered loss.
         </li>
         <li>
           <span class="loop-kicker">The insurer</span>
-          An outside insurer issues the policy. It pays almost the same amount to an Extra Space subsidiary to take on the risk.
+          For the <a href="{{cite.protectionPlan}}">Customer Protection Plan</a>, Occidental Fire &amp; Casualty Company of North Carolina issues the policy. ESIS handles claims.
         </li>
         <li>
           <span class="loop-kicker">Extra Space</span>
-          That subsidiary takes on the risk of losses covered by the policy. This arrangement is called reinsurance.
+          The insurer pays nearly the full premium to a company Extra Space owns outright. That company takes on the risk of covered losses. That’s called reinsurance.
         </li>
       </ol>
       <div class="topic-columns">
         <div>
-          <h3>What if water ruins the dresser?</h3>
-          <p>Ask for the limits, deductible and exclusions in writing. Would the policy cover a roof leak? What about mold or rodents? Check whether your current renters or homeowners policy covers stored belongings, too.</p>
-          <p>One renter in <a href="{{cite.nycComplaint}}#page=10">New York City’s complaint (PDF)</a> said rats ruined electronics he intended to sell, along with his children’s clothes and toys. He estimated losses of at least {{fact.nycDamage}}.</p>
+          <h3>Why is it so profitable?</h3>
+          <p>Extra Space ended 2025 with about <strong>{{fact.insurancePoliciesMillions}} million policies</strong>. Each brings in a monthly premium, while the coverage limit caps what the company risks on a claim. Operating more stores helped lift reinsurance revenue {{fact.insuranceRevenueGrowth}} from 2024. Expenses fell {{fact.insuranceExpenseDecline}}.</p>
+          <p>About {{fact.insuranceExpenseShare}}¢ of each revenue dollar covered claims, the cost of selling policies, claims handling and other administrative costs combined. The annual report doesn’t say how much went to renters or how often claims were denied.</p>
+          <p>In July 2026, Extra Space’s finance chief <a href="{{cite.earningsQ22026}}">told investors</a> that second-quarter insurance income beat forecasts because a higher share of renters bought coverage and fewer claims came in than expected.</p>
         </div>
-        <figure class="excerpt">
+        <figure class="excerpt insurance-ledger" style="--margin: {{fact.insuranceMargin}}%">
           <span class="recourse-label">Tenant reinsurance · 2025</span>
-          <p><strong>{{fact.insuranceNetMillions}} million</strong> in net operating income on {{fact.insurancePremiumsMillions}} million in revenue. That’s about {{fact.insuranceMargin}} cents per dollar after the segment’s operating expenses.</p>
-          <figcaption><a href="{{cite.annualReport2025}}">Extra Space’s 2025 annual report</a> · Segment results</figcaption>
+          <p><strong>About {{fact.insuranceMargin}}¢</strong> in net operating income per dollar of revenue, before corporate overhead and taxes.</p>
+          <ul role="list">
+            <li>Revenue <b>{{fact.insurancePremiumsMillions}} million</b></li>
+            <li>Operating expenses <b>−{{fact.insuranceExpensesMillions}} million</b></li>
+            <li>Net operating income <b>{{fact.insuranceNetMillions}} million</b></li>
+          </ul>
+          <figcaption><a href="{{cite.reinsurance2025}}">Extra Space’s 2025 Form 10-K</a> · Segment results</figcaption>
         </figure>
       </div>
+      <details>
+        <summary>Is {{fact.insuranceMonthly}} a month a good deal?</summary>
+        <p>Extra Space <a href="{{cite.insuranceRates}}">advertises a plan</a> at {{fact.insuranceMonthly}} a month. That’s <strong>{{fact.insuranceAnnual}} a year for up to {{fact.insuranceLimit}} in coverage</strong> with no deductible. Prices and options vary by state. A high margin alone can’t tell you if you’re overpaying. Ask how much <a href="index.html#faq-insurance">your existing insurer</a> would charge to cover the same belongings, with what deductible and exclusions.</p>
+        <p>Check what counts as a covered loss. For example, the <a href="{{cite.protectionPlan}}">plan’s rules</a> say storing food in the unit voids coverage for rodent and insect damage. Ask for the terms in writing before you sign.</p>
+      </details>
+      <details>
+        <summary>A renter listed {{fact.jonesDeclaredValue}} in belongings. Her policy paid {{fact.jonesPayout}}.</summary>
+        <p>In <a href="{{cite.jones}}">Jones v. Extra Space Storage</a>, a Brooklyn renter declared {{fact.jonesDeclaredValue}} in property on her rental agreement but chose {{fact.jonesPayout}} in coverage. After rodent damage, the insurer paid the full policy limit. <strong>Listing a higher value on the lease didn’t raise her coverage.</strong></p>
+        <p>The facility’s liability was a separate question. The court found that the lease couldn’t excuse Extra Space’s own negligence, but dismissed the case because the renter hadn’t proved negligence.</p>
+        <p>Another renter in <a href="{{cite.nycComplaint}}#page=10">New York City’s complaint (PDF)</a> estimated that rats ruined at least {{fact.nycDamage}} worth of electronics, clothing and toys. That was his estimate of the damage. The complaint doesn’t say what insurance paid.</p>
+      </details>
+      <details>
+        <summary>Does the profit come from denying claims?</summary>
+        <p>We can’t tell from these figures. A lower volume of claims than expected doesn’t tell us how many the insurer rejected or whether those decisions were justified.</p>
+        <p>The plan requires evidence of forced entry for burglary coverage. A Milwaukee renter said her lock had been cut and her belongings were gone. <a href="{{cite.milwaukeeClaim}}">WTMJ reviewed the denial letter</a>. The insurer said it found no evidence of forced entry. The reporting leaves that dispute unresolved.</p>
+        <p>In a separate case WTMJ documented, ESIS said it paid the policy limit after the renter supplied receipts and photos. <a href="index.html#faq-denied">Here’s how to ask for a review and file a complaint.</a></p>
+      </details>
     </div>
   </section>
 
@@ -200,8 +223,8 @@
       <div class="topic-columns">
         <div>
           <p>You call the office about your increase. The manager says the price reflects the market. The website shows a lower rate for a unit the same size as yours.</p>
-          <p><strong>There are two prices to ask about.</strong> The website may show an introductory offer. CEO Joe Margolis <a href="{{cite.earningsQ12025}}">told investors</a> the company uses increases for existing customers to bring discounted rents toward the regular asking price. It also tracks how many customers leave after increases.</p>
-          <p>Ask the office how long the online price lasts and what rate applies afterward. Save the listing and your notice with the dates visible.</p>
+          <p><strong>The online move-in price is for new customers.</strong> Extra Space lists <a href="{{cite.onlineMoveIn}}">web-only deals among its move-in specials</a>. CEO Joe Margolis <a href="{{cite.earningsQ12025}}">told investors</a> the company uses increases for existing customers to bring discounted rents toward the regular asking price. It also tracks how many customers leave after increases.</p>
+          <p>Save the listing and your notice with the dates visible. If you ask the manager to review the increase, get any revised rate in writing.</p>
         </div>
         <figure class="excerpt">
           <blockquote>“We have several proprietary algorithms that were built with our extensive data set that price every unit type in every building every night.”</blockquote>

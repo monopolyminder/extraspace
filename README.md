@@ -32,7 +32,7 @@ Keep the prose in each language independently editable. Use the same section and
 
 Use `{{fact.managedStores}}` for a shared figure and `href="{{cite.nycComplaint}}"` for a citation. A citation can be one HTTPS URL or an object with `en` and `es` URLs. Store dates as `YYYY-MM-DD`. The build formats `{{date.claimDeadline}}`, `{{date.claimDeadline.short}}`, `{{date.storeReport.month}}` and `{{date.storeReport.abbr}}` in the page language.
 
-Edit FAQ text directly in the homepage HTML. Each `.faq-item` needs a `.faq-q` and a `.faq-a`. The build extracts the question and answer for JSON-LD.
+Edit FAQ text directly in both homepages. Each topic link points to a `.faq-topic` section. Keep topic and question IDs the same in both languages so readers can share an answer or switch languages. Each `.faq-item` needs a `.faq-q` and a `.faq-a` for JSON-LD. The sample message in `.faq-note p` stays separate. Without JavaScript, the links jump to the full sections. With JavaScript, [the FAQ script](src/faq.js) turns the links into tabs and adds a copy button to each message.
 
 The Stories index comes from each `article.story-file` ID and its `h2`. Keep the same IDs in both editions so readers can switch languages while reading an account.
 

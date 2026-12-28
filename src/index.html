@@ -281,18 +281,18 @@
             threatened to auction off their stored property. Some customers
             reported locks being changed and belongings cleared without
             proper legal notice.
+            <a href="#faq-bid">Can you bid on your own unit? →</a>
           </p>
         </details>
 
         <details class="insurance">
-          <summary>Insurance may cover less than you think</summary>
+          <summary>Insurance had an {{fact.insuranceMargin}}% operating margin in 2025</summary>
           <p>
-            If you’re offered a protection plan at sign-up, get the coverage
-            and exclusions in writing. One renter in NYC’s complaint estimated
-            at least {{fact.nycDamage}} in damage from rats. In 2025, Extra Space
-            reported {{fact.insuranceNetMillions}} million in net operating income on
-            {{fact.insurancePremiumsMillions}} million in tenant reinsurance revenue.
-            <a href="how-it-works.html#insurance">Where the premium goes &rarr;</a>
+            An outside insurer issues the policy. An Extra Space subsidiary
+            takes on the risk and receives nearly the entire premium.
+            After claims and other operating costs, <a href="{{cite.reinsurance2025}}">Extra Space reported
+            <strong>{{fact.insuranceNetMillions}} million in net operating income</strong></a> from tenant reinsurance.
+            <a href="how-it-works.html#insurance">See what the plan pays and what it excludes →</a>
           </p>
         </details>
 
@@ -317,135 +317,244 @@
   </section>
 
   <!-- ─── FAQ ─── -->
-  <section id="faq" class="section">
+  <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="container">
-      <div class="faq-heading">
-        <h2>Questions &amp; answers</h2>
-        <a href="#action" class="source-link">Skip to filing a complaint ↓</a>
-      </div>
+      <header class="faq-header">
+        <div>
+          <span class="section-label">Renter FAQ</span>
+          <h2 id="faq-title">What do I do now?</h2>
+        </div>
+        <a href="#action" class="source-link">File a complaint ↓</a>
+      </header>
 
-      <div class="faq-list">
-        <span class="recourse-label faq-group-label">If You're Already Locked In</span>
+      <nav class="faq-topics" aria-label="Questions by topic">
+        <a href="#faq-rates">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 10 12l4 4 7-10M14 6h7v7"/></svg>
+          Rent increases
+        </a>
+        <a href="#faq-auctions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          Lockouts &amp; auctions
+        </a>
+        <a href="#faq-claims">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+          Damage &amp; claims
+        </a>
+        <a href="#faq-renting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6v12H2zM6 21V10h12v11M6 14h12M6 18h12"/></svg>
+          Before you rent
+        </a>
+      </nav>
 
-        <details class="faq-item" open>
-          <summary class="faq-q">My rate just jumped. What can I do right now?</summary>
-          <div class="faq-a">
-            <p>
-              Document everything first: save the original rate, the increase
-              notice, and the dates. Then file three free complaints, in this
-              order: your
-              <a href="#filing">state consumer protection office</a>,
-              the <a href="{{cite.reportFraud}}" target="_blank" rel="noopener">Federal Trade Commission</a>,
-              and the <a href="{{cite.bbb}}" target="_blank" rel="noopener">Better Business Bureau</a>.
-              <a href="#action">Take Action</a> walks you through all three.
-              Run the numbers on moving out, even with the hassle, it's often
-              cheaper than months at the inflated rate.
-            </p>
+      <div class="faq-answers">
+        <section class="faq-topic" id="faq-rates">
+          <h3>Rent increases</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-increase" open>
+              <summary class="faq-q">My rent just went up. What should I do first?</summary>
+              <div class="faq-a">
+                <p><strong>Save the notice and your last bill.</strong> Write down when the notice arrived and when the new price starts. If it came by mail, keep the envelope or photograph both sides of the postcard.</p>
+                <p>Ask the manager to keep your old rate and confirm the decision in writing. If the bill still looks wrong, <a href="#filing">prepare a complaint for your state</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-notice">
+              <summary class="faq-q">What if I never got a notice?</summary>
+              <div class="faq-a">
+                <p>Ask for a copy, the date it went out and the address or email they used. Compare that with the notice terms in your lease. Save the first bill showing the increase and any messages you exchanged with the office.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-online">
+              <summary class="faq-q">Can I get the lower online price on my current unit?</summary>
+              <div class="faq-a">
+                <p><strong>No. The online move-in price is for new customers only.</strong></p>
+                <p>Save a screenshot showing the date, facility, unit size and price. You can use it when you ask the manager to review your rent increase. <a href="how-it-works.html#algorithm">Why is the online price lower?</a></p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-amount">
+              <summary class="faq-q">How much could my rent go up?</summary>
+              <div class="faq-a">
+                <p>In one example from <a href="{{cite.nycComplaint}}#page=17">New York City’s complaint (PDF, p. 17)</a>, a Harlem renter’s monthly bill went from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year, up about {{fact.nycRentIncrease}}. Your increase could be different. <a href="#calculator">Compare your two bills</a> to see what the difference adds up to over a year.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-moving">
+              <summary class="faq-q">Would it be cheaper to move?</summary>
+              <div class="faq-a">
+                <p>If a truck, help and move-in fees cost $300 and you save $50 a month, it takes six months to break even. Will you still need storage then? Ask how long the new price will last, then <a href="how-it-works.html#moving-costs">try your own numbers</a>.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Ask for a rate review</h4>
+            <p>I saw the rent increase on my unit. Can you keep my current rate? If the price has to change, please send me the lowest rate you can offer, when it starts and how long it will last.</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">How much could my rent actually go up?</summary>
-          <div class="faq-a">
-            <p>
-              A lot, and fast. NYC's Department of Consumer and Worker
-              Protection (DCWP) documented one customer's rent
-              rising about {{fact.nycRentIncrease}} within a year, from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}. Customer
-              complaints describe rates doubling or tripling within a year.
-              Nobody can predict your exact increase.
-              <a href="#calculator">Compare your original and current rent.</a>
-            </p>
+        <section class="faq-topic" id="faq-auctions">
+          <h3>Lockouts &amp; auctions</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-sale-notice" open>
+              <summary class="faq-q">I got an auction notice. What can I do today?</summary>
+              <div class="faq-a">
+                <p><strong>Call the facility now.</strong> Confirm the sale date, the exact payment deadline and what it would take to stop the sale. Ask for written confirmation of any change.</p>
+                <p><a href="{{cite.legalAid}}">Find local legal help</a> with the notice in hand. Don’t wait for a complaint response or assume that filing will stop the auction.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-bid">
+              <summary class="faq-q">Can I bid on my own storage unit?</summary>
+              <div class="faq-a">
+                <p><strong>Sometimes.</strong> First, <a href="#faq-sale-notice">ask what it takes to stop the sale</a>. If you can’t pay the full balance in time, a winning bid could get your belongings back for less cash up front. Someone else could outbid you.</p>
+                <p><a href="{{cite.auctionProcess}}">Extra Space says the rules vary</a>. Ask the manager to confirm in writing that you can bid as the renter and pick up your things if you win. Before you set a limit, check <a href="#faq-listing">the listing</a> for fees, taxes, a cleaning deposit and deadlines to pay and empty the unit.</p>
+                <p><strong>You can still owe money.</strong> If you owe $600 and the sale credits $200 to your account, you still owe $400. <a href="{{cite.auctionProceeds}}">Extra Space says it sends unpaid balances to collections</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-listing">
+              <summary class="faq-q">Where can I find my auction online?</summary>
+              <div class="faq-a">
+                <p>Check your notice. Ask the manager for the listing link and auction ID, or the address if the sale is in person. <a href="{{cite.auctionPartner}}">Extra Space chose StorageTreasures for online auctions</a> in 2019. Confirm where your sale will take place.</p>
+                <p>On <a href="{{cite.storageTreasures}}">StorageTreasures</a>, search by facility name or ZIP code. Match the address and auction ID, then save the listing and its “Additional Terms of Sale.” <a href="{{cite.auctionSearch}}">Search results show Arizona time when you’re signed out</a>. Confirm the closing time and time zone with the facility.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-bid-refused">
+              <summary class="faq-q">What if I win but the facility refuses to sell to me?</summary>
+              <div class="faq-a">
+                <p>For a StorageTreasures auction, point the manager to <a href="{{cite.auctionFacilities}}">facility FAQ 31</a>. It says the facility must cancel that auction if it refuses to sell to the winning renter. Save the winning notice and any refusal, then <a href="{{cite.auctionSupport}}">contact StorageTreasures</a> immediately with the auction ID.</p>
+                <p><a href="{{cite.auctionBuyers}}">Buyer FAQ 33</a> says that if you miss the payment or clean-out deadline, the facility can sell to a backup bidder. Keep proof that you showed up ready to pay and empty the unit. Cancellation doesn’t erase your debt.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-timing">
+              <summary class="faq-q">How long before they can auction my things?</summary>
+              <div class="faq-a">
+                <p><a href="{{cite.auctionTiming}}">Auction timelines depend on state law</a>. Check the dates on every notice and confirm the facility has your current mailing address and email. If a date is missing or unclear, contact the manager and <a href="{{cite.legalAid}}">seek local legal help</a> right away.</p>
+                <p>The type of sale can vary too. Texas requires a public sale under § 59.045 and allows online bidding. New York allows public or private sales. <a href="sources.html#auctions">Compare the auction rules and state laws</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-locked-out">
+              <summary class="faq-q">My gate code stopped working. Am I locked out?</summary>
+              <div class="faq-a">
+                <p>Call the office to check. <a href="{{cite.latePayments}}">Extra Space says it can restrict access</a> when a payment is overdue. Ask for an itemized balance and what you need to do to get back in. If you already paid, send a copy of the receipt.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-sold">
+              <summary class="faq-q">What if my things were already sold?</summary>
+              <div class="faq-a">
+                <p><strong>Ask the manager about family photos and personal papers right away.</strong> <a href="{{cite.auctionProcess}}">Extra Space says buyers typically turn personal items over to the facility</a>. Leave contact information so the office can reach you if anything comes back.</p>
+                <p>Request copies of the notices, the sale record and a breakdown of how the proceeds were applied. List what was in the unit and gather photos, receipts and payment records. Bring those records to <a href="{{cite.lawHelp}}">a legal aid provider in your state</a>.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Ask before the auction</h4>
+            <p>What amount, payment method and deadline will stop the sale of my belongings? Please confirm the sale date, time and time zone. Send me the listing link or sale location and the bidder rules. As the renter, can I bid and pick up my things if I win?</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">Can they really auction off my belongings?</summary>
-          <div class="faq-a">
-            <p>
-              According to the NYC lawsuit, customers who fell behind on inflated
-              payments were threatened with having their stored property
-              auctioned, and some reported locks changed and units cleared.
-              Storage liens are governed by state law, so look up your state's
-              self-storage lien rules and respond to any notice in writing
-              immediately.
-            </p>
+        <section class="faq-topic" id="faq-claims">
+          <h3>Damage &amp; claims</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-damage" open>
+              <summary class="faq-q">My belongings were damaged. What should I save?</summary>
+              <div class="faq-a">
+                <p><strong>Photograph the unit and the damaged items</strong> if it’s safe to do so. Note when you discovered the damage. Make a list of the items and keep receipts or repair estimates.</p>
+                <p>Report the damage to the facility in writing. Contact your insurer or plan provider promptly to ask about deadlines and what to keep for inspection.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-denied">
+              <summary class="faq-q">My insurance claim was denied or underpaid. What can I do?</summary>
+              <div class="faq-a">
+                <p><strong>Ask for the decision in writing.</strong> Ask the adjuster which policy term applied, how they calculated any payment, what evidence they reviewed and how long you have to challenge it.</p>
+                <p>For example, the <a href="{{cite.protectionPlan}}">Customer Protection Plan</a> requires forced entry for burglary coverage. If a lock was cut, send photos of the lock, the incident report and any police report. Keep copies and ask for a review.</p>
+                <p>If the insurer doesn’t resolve the dispute, <a href="{{cite.insuranceComplaint}}">contact your state insurance department</a>. Include the policy, decision letter and a dated record of your correspondence.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-complaint">
+              <summary class="faq-q">Where can I file a complaint?</summary>
+              <div class="faq-a">
+                <p>Start with the <a href="#filing">consumer protection office in the state where you rent</a>. Include the facility address, a timeline, copies of your records and what you want the company to do. The <a href="#action">filing guide</a> also links to the FTC and the Better Business Bureau.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-settlement">
+              <summary class="faq-q">Could I qualify for the NYC settlement?</summary>
+              <div class="faq-a">
+                <p>If you rented from Extra Space in New York City between {{date.claimStart}} and {{date.claimEnd}}, certain rent increases, damage or auctions may qualify. A settlement claim is separate from a complaint.</p>
+                <p><a href="{{cite.nycSettlement}}">Check the criteria and get the claim form on NYC.gov</a>. The deadline is {{date.claimDeadline}} or when the fund runs out, whichever comes first.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-court">
+              <summary class="faq-q">Can I take Extra Space to court?</summary>
+              <div class="faq-a">
+                <p>Check the dispute section of your lease. An arbitration clause may require you to bring a claim to a private arbitrator. Look for an exception for small claims court. <a href="{{cite.lawHelp}}">Local legal aid</a> can help you understand which options apply to you.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Report the damage</h4>
+            <p>I found damage to my belongings in my unit. Please confirm you received this report, send me a copy of the incident report and tell me where to submit photos and receipts.</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">Why can't I just sue them?</summary>
-          <div class="faq-a">
-            <p>
-              You sometimes can, but it's an uphill fight. Most rental agreements
-              include a mandatory arbitration clause that keeps disputes out of
-              public court and blocks class actions, which is what ended the
-              <em>Ionescu</em> case. Even in court, a judge can refuse to certify
-              a class if each customer's situation is considered "too individual"
-              to group, as in <em>Curtis</em>. Lawsuits do still land, though: the
-              <em>Gomes</em> case ended in a <strong>{{fact.gomesMillions}} million settlement</strong>
-              over improperly auctioned belongings. For most people, filing
-              complaints with regulators is faster and cheaper, and a stack of
-              them on record is harder to ignore.
-            </p>
+        <section class="faq-topic" id="faq-renting">
+          <h3>Before you rent</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-price" open>
+              <summary class="faq-q">Will I keep the price I saw online?</summary>
+              <div class="faq-a">
+                <p><strong>Ask when the rent can first go up.</strong> <a href="{{cite.rateGuarantee}}">Extra Space says the starting price can change</a>. Get the length of any price guarantee in writing and save the listing with your lease.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-lease">
+              <summary class="faq-q">What should I check before I sign?</summary>
+              <div class="faq-a">
+                <p>Ask for a sample lease and two totals in writing. How much is due today, and what will a regular month cost with insurance and fees? Check how you’ll hear about increases, how disputes are handled and how much notice you must give to move out.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-insurance">
+              <summary class="faq-q">Do I have to buy insurance from Extra Space?</summary>
+              <div class="faq-a">
+                <p><a href="{{cite.storageInsurance}}">Extra Space requires coverage</a>, but your renters or homeowners policy may qualify. Ask your insurer about coverage away from home, deductibles, limits and exclusions for water, mold or rodents. Ask the facility what proof it accepts.</p>
+                <p>One <a href="{{cite.insuranceRates}}">advertised plan</a> costs {{fact.insuranceMonthly}} a month, or {{fact.insuranceAnnual}} a year, for up to {{fact.insuranceLimit}} in coverage with no deductible. Prices vary by state. Ask what it would cost to cover the same items under your existing policy.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-insurance-profit">
+              <summary class="faq-q">Why is storage insurance so profitable for Extra Space?</summary>
+              <div class="faq-a">
+                <p>Extra Space owns the company that reinsures the policies. It collects nearly the full monthly premium on each policy, but its risk on each claim stops at the coverage limit. At the end of 2025 the program had about {{fact.insurancePoliciesMillions}} million policies.</p>
+                <p><a href="{{cite.reinsurance2025}}">Extra Space reported {{fact.insurancePremiumsMillions}} million in tenant reinsurance revenue for 2025</a>. Claims and other operating costs totaled {{fact.insuranceExpensesMillions}} million, leaving <strong>{{fact.insuranceNetMillions}} million in net operating income</strong>. That’s about {{fact.insuranceMargin}}¢ per dollar of revenue.</p>
+                <p>Those figures don’t tell us how often valid claims go unpaid. <a href="how-it-works.html#insurance">See what happened to two renters</a>. One received the policy maximum. The other reported a cut lock, but the insurer denied her burglary claim.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-compare">
+              <summary class="faq-q">How do I compare two nearby facilities?</summary>
+              <div class="faq-a">
+                <p>Get quotes for the same size, floor and type of unit, including all fees. Ask who manages each location and sets the rent. <a href="how-it-works.html#platform">Different owners can hire the same manager</a>. Compare how long each location will guarantee its price.</p>
+              </div>
+            </details>
           </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">Is their insurance or "protection plan" worth it?</summary>
-          <div class="faq-a">
-            <p>
-              First check whether your renters or homeowners policy covers
-              belongings in storage. Compare the limits and deductible. Ask about
-              exclusions for water, mold and rodents.
-              <a href="how-it-works.html#insurance">See what Extra Space earns from insurance</a>.
-            </p>
-          </div>
-        </details>
-
-        <span class="recourse-label faq-group-label">If You're Still Shopping</span>
-
-        <details class="faq-item">
-          <summary class="faq-q">I found a really low rate online. Is it a trap?</summary>
-          <div class="faq-a">
-            <p>
-              The rate is usually real, but temporary. The advertised "no
-              long-term contract" pricing can be raised at any time, and
-              complaints and the NYC lawsuit describe increases that started
-              within a few months of move-in. Treat the introductory rate as a
-              starting point, not the price you'll keep paying.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">Before I rent, what should I check?</summary>
-          <div class="faq-a">
-            <p>
-              Ask directly whether the facility is owned or managed by Extra
-              Space, since "competing" locations nearby may be the same company
-              &mdash; it also operates the Life Storage and Storage Express
-              brands, and prices "independent" stores it manages. Read the
-              rate-increase and arbitration clauses in the agreement, and ask
-              for a written commitment on rate stability. If they won't put it
-              in writing, take that as your answer.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">Are other storage companies any better?</summary>
-          <div class="faq-a">
-            <p>
-              Several large operators use similar dynamic-pricing and
-              promotional-rate tactics. This site focuses on Extra Space because
-              it's the largest operator and the subject of the most legal action.
-              Wherever you rent, ask who owns the facility, ask who manages it
-              and sets the rates, and get the rate terms in writing.
-            </p>
-          </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Get a written quote</h4>
+            <p>Before I reserve a unit, can you send me the total due at move-in, the monthly cost with insurance and fees, and the earliest date the rent could increase? Please include a copy of the lease.</p>
+          </aside>
+        </section>
       </div>
     </div>
+    <script src="/faq.js" defer></script>
   </section>
 
   <!-- ─── TAKE ACTION: FILE THE THREE COMPLAINTS ─── -->
@@ -609,12 +718,12 @@
           <a href="how-it-works.html#insurance" class="action-cell case-card">
             <span class="recourse-label">Insurance</span>
             <h3>Where does my insurance payment go?</h3>
-            <p>The policy carries another insurer’s name. Follow the premium back to Extra Space.</p>
+            <p>Why Extra Space’s insurance business was so profitable in 2025 and what can limit your payout.</p>
           </a>
           <a href="how-it-works.html#algorithm" class="action-cell case-card">
             <span class="recourse-label">Rent increases</span>
             <h3>Why is the online price lower than my rent?</h3>
-            <p>That online price may be an introductory offer. See what Extra Space tells investors about raising rent for existing customers.</p>
+            <p>The online move-in price is for new customers. See what Extra Space tells investors about raising rent for existing customers.</p>
           </a>
           <a href="how-it-works.html#platform" class="action-cell case-card">
             <span class="recourse-label">Management</span>

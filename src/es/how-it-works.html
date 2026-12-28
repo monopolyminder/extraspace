@@ -164,33 +164,56 @@
     <div class="container">
       <span class="section-label">Seguro</span>
       <h2>¿A dónde va el dinero que pago por el seguro?</h2>
-      <p class="section-intro">Si compró el seguro en la oficina, busque el cargo en la factura. Puede que no reconozca el nombre de la aseguradora. Siga el recorrido del dinero y volverá a Extra Space.</p>
+      <p class="section-intro">Puede que en su póliza figure el nombre de otra aseguradora. ¿Cómo obtuvo entonces Extra Space {{fact.insuranceNetMillions}} millones de ingreso operativo neto por el reaseguro de inquilinos en 2025?</p>
       <ol class="money-loop" role="list">
         <li>
           <span class="loop-kicker">Su factura</span>
-          Junto con la renta paga una prima de seguro para cubrir las pertenencias que guarda en la bodega.
+          Junto con la renta paga una prima mensual. Usted elige el límite de cobertura, el máximo que pagará la póliza por una pérdida cubierta.
         </li>
         <li>
           <span class="loop-kicker">La aseguradora</span>
-          Una aseguradora externa emite la póliza. Le paga casi el mismo importe a una filial de Extra Space para que asuma el riesgo.
+          En el <a href="{{cite.protectionPlan}}">Customer Protection Plan</a>, Occidental Fire &amp; Casualty Company of North Carolina emite la póliza. ESIS tramita los reclamos.
         </li>
         <li>
           <span class="loop-kicker">Extra Space</span>
-          La filial asume el riesgo de las pérdidas que cubre la póliza. A este acuerdo se le llama reaseguro.
+          La aseguradora paga casi toda la prima a una empresa que pertenece por completo a Extra Space. Esa empresa asume el riesgo de las pérdidas cubiertas. A eso se le llama reaseguro.
         </li>
       </ol>
       <div class="topic-columns">
         <div>
-          <h3>¿Y si el agua arruina la cómoda?</h3>
-          <p>Pida por escrito los límites, el deducible y las exclusiones. ¿Cubriría la póliza una gotera en el techo? ¿Y el moho o los roedores? Revise también si su seguro de inquilino o de propietario cubre lo que guarda en una bodega.</p>
-          <p>Según la <a href="{{cite.nycComplaint}}#page=10">demanda de la ciudad de Nueva York (PDF)</a>, un cliente contó que las ratas arruinaron los aparatos electrónicos que pensaba vender, además de la ropa y los juguetes de sus hijos. Calculó que perdió al menos {{fact.nycDamage}}.</p>
+          <h3>¿Por qué es tan rentable?</h3>
+          <p>Extra Space cerró 2025 con unos <strong>{{fact.insurancePoliciesMillions}} millones de pólizas</strong>. Cada una genera una prima mensual y pone un tope a lo que la empresa arriesga por reclamo. Los ingresos por reaseguro crecieron un {{fact.insuranceRevenueGrowth}} frente a 2024, principalmente porque la empresa operaba más sucursales. Los gastos bajaron un {{fact.insuranceExpenseDecline}}.</p>
+          <p>Los reclamos, su tramitación, la venta de pólizas y otros costos administrativos consumieron en total unos {{fact.insuranceExpenseShare}} centavos de cada dólar de ingresos. El informe anual agrupa esos gastos. No indica cuánto recibieron los clientes ni con qué frecuencia se rechazaron reclamos.</p>
+          <p>En julio de 2026, el director financiero <a href="{{cite.earningsQ22026}}">explicó a los inversionistas</a> que las ganancias del seguro en el segundo trimestre superaron las previsiones porque una mayor proporción de clientes compró el seguro y hubo menos reclamos de lo previsto.</p>
         </div>
-        <figure class="excerpt">
+        <figure class="excerpt insurance-ledger" style="--margin: {{fact.insuranceMargin}}%">
           <span class="recourse-label">Reaseguro de inquilinos · 2025</span>
-          <p><strong>{{fact.insuranceNetMillions}} millones</strong> de ingreso operativo neto sobre {{fact.insurancePremiumsMillions}} millones en ingresos. Quedaron unos {{fact.insuranceMargin}} centavos de cada dólar después de los gastos operativos de esa división.</p>
-          <figcaption><a href="{{cite.annualReport2025}}">Informe anual de Extra Space de 2025</a> · Resultados por división</figcaption>
+          <p><strong>Unos {{fact.insuranceMargin}} centavos</strong> de ingreso operativo neto por dólar de ingresos, antes de gastos generales de la empresa e impuestos.</p>
+          <ul role="list">
+            <li>Ingresos <b>{{fact.insurancePremiumsMillions}} millones</b></li>
+            <li>Gastos operativos <b>−{{fact.insuranceExpensesMillions}} millones</b></li>
+            <li>Ingreso operativo neto <b>{{fact.insuranceNetMillions}} millones</b></li>
+          </ul>
+          <figcaption><a href="{{cite.reinsurance2025}}">Informe 10-K de Extra Space de 2025</a> · Resultados por división</figcaption>
         </figure>
       </div>
+      <details>
+        <summary>¿Vale la pena pagar {{fact.insuranceMonthly}} al mes?</summary>
+        <p>Extra Space <a href="{{cite.insuranceRates}}">anuncia un plan</a> de {{fact.insuranceMonthly}} al mes. Son <strong>{{fact.insuranceAnnual}} al año por una cobertura de hasta {{fact.insuranceLimit}}</strong> sin deducible. Los precios y las opciones varían según el estado. Un margen alto por sí solo no indica si usted paga de más. Pregunte cuánto le cobraría <a href="index.html#faq-insurance">su aseguradora actual</a> por cubrir las mismas pertenencias y qué deducible y exclusiones aplicaría.</p>
+        <p>Revise qué pérdidas cubre el seguro. Por ejemplo, según las <a href="{{cite.protectionPlan}}">condiciones del plan</a>, si guarda comida en la bodega pierde la cobertura por daños de roedores e insectos. Pida las condiciones por escrito antes de firmar.</p>
+      </details>
+      <details>
+        <summary>Una clienta declaró bienes por {{fact.jonesDeclaredValue}}. Su seguro pagó {{fact.jonesPayout}}.</summary>
+        <p>En <a href="{{cite.jones}}">Jones v. Extra Space Storage</a>, una clienta de Brooklyn declaró en el contrato de renta que sus bienes valían {{fact.jonesDeclaredValue}}, pero eligió una cobertura de {{fact.jonesPayout}}. Tras sufrir daños por roedores, recibió el máximo de la póliza. <strong>Declarar un valor mayor en el contrato no aumentó su cobertura.</strong></p>
+        <p>La responsabilidad de la sucursal era una cuestión aparte. El tribunal determinó que el contrato no podía eximir a Extra Space de su propia negligencia, pero desestimó la demanda porque la clienta no logró probar que hubo negligencia.</p>
+        <p>Según la <a href="{{cite.nycComplaint}}#page=10">demanda de la ciudad de Nueva York (PDF)</a>, otro cliente calculó que las ratas arruinaron aparatos electrónicos, ropa y juguetes por un valor de al menos {{fact.nycDamage}}. Esa fue su estimación de las pérdidas. La demanda no indica cuánto pagó el seguro.</p>
+      </details>
+      <details>
+        <summary>¿Las ganancias se deben al rechazo de reclamos?</summary>
+        <p>Las cifras no permiten saberlo. Que se hayan presentado menos reclamos de lo previsto no indica cuántos rechazó la aseguradora ni si esos rechazos se justificaban.</p>
+        <p>Para cubrir un robo, el plan exige pruebas de que alguien forzó la entrada. Una clienta de Milwaukee contó que habían cortado su candado y que sus cosas habían desaparecido. <a href="{{cite.milwaukeeClaim}}">WTMJ revisó la carta de rechazo</a>. La aseguradora dijo que no encontró pruebas de entrada forzada. El reportaje dejó la disputa sin resolver.</p>
+        <p>En otro caso que documentó WTMJ, ESIS informó que pagó el máximo de la póliza después de recibir fotos y recibos del cliente. <a href="index.html#faq-denied">Vea cómo pedir una revisión y presentar una queja.</a></p>
+      </details>
     </div>
   </section>
 
@@ -201,8 +224,8 @@
       <div class="topic-columns">
         <div>
           <p>Llama a la oficina por el aumento. El gerente le dice que el precio refleja el mercado. En la página web ve una tarifa más baja para una unidad del mismo tamaño que la suya.</p>
-          <p><strong>Conviene preguntar por dos precios.</strong> En línea tal vez vea una oferta inicial. Joe Margolis, director ejecutivo, <a href="{{cite.earningsQ12025}}">explicó a los inversionistas</a> que, con los aumentos a clientes actuales, la empresa busca acercar la renta con descuento a la tarifa regular. También lleva la cuenta de cuántos clientes se van después de cada aumento.</p>
-          <p>Pregunte cuánto dura la oferta en línea y qué tarifa le cobrarán después. Guarde el anuncio y el aviso de aumento con las fechas a la vista.</p>
+          <p><strong>La tarifa inicial en línea es para clientes nuevos.</strong> Extra Space incluye <a href="{{cite.onlineMoveIn}}">descuentos exclusivos de su sitio web entre sus ofertas de bienvenida</a>. Joe Margolis, director ejecutivo, <a href="{{cite.earningsQ12025}}">explicó a los inversionistas</a> que, con los aumentos a clientes actuales, la empresa busca acercar la renta con descuento a la tarifa regular. También lleva la cuenta de cuántos clientes se van después de cada aumento.</p>
+          <p>Guarde el anuncio y el aviso de aumento con las fechas a la vista. Si le pide al gerente que revise el aumento, solicite que le confirme por escrito cualquier cambio de tarifa.</p>
         </div>
         <figure class="excerpt">
           <blockquote>«Tenemos varios algoritmos propios que desarrollamos con nuestra extensa base de datos y que cada noche fijan el precio de cada tipo de unidad en cada edificio».</blockquote>
