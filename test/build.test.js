@@ -45,8 +45,8 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal([...mail.querySelectorAll('.postcard text')].map(line => line.textContent).join(' '),
       lang === 'es' ? 'AVISO DE AUMENTO DE RENTA' : 'RENT INCREASE NOTICE');
     assert.match(description, lang === 'es'
-      ? /última caja.*candado.*marcador rojo.*garabatos.*postal sin sello.*sobre.*buzón.*tacha el precio.*lanza.*al suelo/
-      : /last box.*locks the unit.*red marker.*scribbles.*unstamped.*postcard.*envelope.*mailbox.*crosses out the price.*tosses.*ground/);
+      ? /última caja.*candado.*marcador rojo.*garabatos.*postal con el aviso de aumento de renta.*tacha el precio y escribe/
+      : /last box.*locks the unit.*red marker.*scribbles.*rent increase postcard.*crosses out the price, writes/);
     // Both shots use the same prop drawings on either side of the door clip.
     const sorting = scene.querySelector('.sorting[opacity="0"][aria-hidden="true"]');
     assert(!sorting.closest('.roller'));
@@ -144,8 +144,8 @@ test('the six-stage renter journey ends with the original offer on an empty unit
       art.querySelector(selector + ' text').textContent), lang === 'es'
       ? ['PAGADO', 'IMPAGO'] : ['PAID', 'UNPAID']);
     assert.match(art.querySelector('.scene').getAttribute('aria-label'), lang === 'es'
-      ? /tres meses.*billete.*cartera.*PAGADO.*centavo.*IMPAGO.*pago vencido.*candado rojo.*subasta.*unidad queda vacía.*anuncio/
-      : /three months.*bill.*wallet.*PAID.*penny.*UNPAID.*past-due notice.*red padlock.*auction.*unit stands empty.*offer returns/);
+      ? /tres meses.*cuarto mes.*se atrasa en el pago.*pago vencido.*candado rojo.*subasta.*unidad queda vacía.*anuncio de \$\d+ al mes\.$/
+      : /three months.*fourth month.*falls behind.*past-due notice.*red padlock.*auction.*unit stands empty.*offer returns\.$/);
   }
 });
 
