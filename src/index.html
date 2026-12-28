@@ -228,7 +228,7 @@
             <span><b></b>Over 12 months</span>
           </span>
         </output>
-        <a href="#action">Report a rent increase ↓</a>
+        <a href="#filing">Report a rent increase ↓</a>
       </div>
     </div>
   </section>
@@ -313,7 +313,7 @@
               Document everything first: save the original rate, the increase
               notice, and the dates. Then file three free complaints, in this
               order: your
-              <a href="{{cite.attorneyGeneral}}" target="_blank" rel="noopener">state Attorney General</a>,
+              <a href="#filing">state consumer protection office</a>,
               the <a href="{{cite.reportFraud}}" target="_blank" rel="noopener">Federal Trade Commission</a>,
               and the <a href="{{cite.bbb}}" target="_blank" rel="noopener">Better Business Bureau</a>.
               <a href="#action">Take Action</a> walks you through all three.
@@ -432,30 +432,11 @@
     <div class="container">
       <span class="section-label">Take action</span>
       <h2>Where to file a complaint</h2>
-      <p class="section-intro">New York City cited {{fact.nycComplaints}} consumer complaints in its case. Here are three places you can report your experience for free.</p>
+      <p class="section-intro">New York City cited {{fact.nycComplaints}} consumer complaints in its case. Find where to file, prepare your complaint and report your experience for free.</p>
 
-      <div class="prep-note">
-        <h3>Grab these before you start</h3>
-        <ul>
-          <li><label><input type="checkbox"> <span>The original advertised rate (a screenshot or the ad itself)</span></label></li>
-          <li><label><input type="checkbox"> <span>Every rate-increase notice, with dates</span></label></li>
-          <li><label><input type="checkbox"> <span>Your lease, especially the rate-increase and arbitration clauses</span></label></li>
-          <li><label><input type="checkbox"> <span>Photos of the unit's condition and any damage</span></label></li>
-        </ul>
-        <p><strong>Facing an auction threat?</strong> Also look up your state's Self-Storage Facility Act. Selling early or with defective notices is generally a violation of state law.</p>
-      </div>
+      {{filingGuide}}
 
       <div class="complaint-grid">
-        <div class="complaint-card complaint-card--featured case-card">
-          <span class="recourse-label">Step 1 &middot; Start here</span>
-          <h3>Your state attorney general</h3>
-          <p>
-            Your state’s attorney general can ask Extra Space to respond in
-            writing. Include the advertised rate, what you paid and when it changed.
-          </p>
-          <a href="{{cite.attorneyGeneral}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Find your state AG &rarr;</a>
-        </div>
-
         <div class="complaint-card case-card">
           <span class="recourse-label">Step 2 &middot; Federal record</span>
           <h3>Federal Trade Commission</h3>
@@ -477,8 +458,6 @@
         </div>
       </div>
 
-      <p class="nyc-note">In New York City, you can also <a href="{{cite.nycFileComplaint}}">file directly with DCWP</a> and <a href="{{cite.nycSettlement}}">check settlement eligibility</a>.</p>
-
       <div class="story-cta">
         <div class="story-cta-text">
           <h3>What happened to you?</h3>
@@ -492,7 +471,7 @@
 
       <details class="escalate-collapse" id="escalate">
         <summary>
-          <span class="escalate-title">Have a Real Case? Two Ways to Escalate</span>
+          <span class="escalate-intro">Want to go further?</span> <strong class="escalate-title">Have a Real Case? Two Ways to Escalate</strong>
           <span class="escalate-sub">If they lied, overcharged you, or violated the lease and you can prove it, arbitration and small claims put real money on the line.</span>
         </summary>
 
@@ -561,7 +540,7 @@
           <h3>Already renting?</h3>
           <ul>
             <li>Save every increase notice with dates and screenshots</li>
-            <li><a href="#action">File three free complaints</a> with your state attorney general, the FTC and the BBB</li>
+            <li><a href="#action">File three free complaints</a> with your state consumer protection office, the FTC and the BBB</li>
             <li>Compare the cost of moving out with <a href="#calculator">a year of higher rent</a></li>
             <li>If you can document a loss, look into <a href="#escalate">arbitration and small claims</a></li>
           </ul>

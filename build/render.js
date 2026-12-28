@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createDocument } from '@mixmark-io/domino';
+import { officeDirectory } from './complaints.js';
 import { formatDate, interpolate } from './content.js';
 import { renderMetadata, structuredData } from './metadata.js';
 import { lastUpdated, pagePath } from './pages.js';
@@ -57,7 +58,8 @@ export function renderPage(edition, css) {
       late: 'PAST DUE', auction: 'AUCTION NOTICE', sold: 'SOLD',
     }
   ) : '';
-  const parts = render(source, { heroScene }).split('<!-- include nav -->');
+  const filingGuide = home ? render(partial(prefix + 'complaints'), { offices: officeDirectory(lang) }) : '';
+  const parts = render(source, { heroScene, filingGuide }).split('<!-- include nav -->');
   if (parts.length !== 2) throw new Error(`${file}: expected one navigation include`);
   const doc = createDocument(parts[1]);
   if (page.slug === 'stories') {

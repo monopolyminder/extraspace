@@ -18,6 +18,8 @@ Open [the local site](http://localhost:8000/). After edits, run `npm run check` 
 | Page titles, descriptions, dates, indexing and text export settings | [build/pages.js](build/pages.js) |
 | Shared figures and dates | [src/data/facts.json](src/data/facts.json) |
 | Citation URLs and language-specific links | [src/data/citations.json](src/data/citations.json) |
+| State complaint routes, phone numbers and filing instructions | [src/data/complaints.json](src/data/complaints.json) |
+| Complaint guide | [English](src/partials/complaints.html), [Spanish](src/partials/es/complaints.html), [browser behavior](src/complaints.js) and [styles](src/css/complaints.css) |
 | Navigation, footer, wordmark and page layout | [src/partials/](src/partials/) |
 | Illustrations and social previews | [src/img/](src/img/) and [artwork notes](ARTWORK.md) |
 | Homepage animation | [SVG layers](src/partials/scene.html), [timeline and playback](src/scene.js), [styles](src/css/scene.css) and [translated labels](build/render.js) |
@@ -35,6 +37,12 @@ Edit FAQ text directly in the homepage HTML. Each `.faq-item` needs a `.faq-q` a
 The Stories index comes from each `article.story-file` ID and its `h2`. Keep the same IDs in both editions so readers can switch languages while reading an account.
 
 The homepage calculator starts with the two Harlem rents from `facts.json`. Changes are calculated in cents in the browser. The annual figure is the monthly difference multiplied by 12, assuming both rates stay constant for a year.
+
+The complaint guide uses the same [static directory](build/complaints.js) with and without JavaScript. Review the official filing page and contact details before changing a record’s `checked` date. Keep the official agency name, update both instruction strings and use `urlEs` for a Spanish filing page or `formEs` for a printable Spanish form. Prefer stable agency instructions when a form requires a session. The tests check local structure and coverage. They do not contact agencies.
+
+The guide prepares drafts in memory. Keep personal details out of URLs, storage and network requests. The renter must enter both calculator amounts and choose to copy them into the draft. The site never files complaints.
+
+Issue checkboxes control the draft questions, evidence list and suggested requests through matching `data-for` values. Include only selected issues and visible answers in the description and requested resolution. The rent comparison uses the original monthly rent and the new rate. Only full months the renter reports paying at the new rate count toward the total difference. The advertised price and damage estimates stay separate.
 
 The silent illustration plays once when it comes into view. Selecting “Rent Today!” on the flyer starts the animation from the beginning whenever the offer is visible. The animation pauses out of view, in a hidden tab or while the CBS report is open. With reduced motion enabled, it waits for the reader to select “Rent Today!” or “Move in”. Switching to reduced motion during playback pauses the cycle until the reader resumes it. Without JavaScript, the illustration shows the rent change.
 

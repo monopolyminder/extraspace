@@ -1,0 +1,195 @@
+<div id="filing" class="filing-guide complaint-card--featured">
+  <div class="filing-labels">
+    <span class="recourse-label">Paso 1 · Empiece aquí</span>
+    <span class="impact-label">Mayor impacto</span>
+  </div>
+  <h3>Presente una queja en su estado</h3>
+
+  <form id="filing-search" autocomplete="off" hidden>
+    <div>
+      <label for="facility-state">¿Dónde está su bodega?</label>
+      <input id="facility-state" list="state-list" placeholder="Estado o abreviatura" required spellcheck="false" maxlength="60">
+      <datalist id="state-list"></datalist>
+      <p class="filing-hint">Indique en qué estado renta. Le mostraremos dónde presentar su queja y le ayudaremos a preparar un borrador que puede editar.</p>
+    </div>
+    <fieldset>
+      <legend>¿Qué pasó? <span>Marque todas las opciones que correspondan.</span></legend>
+      <div class="issue-list">
+        <label><input type="checkbox" value="rent" data-statement="Mi renta mensual subió de forma inesperada."> Aumento inesperado de renta</label>
+        <label><input type="checkbox" value="notice" data-statement="Considero que no recibí suficiente aviso previo."> Poco o ningún aviso previo</label>
+        <label><input type="checkbox" value="fees" data-statement="Me cobraron cargos que no vi anunciados."> Cargos no anunciados</label>
+        <label><input type="checkbox" value="damage" data-statement="Mis pertenencias sufrieron daños."> Daños a mis pertenencias</label>
+        <label><input type="checkbox" value="lockout" data-statement="Me negaron el acceso a mi bodega."> Me negaron el acceso</label>
+        <label><input type="checkbox" value="auction" data-statement="Me informaron que podrían subastar mis pertenencias."> Amenaza o aviso de subasta</label>
+        <label><input type="checkbox" value="sold" data-statement="Subastaron mis pertenencias."> Subastaron mis pertenencias</label>
+        <label><input type="checkbox" value="other"> Otro problema</label>
+      </div>
+    </fieldset>
+    <button class="cta-btn cta-btn--green">Ver dónde presentar mi queja ↓</button>
+  </form>
+
+  <p id="auction-help" role="alert"><strong>¿Hay riesgo de subasta?</strong> <a href="{{cite.legalAid}}" target="_blank" rel="noopener noreferrer">Busque ayuda legal local ahora ↗</a>. Tenga a mano el aviso de venta y la fecha límite. No espere una respuesta a su queja ni dé por hecho que presentarla detendrá la venta.</p>
+
+  <div id="filing-result">
+    <div id="filing-match" tabindex="-1" hidden></div>
+    <aside id="nyc-option">
+      <h4>¿Está su bodega en la ciudad de Nueva York?</h4>
+      <p><a href="{{cite.nycFileComplaint}}" target="_blank" rel="noopener noreferrer">Reporte un problema con su bodega a NYC311 ↗</a>. Dé su correo electrónico o dirección postal al 311 para recibir seguimiento. Complete y devuelva el formulario que le envíe la ciudad. Sin esos datos, la ciudad solo registra el aviso.</p>
+      <p>La solicitud de compensación es un trámite aparte. <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener noreferrer">Consulte si califica en NYC.gov ↗</a></p>
+    </aside>
+    <div class="prep-note">
+      <h4>Qué conviene tener a mano</h4>
+      <ul>
+        <li><label><input type="checkbox"><span>Su contrato, el nombre de la empresa y la dirección de la bodega</span></label></li>
+        <li><label><input type="checkbox"><span>Una cronología y copias de los mensajes con la sucursal</span></label></li>
+        <li data-for="rent fees"><label><input type="checkbox"><span>El anuncio original, el precio ofrecido y las facturas detalladas</span></label></li>
+        <li data-for="rent notice"><label><input type="checkbox"><span>Cada aviso, la fecha en que llegó y cuándo entró en vigor el cambio</span></label></li>
+        <li data-for="damage"><label><input type="checkbox"><span>Fotos de los daños, un inventario y recibos o presupuestos de reparación</span></label></li>
+        <li data-for="lockout"><label><input type="checkbox"><span>Las fechas en que no pudo entrar y su historial de pagos</span></label></li>
+        <li data-for="auction sold"><label><input type="checkbox"><span>Avisos de venta, fecha de la subasta, registros de la venta y una lista de sus pertenencias</span></label></li>
+      </ul>
+    </div>
+
+    <details id="draft-tool" hidden>
+      <summary>Ayúdeme a redactar mi queja</summary>
+      <p>Responda lo que pueda. Con sus respuestas prepararemos un borrador que podrá editar. Sus datos se quedan en esta pestaña. Omita los números de cuenta y otros datos delicados.</p>
+      <form id="draft-form" autocomplete="off">
+        <fieldset>
+          <legend>Su bodega <span>Omita los datos que desconozca.</span></legend>
+          <div class="draft-fields">
+            <label>Ciudad o localidad<input id="facility-city" maxlength="100"></label>
+            <label>Fecha de inicio de la renta<input type="date" id="rental-date"></label>
+            <label id="notice-field">Días de aviso previo<input type="number" id="notice-days" min="0" max="9999" placeholder="0 si no hubo aviso"></label>
+          </div>
+        </fieldset>
+        <fieldset id="draft-rates" data-for="rent">
+          <legend>¿Cómo cambió la renta?</legend>
+          <button type="button" class="use-rates" hidden>Usar mis cifras de la calculadora</button>
+          <div class="draft-fields">
+            <label>Renta anunciada ($)<input inputmode="decimal" id="ad-rent" maxlength="12"></label>
+            <label>Renta mensual original ($)<input inputmode="decimal" id="old-rent" maxlength="12"></label>
+            <label>Nueva renta mensual ($)<input inputmode="decimal" id="new-rent" maxlength="12"></label>
+            <label>Fecha del aumento<input type="date" id="increase-date"></label>
+            <label>Meses completos que pagó la nueva tarifa<input type="number" id="paid-months" min="0" max="1200"></label>
+          </div>
+          <label>¿Qué le dijeron sobre el precio cuando firmó el contrato?
+            <input id="price-terms" placeholder="Por ejemplo, el gerente dijo que la tarifa duraría seis meses.">
+          </label>
+        </fieldset>
+        <fieldset data-for="fees">
+          <legend>¿Qué cargo le sorprendió?</legend>
+          <div class="draft-fields">
+            <label>Nombre del cargo en la factura<input id="fee-name" placeholder="Por ejemplo, cargo administrativo"></label>
+            <label>Monto cobrado ($)<input id="fee-amount" inputmode="decimal" maxlength="12"></label>
+            <label>Fecha del cargo<input type="date" id="fee-date"></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="damage">
+          <legend>¿Qué sufrió daños?</legend>
+          <div class="draft-fields">
+            <label>Cuándo descubrió los daños<input type="date" id="damage-date"></label>
+            <label>Pérdida estimada ($)<input inputmode="decimal" id="loss-amount" maxlength="12"></label>
+          </div>
+          <label>Artículos y daños<input id="damage-details" placeholder="Por ejemplo, el agua arruinó dos cajas de libros."></label>
+        </fieldset>
+        <fieldset data-for="lockout">
+          <legend>¿Cuándo le negaron el acceso?</legend>
+          <div class="draft-fields">
+            <label>Primer día sin acceso<input type="date" id="lockout-date"></label>
+            <label>Motivo que dio la sucursal<input id="lockout-reason"></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="auction sold">
+          <legend>¿Qué pasó con la subasta?</legend>
+          <div class="draft-fields">
+            <label data-for="auction">Fecha prevista de la venta<input type="date" id="auction-date"></label>
+            <label data-for="sold">Fecha en que se realizó la venta<input type="date" id="sold-date"></label>
+            <label>Artículos en la bodega<input id="auction-items" placeholder="Por ejemplo, muebles y herramientas"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Se comunicó con Extra Space?</legend>
+          <div class="draft-fields">
+            <label>Medio de contacto
+              <select id="contact-method">
+                <option value="">Omitir esta pregunta</option>
+                <option value="por teléfono">Por teléfono</option>
+                <option value="en persona">En persona</option>
+                <option value="por correo electrónico">Por correo electrónico</option>
+                <option value="por correo postal">Por correo postal</option>
+                <option value="por mensaje de texto o chat">Mensaje de texto o chat</option>
+              </select>
+            </label>
+            <label hidden>Fecha de contacto<input type="date" id="contact-date"></label>
+            <label hidden>¿Qué pasó después?
+              <select id="contact-result">
+                <option value="">Elija si corresponde</option>
+                <option>No he recibido respuesta.</option>
+                <option>La empresa rechazó mi solicitud.</option>
+                <option>La empresa ofreció una solución parcial.</option>
+                <option>Sigo esperando la respuesta que me prometieron.</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <label><span id="account-label">¿Quiere agregar algo más?</span>
+          <textarea id="account" rows="2" placeholder="Incluya otras fechas, promesas, gastos o respuestas importantes."></textarea>
+        </label>
+        <fieldset id="requests">
+          <legend>¿Qué le gustaría que hiciera Extra Space?</legend>
+          <p>Elija una o más opciones o escriba su propia solicitud.</p>
+          <div class="issue-list">
+            <label data-for="rent"><input type="checkbox"> Restablecer mi renta mensual original</label>
+            <label data-for="rent"><input type="checkbox"> Devolverme el monto adicional que pagué de renta</label>
+            <label data-for="rent notice auction sold"><input type="checkbox"> Proporcionar copias de los avisos y comprobantes de cuándo se enviaron</label>
+            <label data-for="fees"><input type="checkbox"> Eliminar o reembolsar el cargo en disputa</label>
+            <label data-for="damage"><input type="checkbox"> Indemnizarme por los daños a mis pertenencias</label>
+            <label data-for="lockout"><input type="checkbox"> Restablecer mi acceso a la bodega</label>
+            <label data-for="auction"><input type="checkbox"> Suspender la subasta mientras se revisa el caso</label>
+            <label data-for="sold"><input type="checkbox"> Entregar los registros de la venta y explicar cómo se utilizó el dinero</label>
+            <label><input type="checkbox"> Responder a mi queja por escrito</label>
+          </div>
+          <label>Su propia solicitud<textarea id="remedy" rows="2" placeholder="Puede pedir un monto específico u otra solución."></textarea></label>
+        </fieldset>
+        <button class="cta-btn">Crear mi borrador</button>
+      </form>
+      <div id="draft-review" hidden>
+        <h4>Revise y edite su queja</h4>
+        <p>Verifique los datos y copie ambas partes juntas o por separado según el formulario de la agencia. Usted presenta la queja.</p>
+        <p id="draft-changed" role="status" hidden>Sus respuestas cambiaron. Edite el texto o cree un borrador nuevo arriba.</p>
+        <label>Qué pasó<textarea id="draft-text" autocomplete="off" rows="8"></textarea></label>
+        <div class="draft-actions">
+          <button type="button" id="copy-account">Copiar descripción</button>
+          <span id="account-count"></span>
+        </div>
+        <label>Solución que solicito<textarea id="draft-resolution" autocomplete="off" rows="3"></textarea></label>
+        <div class="draft-actions">
+          <button type="button" id="copy-resolution">Copiar solicitud</button>
+          <span id="resolution-count"></span>
+        </div>
+        <button type="button" class="cta-btn cta-btn--green" id="copy-draft">Copiar queja completa</button>
+        <a href="#filing-match">Volver a las instrucciones ↑</a>
+        <span id="copy-status" role="status"></span>
+        <textarea id="manual-copy" readonly hidden rows="5" aria-label="Queja completa para copiar a mano"></textarea>
+      </div>
+      <button type="button" class="clear-draft">Borrar mi borrador y mis datos</button>
+    </details>
+  </div>
+
+  <details id="office-directory">
+    <summary>Ver los 50 estados y el Distrito de Columbia</summary>
+    <div class="office-list">{{offices}}</div>
+  </details>
+  <p class="filing-hint">¿El enlace no funciona o busca un territorio de EE. UU.? <a href="{{cite.consumerOffices}}" target="_blank" rel="noopener noreferrer">Consulte el directorio de USA.gov ↗</a></p>
+</div>
+
+<div class="follow-up prep-note">
+  <h3>Después de presentar la queja</h3>
+  <ul>
+    <li><label><input type="checkbox"><span>Guarde el número de confirmación y revise las instrucciones de seguimiento</span></label></li>
+    <li><label><input type="checkbox"><span>Conserve copias de su queja, las pruebas y las respuestas</span></label></li>
+    <li><label><input type="checkbox"><span>Reporte la misma experiencia a la FTC</span></label></li>
+    <li><label><input type="checkbox"><span>Pida una respuesta por escrito a través del BBB</span></label></li>
+  </ul>
+</div>
+<script src="/complaints.js" defer></script>

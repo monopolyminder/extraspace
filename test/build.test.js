@@ -106,9 +106,12 @@ test('both editions expose the corresponding social card, story index and reader
       assert.equal(main.querySelector('.comparison output').getAttribute('for'), 'original current');
       const filingLinks = [...main.querySelectorAll('.complaint-grid a')];
       assert.deepEqual(filingLinks.map(a => a.getAttribute('href')),
-        ['attorneyGeneral', 'reportFraud', 'bbbComplaints'].map(key =>
+        ['reportFraud', 'bbbComplaints'].map(key =>
           interpolate('{{cite.' + key + '}}', { lang, file, plain: true })));
-      assert.deepEqual([...main.querySelectorAll('.complaint-card--featured a')], [filingLinks[0]]);
+      assert(main.querySelector('.faq-a a[href="#filing"]'));
+      assert(main.querySelector('#calculator a[href="#filing"]'));
+      assert.equal(main.querySelector('#filing .filing-hint a').getAttribute('href'),
+        interpolate('{{cite.consumerOffices}}', { lang, file, plain: true }));
       assert.equal(doc.querySelectorAll('iframe').length, 0);
       const video = main.querySelector('#heroVideoTrigger');
       assert.equal(new URL(video.getAttribute('href')).searchParams.get('v'), video.getAttribute('data-yt-id'));

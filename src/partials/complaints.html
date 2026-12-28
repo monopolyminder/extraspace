@@ -1,0 +1,195 @@
+<div id="filing" class="filing-guide complaint-card--featured">
+  <div class="filing-labels">
+    <span class="recourse-label">Step 1 · Start here</span>
+    <span class="impact-label">Most impactful</span>
+  </div>
+  <h3>File a complaint in your state</h3>
+
+  <form id="filing-search" autocomplete="off" hidden>
+    <div>
+      <label for="facility-state">Where is your storage unit?</label>
+      <input id="facility-state" list="state-list" placeholder="State or abbreviation" required spellcheck="false" maxlength="60">
+      <datalist id="state-list"></datalist>
+      <p class="filing-hint">Enter the state where you rent. We’ll show you where to file and help you write a complaint you can edit.</p>
+    </div>
+    <fieldset>
+      <legend>What happened? <span>Select all that apply.</span></legend>
+      <div class="issue-list">
+        <label><input type="checkbox" value="rent" data-statement="My monthly rent increased unexpectedly."> Unexpected rent increase</label>
+        <label><input type="checkbox" value="notice" data-statement="I believe I received too little notice."> Little or no notice</label>
+        <label><input type="checkbox" value="fees" data-statement="I was charged fees that I did not see disclosed."> Undisclosed fees</label>
+        <label><input type="checkbox" value="damage" data-statement="My belongings were damaged."> Damage to belongings</label>
+        <label><input type="checkbox" value="lockout" data-statement="I was denied access to my unit."> Locked out of my unit</label>
+        <label><input type="checkbox" value="auction" data-statement="I was told my belongings could be auctioned."> Auction threatened or scheduled</label>
+        <label><input type="checkbox" value="sold" data-statement="My belongings were auctioned."> Belongings auctioned</label>
+        <label><input type="checkbox" value="other"> Something else</label>
+      </div>
+    </fieldset>
+    <button class="cta-btn cta-btn--green">Show me where to file ↓</button>
+  </form>
+
+  <p id="auction-help" role="alert"><strong>Facing an auction?</strong> <a href="{{cite.legalAid}}" target="_blank" rel="noopener noreferrer">Find local legal help now ↗</a>. Have the sale notice and deadline ready. Don’t wait for a complaint response or assume filing will stop the sale.</p>
+
+  <div id="filing-result">
+    <div id="filing-match" tabindex="-1" hidden></div>
+    <aside id="nyc-option">
+      <h4>Is your unit in New York City?</h4>
+      <p><a href="{{cite.nycFileComplaint}}" target="_blank" rel="noopener noreferrer">Report a self-storage problem to NYC311 ↗</a>. Include your email or mailing address with 311 for follow-up, then complete and return the form the city sends you. Without either address, the city treats the report as a tip.</p>
+      <p>A settlement claim is separate. <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener noreferrer">Check eligibility on NYC.gov ↗</a></p>
+    </aside>
+    <div class="prep-note">
+      <h4>What to have handy</h4>
+      <ul>
+        <li><label><input type="checkbox"><span>Your lease, the business name and the facility address</span></label></li>
+        <li><label><input type="checkbox"><span>A timeline and copies of messages with the facility</span></label></li>
+        <li data-for="rent fees"><label><input type="checkbox"><span>The original ad, price quote and itemized bills</span></label></li>
+        <li data-for="rent notice"><label><input type="checkbox"><span>Each notice, when it arrived and when the change took effect</span></label></li>
+        <li data-for="damage"><label><input type="checkbox"><span>Photos of damage, an inventory and receipts or repair estimates</span></label></li>
+        <li data-for="lockout"><label><input type="checkbox"><span>Dates you couldn’t get in and your payment history</span></label></li>
+        <li data-for="auction sold"><label><input type="checkbox"><span>Sale notices, the auction date, any sale records and a list of belongings</span></label></li>
+      </ul>
+    </div>
+
+    <details id="draft-tool" hidden>
+      <summary>Help me write my complaint</summary>
+      <p>Answer what you can. We’ll turn your answers into a draft you can edit. Your details stay in this tab. Leave out account numbers and other sensitive information.</p>
+      <form id="draft-form" autocomplete="off">
+        <fieldset>
+          <legend>Your rental <span>Skip any details you don’t know.</span></legend>
+          <div class="draft-fields">
+            <label>City or town<input id="facility-city" maxlength="100"></label>
+            <label>Move-in date<input type="date" id="rental-date"></label>
+            <label id="notice-field">Days of advance notice<input type="number" id="notice-days" min="0" max="9999" placeholder="0 if none"></label>
+          </div>
+        </fieldset>
+        <fieldset id="draft-rates" data-for="rent">
+          <legend>How did your rent change?</legend>
+          <button type="button" class="use-rates" hidden>Use my calculator amounts</button>
+          <div class="draft-fields">
+            <label>Advertised rent ($)<input inputmode="decimal" id="ad-rent" maxlength="12"></label>
+            <label>Original monthly rent ($)<input inputmode="decimal" id="old-rent" maxlength="12"></label>
+            <label>New monthly rent ($)<input inputmode="decimal" id="new-rent" maxlength="12"></label>
+            <label>Effective date<input type="date" id="increase-date"></label>
+            <label>Full months paid at the new rate<input type="number" id="paid-months" min="0" max="1200"></label>
+          </div>
+          <label>What were you told about the price when you signed up?
+            <input id="price-terms" placeholder="For example, the manager said the rate would last six months.">
+          </label>
+        </fieldset>
+        <fieldset data-for="fees">
+          <legend>Which fee surprised you?</legend>
+          <div class="draft-fields">
+            <label>Name on your bill<input id="fee-name" placeholder="For example, administration fee"></label>
+            <label>Amount charged ($)<input id="fee-amount" inputmode="decimal" maxlength="12"></label>
+            <label>Charge date<input type="date" id="fee-date"></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="damage">
+          <legend>What was damaged?</legend>
+          <div class="draft-fields">
+            <label>When you found the damage<input type="date" id="damage-date"></label>
+            <label>Estimated loss ($)<input inputmode="decimal" id="loss-amount" maxlength="12"></label>
+          </div>
+          <label>Items and damage<input id="damage-details" placeholder="For example, water ruined two boxes of books."></label>
+        </fieldset>
+        <fieldset data-for="lockout">
+          <legend>When were you denied access?</legend>
+          <div class="draft-fields">
+            <label>First date locked out<input type="date" id="lockout-date"></label>
+            <label>Reason the facility gave<input id="lockout-reason"></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="auction sold">
+          <legend>What happened with the auction?</legend>
+          <div class="draft-fields">
+            <label data-for="auction">Scheduled sale date<input type="date" id="auction-date"></label>
+            <label data-for="sold">Actual sale date<input type="date" id="sold-date"></label>
+            <label>Items in the unit<input id="auction-items" placeholder="For example, furniture and tools"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Have you contacted Extra Space?</legend>
+          <div class="draft-fields">
+            <label>How you reached out
+              <select id="contact-method">
+                <option value="">Skip this question</option>
+                <option value="by phone">By phone</option>
+                <option value="in person">In person</option>
+                <option value="by email">By email</option>
+                <option value="by mail">By mail</option>
+                <option value="by text or online chat">Text or online chat</option>
+              </select>
+            </label>
+            <label hidden>Contact date<input type="date" id="contact-date"></label>
+            <label hidden>What happened next?
+              <select id="contact-result">
+                <option value="">Choose if applicable</option>
+                <option>I haven’t received a reply.</option>
+                <option>The company declined my request.</option>
+                <option>The company offered a partial solution.</option>
+                <option>I’m waiting for a promised follow-up.</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <label><span id="account-label">Anything else you want to add?</span>
+          <textarea id="account" rows="2" placeholder="Include any other dates, promises, costs or replies that matter."></textarea>
+        </label>
+        <fieldset id="requests">
+          <legend>What would you like Extra Space to do?</legend>
+          <p>Choose one or more requests, or write your own.</p>
+          <div class="issue-list">
+            <label data-for="rent"><input type="checkbox"> Restore my original monthly rate</label>
+            <label data-for="rent"><input type="checkbox"> Refund the extra rent I paid</label>
+            <label data-for="rent notice auction sold"><input type="checkbox"> Provide copies of notices and proof of when they were sent</label>
+            <label data-for="fees"><input type="checkbox"> Remove or refund the disputed fee</label>
+            <label data-for="damage"><input type="checkbox"> Reimburse me for damaged belongings</label>
+            <label data-for="lockout"><input type="checkbox"> Restore my access to the unit</label>
+            <label data-for="auction"><input type="checkbox"> Pause the auction while the dispute is reviewed</label>
+            <label data-for="sold"><input type="checkbox"> Provide the sale records and explain how the proceeds were applied</label>
+            <label><input type="checkbox"> Respond to my complaint in writing</label>
+          </div>
+          <label>Your own request<textarea id="remedy" rows="2" placeholder="You can ask for a specific amount or another solution."></textarea></label>
+        </fieldset>
+        <button class="cta-btn">Create my draft</button>
+      </form>
+      <div id="draft-review" hidden>
+        <h4>Review and edit your complaint</h4>
+        <p>Check the facts, then copy both parts together or separately to match the agency’s form. You submit the complaint yourself.</p>
+        <p id="draft-changed" role="status" hidden>Your answers changed. Update the text yourself or create a new draft above.</p>
+        <label>What happened<textarea id="draft-text" autocomplete="off" rows="8"></textarea></label>
+        <div class="draft-actions">
+          <button type="button" id="copy-account">Copy description</button>
+          <span id="account-count"></span>
+        </div>
+        <label>Requested resolution<textarea id="draft-resolution" autocomplete="off" rows="3"></textarea></label>
+        <div class="draft-actions">
+          <button type="button" id="copy-resolution">Copy request</button>
+          <span id="resolution-count"></span>
+        </div>
+        <button type="button" class="cta-btn cta-btn--green" id="copy-draft">Copy full complaint</button>
+        <a href="#filing-match">Back to filing instructions ↑</a>
+        <span id="copy-status" role="status"></span>
+        <textarea id="manual-copy" readonly hidden rows="5" aria-label="Full complaint for manual copying"></textarea>
+      </div>
+      <button type="button" class="clear-draft">Clear my draft and details</button>
+    </details>
+  </div>
+
+  <details id="office-directory">
+    <summary>Browse all 50 states and D.C.</summary>
+    <div class="office-list">{{offices}}</div>
+  </details>
+  <p class="filing-hint">Broken link or U.S. territory? <a href="{{cite.consumerOffices}}" target="_blank" rel="noopener noreferrer">Try the USA.gov consumer directory ↗</a></p>
+</div>
+
+<div class="follow-up prep-note">
+  <h3>After you file</h3>
+  <ul>
+    <li><label><input type="checkbox"><span>Save your confirmation number and check for follow-up instructions</span></label></li>
+    <li><label><input type="checkbox"><span>Keep copies of your complaint, evidence and replies</span></label></li>
+    <li><label><input type="checkbox"><span>Report the same experience to the FTC</span></label></li>
+    <li><label><input type="checkbox"><span>Ask for a written response through the BBB</span></label></li>
+  </ul>
+</div>
+<script src="/complaints.js" defer></script>

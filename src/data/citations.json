@@ -26,16 +26,17 @@
   "ionescu": "https://www.courtlistener.com/docket/14991526/ionescu-v-extra-space-storage-inc/",
   "curtis": "https://topclassactions.com/lawsuit-settlements/lawsuit-news/judge-stops-extra-space-storage-class-action-lawsuit/",
   "bbbComplaints": "https://www.bbb.org/us/ut/cottonwood-heights/profile/storage-units/extra-space-management-inc-1166-4001764/complaints",
-  "attorneyGeneral": {
-    "en": "https://www.usa.gov/state-attorney-general",
-    "es": "https://www.usa.gov/es/fiscal-general-estatal"
+  "consumerOffices": {
+    "en": "https://www.usa.gov/state-consumer",
+    "es": "https://www.usa.gov/es/estatal-consumidor"
   },
   "reportFraud": {
     "en": "https://reportfraud.ftc.gov",
     "es": "https://reportefraude.ftc.gov"
   },
   "bbb": "https://www.bbb.org",
-  "nycFileComplaint": "https://www.nyc.gov/site/dca/consumers/file-complaint.page",
+  "nycFileComplaint": "https://portal.311.nyc.gov/article/?kanumber=KA-03746",
+  "legalAid": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
   "arbitration": "https://adr.org/rules-forms-and-fees/consumer/",
   "lawHelp": "https://www.lawhelp.org",
   "nycClaimFunds": "https://www.nyc.gov/claim-funds"

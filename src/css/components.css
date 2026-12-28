@@ -125,7 +125,7 @@ details > p, .faq-a { color: var(--text-muted); }
 .faq-group-label { display: flex; align-items: center; gap: 12px; }
 .faq-group-label::before { content: ''; width: 26px; height: 3px; background: currentColor; }
 .faq-group-label:not(:first-child) { margin-top: 42px; }
-.escalate-title { display: block; }
+.escalate-intro { font-weight: 400; }
 .escalate-sub { display: block; font-size: 16px; max-width: 75ch; font-weight: 400; line-height: 1.55; letter-spacing: normal; margin-top: 8px; }
 
 /* Rent comparison */
@@ -167,11 +167,9 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
   background: var(--card) url('/img/paper.svg');
   font-size: 16px;
 }
-.prep-note h3 { font: 700 clamp(24px, 2.1vw, 32px)/1.2 Kalam, cursive; letter-spacing: normal; }
+.prep-note :is(h3, h4) { font: 700 clamp(24px, 2.1vw, 32px)/1.2 Kalam, cursive; letter-spacing: normal; }
 .prep-note ul { list-style: none; padding: 0; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
 .prep-note li { margin: 0; }
-.prep-note p { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--rule); color: var(--text-muted); }
-.prep-note strong { color: var(--text); }
 .prep-note label { cursor: pointer; display: flex; align-items: flex-start; gap: 13px; }
 .prep-note input { margin-top: 3px; flex: none; width: 21px; height: 21px; accent-color: var(--accent); }
 .prep-note input:checked + span { text-decoration: line-through; color: var(--text-muted); }
@@ -180,9 +178,9 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
   grid-template-columns: repeat(2, 1fr);
   gap: 26px;
 }
-.complaint-grid, .protect-grid, .cases-grid--archive { grid-template-columns: repeat(3, 1fr); }
+.protect-grid, .cases-grid--archive { grid-template-columns: repeat(3, 1fr); }
 .complaint-grid { margin-block: 32px 28px; }
-.complaint-card, .protect-card {
+.complaint-card, .filing-guide, .protect-card {
   padding: clamp(22px, 2vw, 30px);
   background: var(--card);
   border-radius: 6px;
@@ -194,7 +192,7 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
   grid-template-rows: auto auto 1fr auto;
   align-items: start;
 }
-.complaint-card .recourse-label {
+:is(.complaint-card, .filing-guide) .recourse-label {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -202,7 +200,7 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
   margin-bottom: 18px;
   justify-self: start;
 }
-.complaint-card:not(.complaint-card--featured) .recourse-label::before {
+.complaint-card .recourse-label::before {
   content: '';
   width: 20px;
   height: 2px;
@@ -256,7 +254,7 @@ output { display: block; padding: 24px 0; margin-top: 24px; border-block: 1px so
 :is(.action-cell, .cases-grid .case-card) :is(p,ul):not(:last-child) { margin-bottom: 24px; }
 :is(.action-cell, .cases-grid .case-card) > :is(.action-cell-link, .source-link) { margin-top: auto; }
 :is(.action-cell, .complaint-card, .protect-card, .case-card) :is(p:not([class]), li) { font-size: 16px; }
-.nyc-note, .story-rules { font-size: 16px; margin-block: 16px 30px; }
+.story-rules { font-size: 16px; margin-block: 16px 30px; }
 .story-cta {
   display: flex;
   align-items: center;

@@ -231,7 +231,7 @@
             <span><b></b>En 12 meses</span>
           </span>
         </output>
-        <a href="#action">Denunciar un aumento ↓</a>
+        <a href="#filing">Denunciar un aumento ↓</a>
       </div>
     </div>
   </section>
@@ -316,8 +316,8 @@
             <p>
               Primero documente todo: guarde la tarifa original, el aviso de
               aumento y las fechas. Luego presente tres quejas gratuitas, en
-              este orden: el
-              <a href="{{cite.attorneyGeneral}}" target="_blank" rel="noopener">Fiscal General de su estado</a>,
+              este orden: la
+              <a href="#filing">oficina de protección al consumidor de su estado</a>,
               la <a href="{{cite.reportFraud}}" target="_blank" rel="noopener">Comisión Federal de Comercio (FTC)</a>
               y el <a href="{{cite.bbb}}" target="_blank" rel="noopener">Better Business Bureau</a>.
               <a href="#action">Tomar Acción</a> le guía por las tres. Saque
@@ -442,30 +442,11 @@
     <div class="container">
       <span class="section-label">Tome medidas</span>
       <h2>Dónde presentar una queja</h2>
-      <p class="section-intro">La Ciudad de Nueva York citó {{fact.nycComplaints}} quejas de consumidores en su demanda. Aquí tiene tres opciones para denunciar su experiencia gratis.</p>
+      <p class="section-intro">La Ciudad de Nueva York citó {{fact.nycComplaints}} quejas de consumidores en su demanda. Encuentre dónde presentar su queja, prepárela y reporte su experiencia gratis.</p>
 
-      <div class="prep-note">
-        <h3>Tenga esto a la mano antes de empezar</h3>
-        <ul>
-          <li><label><input type="checkbox"> <span>La tarifa anunciada original (una captura de pantalla o el anuncio mismo)</span></label></li>
-          <li><label><input type="checkbox"> <span>Cada aviso de aumento de tarifa, con fechas</span></label></li>
-          <li><label><input type="checkbox"> <span>Su contrato, en especial las cláusulas de aumento de tarifa y de arbitraje</span></label></li>
-          <li><label><input type="checkbox"> <span>Fotos del estado de la unidad y de cualquier daño</span></label></li>
-        </ul>
-        <p><strong>¿Lo amenazan con una subasta?</strong> Consulte también la Ley de Instalaciones de Autoalmacenamiento de su estado. Vender antes de tiempo o con avisos defectuosos es, por lo general, una violación de la ley estatal.</p>
-      </div>
+      {{filingGuide}}
 
       <div class="complaint-grid">
-        <div class="complaint-card complaint-card--featured case-card">
-          <span class="recourse-label">Paso 1 &middot; Empiece aquí</span>
-          <h3>Fiscal general de su estado</h3>
-          <p>
-            La fiscalía de su estado puede pedir a Extra Space una respuesta
-            por escrito. Incluya la tarifa anunciada, lo que pagó y cuándo cambió el precio.
-          </p>
-          <a href="{{cite.attorneyGeneral}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Busque su fiscalía &rarr;</a>
-        </div>
-
         <div class="complaint-card case-card">
           <span class="recourse-label">Paso 2 &middot; Registro federal</span>
           <h3>Comisión Federal de Comercio (FTC)</h3>
@@ -487,8 +468,6 @@
         </div>
       </div>
 
-      <p class="nyc-note">En la ciudad de Nueva York también puede <a href="{{cite.nycFileComplaint}}">presentar una queja ante el DCWP</a> y <a href="{{cite.nycSettlement}}">consultar si califica para el fondo</a>.</p>
-
       <div class="story-cta">
         <div class="story-cta-text">
           <h3>¿Qué le pasó a usted?</h3>
@@ -502,7 +481,7 @@
 
       <details class="escalate-collapse" id="escalate">
         <summary>
-          <span class="escalate-title">¿Tiene un Caso Real? Dos Formas de Escalar</span>
+          <span class="escalate-intro">¿Quiere ir más allá?</span> <strong class="escalate-title">¿Tiene un Caso Real? Dos Formas de Escalar</strong>
           <span class="escalate-sub">Si le mintieron, le cobraron de más o violaron el contrato y usted puede probarlo, el arbitraje y el tribunal de reclamos menores ponen dinero real en juego.</span>
         </summary>
 
@@ -571,7 +550,7 @@
           <h3>¿Ya renta una bodega?</h3>
           <ul>
             <li>Guarde cada aviso de aumento con fechas y capturas de pantalla</li>
-            <li><a href="#action">Presente tres quejas gratuitas</a> ante la fiscalía de su estado, la FTC y el BBB</li>
+            <li><a href="#action">Presente tres quejas gratuitas</a> ante la oficina de protección al consumidor de su estado, la FTC y el BBB</li>
             <li>Compare el costo de mudarse con <a href="#calculator">lo que pagaría de más en un año</a></li>
             <li>Si puede demostrar una pérdida, infórmese sobre <a href="#escalate">el arbitraje y los reclamos menores</a></li>
           </ul>
