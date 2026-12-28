@@ -13,13 +13,21 @@
         <small id="filing-help">Find the right agency and draft your complaint for free.</small>
       </div>
       <figure class="hero-art">
-        <div class="scene" role="group" aria-label="Illustrative scenario. Only the rents come from the NYC complaint. A flyer advertises a low monthly rate of {{fact.nycOriginalRent}}. A renter moves in. A teddy bear peeks out of the last box. Once the renter locks the unit, a red marker scribbles out “Low Monthly Rate” and crosses out the price. The rent jumps to {{fact.nycIncreasedRent}}. A red padlock and past-due notice appear. The contents are sold at auction. Both locks come off and the door rolls up. Gloved hands take a camera and a toolbox. A framed photo falls into a trash bag. The bear lands on the floor. A hand picks it up by one paw, drops it into the bag, pulls the bag shut and drags it away. The empty unit is advertised again for {{fact.nycOriginalRent}} a month.">
+        <div class="scene" role="group" aria-label="Illustrative scenario. Only the rents come from the NYC complaint. A green and black ad offers a special online rate of {{fact.nycOriginalRent}} a month. A renter moves in. A teddy bear peeks out of the last box. The renter locks the unit. As a red marker scribbles out “Special Online Rate,” a hand holds up an unstamped rent increase postcard. An envelope sticks out of an open mailbox. As the marker crosses out the price, the hand tosses the postcard toward the mailbox. The card falls short and flutters to the ground while the marker writes {{fact.nycIncreasedRent}}. The marker circles the new rent. The renter pays the higher rent for three months. Each time, a bill flies out of the wallet and a PAID stamp lands on the receipt. In the fourth month, the renter tips the wallet over. Only a penny falls out. As it hits the ground, the receipt is stamped UNPAID. A past-due notice covers the payment record. Then a red padlock locks the renter out. An auction notice goes up. Four bidders in dark suits gather on the left with their backs to us. Two raise numbered paddles in turn. A red SOLD stamp lands diagonally across the door. All four bidders leave together. Both locks come off. As the door finishes rolling up, the winning bidder reaches in from the left for a camera, then from the right for a toolbox. A white cuff shows under a dark suit sleeve. A framed photo falls into a trash bag. The bear lands on the floor. The bidder reaches in from the right, picks it up by one paw, drops it into the bag, pulls the bag shut and drags it away. The unit stands empty. The original {{fact.nycOriginalRent}} monthly offer returns with the caption “They lure in the next victim.”">
           <img src="/img/lockup-1040.webp"
             srcset="/img/lockup-640.webp 640w, /img/lockup-1040.webp 1040w, /img/lockup-1402.webp 1402w"
             sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
             width="1402" height="1122" fetchpriority="high" alt="">
           {{heroScene}}
         </div>
+        <ol class="scene-journey" aria-hidden="true">
+          <li><span>They advertise a low “monthly” rate</span></li>
+          <li><span>They raise your rate fast</span></li>
+          <li><span>You try to keep up</span></li>
+          <li><span>They lock you out</span></li>
+          <li><span>They auction off your belongings</span></li>
+          <li><span>They lure in the next victim</span></li>
+        </ol>
         <figcaption>
           <button type="button" class="scene-control" hidden
             data-begin="Move in" data-pause="Pause" data-play="Resume">
@@ -30,8 +38,8 @@
             <span></span>
           </button>
           <span>
-            <span><strong>BAIT AND SWITCH PLAYBOOK</strong> Illustrated</span>
-            <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">NYC complaint</a>
+            <span><strong>EXTRA SPACE PLAYBOOK</strong> Illustrated</span>
+            <span class="rent-source">Rents from <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">NYC complaint</a></span>
           </span>
         </figcaption>
       </figure>

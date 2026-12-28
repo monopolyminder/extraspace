@@ -48,12 +48,16 @@ export function renderPage(edition, css) {
   // Only article content goes into the structured data and text export.
   const heroScene = home ? render(partial('scene'), lang === 'es'
     ? {
-      rateHeading: 'TARIFA MENSUAL BAJA', rentToday: '¡RENTE HOY!',
+      rateHeading: 'TARIFA ESPECIAL EN LÍNEA', perMonth: '/mes', rentToday: 'RENTE HOY',
+      postcardLine1: 'AVISO DE AUMENTO', postcardLine2: 'DE RENTA',
+      monthlyRent: 'RENTA MENSUAL', paid: 'PAGADO', unpaid: 'IMPAGO',
       playAnimation: 'Reproducir la animación desde el inicio',
       late: 'PAGO VENCIDO', auction: 'AVISO DE SUBASTA', sold: 'VENDIDO',
     }
     : {
-      rateHeading: 'LOW MONTHLY RATE', rentToday: 'RENT TODAY!',
+      rateHeading: 'SPECIAL ONLINE RATE', perMonth: '/mo', rentToday: 'RENT TODAY',
+      postcardLine1: 'RENT INCREASE', postcardLine2: 'NOTICE',
+      monthlyRent: 'MONTHLY RENT', paid: 'PAID', unpaid: 'UNPAID',
       playAnimation: 'Play the animation from the start',
       late: 'PAST DUE', auction: 'AUCTION NOTICE', sold: 'SOLD',
     }

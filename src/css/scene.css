@@ -5,6 +5,32 @@
 :is([data-theme=dark], :root:has(#themeDark:checked)) .scene {
   filter: drop-shadow(0 0 1px #fffd) drop-shadow(0 0 6px #fff5);
 }
+/* The labels share a line above the segments. The scene description
+   supplies the same story to screen readers without repeated announcements. */
+.scene-journey {
+  display: none;
+  position: relative;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: clamp(4px, .47vw, 8px);
+  margin: 12px 2% 0 1%;
+  padding-top: 1.8em;
+  list-style: none;
+  font-size: clamp(14px, 1.16vw, 17px);
+  line-height: 1.25;
+}
+.scene.staged + .scene-journey { display: grid; }
+.scene-journey li {
+  margin: 0;
+  height: 4px;
+  background: var(--rule);
+}
+.scene-journey span {
+  visibility: hidden;
+  position: absolute;
+  inset: 0 0 auto;
+  font-weight: 700;
+}
 .hero-art figcaption {
   position: absolute;
   inset: calc(100% + 6px) 2% auto 1%;
@@ -19,7 +45,8 @@
 }
 .hero-art figcaption > span { margin-left: auto; text-wrap: balance; }
 .hero-art figcaption strong { font-weight: 700; color: var(--text); }
-.hero-art a { display: block; width: fit-content; margin-left: auto; color: var(--text); text-transform: uppercase; }
+.hero-art .rent-source { display: block; }
+.hero-art a { color: var(--text); text-transform: uppercase; }
 .hero-art a:hover { color: var(--accent); }
 .scene-control {
   display: flex;
@@ -44,16 +71,17 @@
 /* Keep the later lettering out of the first paint while the script loads. */
 .js .scene:not(.staged) .increase { visibility: hidden; }
 .js .scene:not(.staged) .monthly { opacity: 1; visibility: visible; }
-.js .scene:not(.staged) .offer-price { transform: translate(-12px, 6px) scale(1.05, 1.27); }
+.scene .offer-price { --advertised-price: scaleY(1.25); }
+.js .scene:not(.staged) .offer-price { transform: var(--advertised-price); }
 .scene.staged .roller { opacity: 1; }
 
 /* Let clicks pass through the paper grain and marker strokes to the printed strip. */
 .scene :is(.price, .sorting) { pointer-events: none; }
 .scene .rent-today[role=button] { pointer-events: visiblePainted; cursor: pointer; user-select: none; }
-.scene .rent-today:is(:hover, :focus-visible) { fill: #c6ff32; }
-.scene .rent-today:is(:hover, :focus-visible) .rent-strip { fill: #131410; }
+.scene .rent-today:is(:hover, :focus-visible) { fill: #131410; }
+.scene .rent-today:is(:hover, :focus-visible) .rent-strip { fill: #c6ff32; }
 
-.scene text { font-family: var(--display); }
+.scene text, .scene .payment { font-family: var(--display); }
 :lang(es) .scene .due text { font-size: 80px; transform: translateY(-6px); }
 :lang(es) .scene .auction > text { font-size: 71px; transform: translateY(-4px); }
 .scene .marker { fill: none; stroke-linejoin: round; stroke-linecap: round; }

@@ -207,31 +207,61 @@
     <clipPath id="cutout-edge">
       <path d="M0 0H1384L1389 241 1382 384 1393 428 1384 507 1393 548 1382 664 1391 680 1382 771 1395 829 1388 889 1393 961 1382 1028 1391 1116H14L7 948 15 907 8 832 17 698 10 633 15 518Z"/>
     </clipPath>
-    <linearGradient id="canvas-glove" x2=".28" y2="1">
-      <stop stop-color="#fffdf3"/><stop offset=".44" stop-color="#d7d4cb"/>
-      <stop offset=".82" stop-color="#9f9e99"/><stop offset="1" stop-color="#55544f"/>
-    </linearGradient>
-    <path id="sleeve" d="M105 -121L170 -147 193 -143 234 -161 252 -155 304 -177 334 -181 377 -199 405 -197 1030 -433 1137 -177 421 -27 382 -14 329 -9 295 -1 239 -4 215 5 182 -2 147 4Z"/>
-    <g id="glove" stroke="#181716" stroke-linejoin="round">
-      <use href="#sleeve" fill="#343331" stroke="#f4f1e8" stroke-width="6"/>
-      <path d="M146 -89L199 -43 180 -140 230 -64 269 -145 244 -50 331 -101 291 -24 400 -82 364 -36 1044 -237 1096 -183 380 -22 214 -2 158 -7Z" fill="#111110" stroke="none"/>
-      <path d="M182 -141L217 -110 229 -155ZM233 -154L266 -104 250 -155ZM272 -131L387 -194 344 -148ZM407 -190L999 -414 922 -362ZM370 -165L411 -132 471 -167 406 -149Z" fill="#aaa8a2" stroke="none"/>
-      <use href="#sleeve" fill="url(#toner)" opacity=".34" stroke="none"/>
-      <path d="M205 -132L268 -47 338 -126M386 -161L418 -180 794 -309" stroke="#dfddd3" stroke-width="4" stroke-dasharray="9 6" fill="none" opacity=".68"/>
-      <path d="M-65 -47Q-54 -76 -11 -78L39 -104Q56 -112 101 -113L138 -137 177 -34 124 -16Q106 12 62 12L9 5 -34 -13Z" fill="url(#canvas-glove)" stroke-width="6"/>
-      <path d="M-45 -54L7 -64 53 -92Q33 -58 95 -77L59 -53 111 -52 97 -20 137 -52 143 -32 88 1 43 2Z" fill="url(#halftone)" stroke="none"/>
-      <path d="M107 -126L154 -151 187 -17 143 -4Z" fill="url(#canvas-glove)" stroke-width="6"/>
-      <path d="M122 -121L149 -24M135 -127L160 -29M147 -129L170 -31" fill="none" stroke="#6b6963" stroke-width="5"/>
-      <path d="M65 -78L97 -83 73 -82M73 -70L113 -77M40 -88L57 -99" fill="none" stroke="#55544e" stroke-width="3"/>
+    <!-- Each shoulder, elbow and wrist is a separate pivot behind the paper cutout. -->
+    <image id="bidder-backs" href="/img/suited-bidders.webp" width="640" height="640"/>
+    <clipPath id="crowd-edge">
+      <path d="M12 490H540V1105H512L471 1099 438 1106 374 1101 293 1112 252 1107 210 1114 178 1105 164 1109 109 1100 76 1103 12 1091Z"/>
+    </clipPath>
+    <g id="upper-sleeve">
+      <path d="M-39 16L-34 -76 -37 -88 -32 -121Q-28 -153 7 -149Q39 -146 37 -108L35 -71 39 18Z" fill="#202020" stroke="#fffdf3" stroke-width="6"/>
+      <path d="M-30 -90L28 -112 -10 -88 31 -93 -24 -74ZM23 -75L32 -79 33 12Z" fill="#535353"/>
+      <path d="M-28 -50L30 -78 25 -63 32 -52 28 16H-35Z" fill="url(#halftone)"/>
     </g>
-    <g id="fingers" stroke="#211f1a" stroke-width="5" stroke-linejoin="round" fill="url(#canvas-glove)">
-      <path d="M-35 -65Q-58 -70 -68 -39L-74 -11Q-78 7 -63 10Q-49 14 -44 -7L-34 -27Z"/>
-      <path d="M-9 -71Q-34 -85 -46 -54L-55 -17 -50 6Q-37 25 -25 6L-23 -22 -12 -39Z"/>
-      <path d="M22 -72Q-3 -86 -14 -58L-27 -17 -19 11Q-8 26 6 10L4 -16 21 -34Z"/>
-      <path d="M47 -77Q26 -86 13 -59L-1 -16 9 9Q24 22 33 4L29 -18 50 -39Z"/>
-      <path d="M98 -56Q81 -62 60 -49L32 -13Q15 16 42 17Q66 9 73 -5L103 -17"/>
-      <path d="M-62 -22L-51 -20M-46 -25L-29 -21M-16 -23L0 -18M11 -23L26 -18M51 -13L66 -1M-29 -57L-25 -45M8 -59L10 -41" stroke="#6e6960" stroke-width="3" fill="none"/>
-      <path d="M-62 -44L-55 -55M-38 -48L-33 -61M-6 -45L0 -61M19 -42L27 -60M48 -18L69 -41" stroke="#fffdf6" stroke-width="6" fill="none"/>
+    <g id="lower-sleeve">
+      <path d="M-24 -105H24L25 -78H-25Z" fill="#fffdf3" stroke="#1b1b1a" stroke-width="3"/>
+      <path d="M-32 6L-36 -23 -30 -35 -29 -87 28 -88 34 -35 31 -29 37 -14 32 12Q6 44 -32 6Z" fill="#202020" stroke="#fffdf3" stroke-width="5"/>
+      <path d="M-24 -81L-19 -78 -20 -39 15 -18 -26 -31ZM-27 -20L19 4 -19 -8Z" fill="#575757"/>
+      <path d="M-17 -77H22L28 -20 -6 -37Z" fill="url(#halftone)"/>
+      <use href="#suit-buttons" x="15" y="-74"/>
+    </g>
+    <g id="suit-buttons" fill="#0c0c0c" stroke="#a9a9a7" stroke-width="2">
+      <circle r="4"/><circle cx="1" cy="13" r="4"/><circle cx="2" cy="26" r="4"/>
+    </g>
+    <g id="bid-paddle">
+      <path d="M-10 -66H10V35L-10 34Z" fill="#141512" stroke="#fffdf3" stroke-width="5"/>
+      <circle cy="-116" r="72" fill="#161614" stroke="#fffdf3" stroke-width="5"/>
+      <circle cy="-116" r="62" fill="#c6ff32"/>
+      <circle cy="-116" r="61" fill="url(#toner)" opacity=".16"/>
+      <!-- Knuckles wrap across the back of the handle, thumb on the inside. -->
+      <path d="M-22 26L-30 6 -29 -22Q-27 -34 -19 -29L-14 -20 -6 -28 19 -26Q31 -25 28 -12L31 -5 28 5 29 13 19 28Z" fill="#efece6" stroke="#141512" stroke-width="5"/>
+      <path d="M25 -13L-4 -14 -12 -3 -12 -18 -3 -23 -6 -17ZM29 -2L-6 -4 -9 5 -10 -8ZM27 10L-5 8 -6 15 -14 5ZM-18 -9L-11 13 13 23 -18 22 -26 0Z" fill="#171716"/>
+    </g>
+    <!-- Mirror the arm around the grip at (0,0) for right-side pickups.
+         The handles pass between the palm and the curled fingers. -->
+    <path id="jacket" d="M-52 -66L-340 -78 -429 -91 -481 -85 -536 -103 -1210 -135 -1260 107 -538 99 -467 89 -423 95 -360 80 -51 65Z"/>
+    <g id="bidder-arm" stroke="#181716" stroke-linejoin="round" stroke-width="5">
+      <path d="M-144 -123L-97 -106Q-78 -108 -55 -101L3 -85Q21 -82 51 -62L66 -35 51 -7 2 -1 -48 4Q-76 1 -95 -21L-153 -28Z" fill="#efece6"/>
+      <path d="M-123 -90L-82 -68 -44 -76 -68 -62 -38 -54 -21 -34 -44 -10 -79 -17 -116 -43Z" fill="url(#halftone)" stroke="none"/>
+      <path d="M-104 -105L-69 -94 -28 -89 -75 -98ZM-79 -70L-34 -80 -49 -74ZM-87 -42L-47 -50 -65 -41Z" fill="#676561" stroke="none"/>
+      <g transform="translate(-109 -66) rotate(14)">
+        <path d="M-76 -55L0 -54 3 53 -76 57Z" fill="#fffdf3"/>
+        <path d="M-11 -51L-10 48M-48 21L-22 48" fill="none" stroke="#aaa9a1" stroke-width="3"/>
+        <use href="#jacket" fill="#202020" stroke="#fffdf3" stroke-width="7"/>
+        <path d="M-62 -57L-339 -67 -416 -80 -293 -59ZM-459 -74L-269 -35 -372 -62 -428 -80ZM-1210 -120L-538 -93 -387 -44 -526 -72Z" fill="#525252" stroke="none"/>
+        <path d="M-1213 84L-560 80 -481 25 -542 49 -394 9 -469 57 -337 30 -64 36 -64 56 -351 72 -415 85 -459 79 -535 91Z" fill="#0d0d0d" stroke="none"/>
+        <use href="#jacket" fill="url(#toner)" opacity=".2" stroke="none"/>
+        <path d="M-59 -13L-358 -27 -402 -41" stroke="#6b6b68" stroke-width="3" fill="none"/>
+        <use href="#suit-buttons" transform="translate(-82 -35) rotate(90) scale(2.35)"/>
+      </g>
+    </g>
+    <g id="fingers" stroke="#181716" stroke-width="5" stroke-linejoin="round" fill="#efece6">
+      <path d="M39 -58Q56 -64 65 -46L71 -19 65 1Q60 12 50 7L42 -2 39 -26Z"/>
+      <path d="M16 -68Q36 -75 44 -55L51 -21 44 6Q38 18 27 9L18 1 11 -32Z"/>
+      <path d="M-10 -75Q11 -84 19 -61L26 -24 19 6Q14 21 -3 13L-10 3 -16 -37Z"/>
+      <path d="M-47 -65Q-33 -86 -17 -73Q-9 -66 -9 -52L-3 -23 -9 3Q-14 17 -30 11L-42 -14 -49 -47"/>
+      <path d="M-87 -41Q-73 -55 -54 -39L-30 -18 -16 -12Q-1 -5 -12 7Q-20 17 -39 10L-70 -6 -91 -24"/>
+      <path d="M-34 -56L-21 -59M-27 -30L-11 -30M-1 -56L11 -58M3 -24L18 -26M29 -22L45 -23M55 -20L65 -21M-63 -23L-54 -32" stroke="#726f6a" stroke-width="3" fill="none"/>
+      <path d="M-36 1L-30 -11Q-6 -6 -17 4Q-22 9 -36 1ZM3 8L4 -7 17 -6Q18 14 3 8ZM29 5L31 -9 42 -8Q40 11 29 5ZM54 2L56 -10 65 -9Q62 5 54 2Z" fill="#fffdf3" stroke="#797570" stroke-width="2"/>
     </g>
     <!-- The photo and bear fall behind the near edge of the liner. -->
     <linearGradient id="plastic" gradientUnits="userSpaceOnUse" x1="-190" y1="50" x2="190" y2="111">
@@ -279,7 +309,6 @@
       <path d="M-84 23L32 16 88 25 29 20ZM-60 -30L-30 27 -40 -4ZM40 -28L15 0 57 -30Z" fill="#ada99f" opacity=".4"/>
       <path d="M-86 24 83 21M-25 -26 -7 -12 32 -14" stroke="#565450" stroke-width="2" fill="none"/>
     </g>
-    <path id="bill" d="M1 5 41 2 62 6 81 0 132 3 154 1 270 3 341 -3 379 7 430 1 476 -4 468 54 476 78 470 115 478 169 470 215 475 252 472 295 480 373 473 417 449 413 392 421 365 415 298 420 258 414 231 417 198 411 100 422 70 416 35 420 -7 414 0 383 -5 360 2 307 0 278 9 250 0 219 8 177 1 145 6 113 -3 77Z"/>
     <path id="sheet" d="M0 3 74 1 118 5 236 0 371 7 366 68 373 164 369 219 323 263 301 265 57 257 30 262 -3 254 3 175Z"/>
     <linearGradient id="curl" x1="0" y1="0" x2=".6" y2=".6">
       <stop stop-color="#958e81"/><stop offset=".58" stop-color="#d8d1c5"/>
@@ -298,6 +327,43 @@
       <path d="M369 219L321 264 309 217Z" fill="#554d41" opacity=".6"/>
       <path d="M369 219Q344 220 315 210L323 263Z" fill="url(#curl)" stroke="#fff9ee" stroke-width="2"/>
     </g>
+    <g id="envelope" stroke="#181714" stroke-width="5" stroke-linejoin="round">
+      <path d="M-104 -55H104V55H-104Z" fill="#ddd9ce" stroke="#fffdf5" stroke-width="12"/>
+      <path d="M-104 -55H104V55H-104ZM-104 55L0 -18 104 55" fill="#eeeae0"/>
+      <path d="M-104 -55H104L5 15Q0 18 -5 15Z" fill="#fffef6"/>
+      <rect x="-104" y="-55" width="208" height="110" fill="url(#toner)" opacity=".28"/>
+    </g>
+    <!-- A bill stands for one payment. The receipt carries the actual amount. -->
+    <g id="rent-note" stroke="#1b3622" stroke-linejoin="round">
+      <path d="M-112 -59L-14 -56 112 -59 113 58 13 56 -112 59Z" fill="#192018" stroke="#fffdf3" stroke-width="11"/>
+      <path d="M-112 -59L-14 -56 112 -59 113 58 13 56 -112 59Z" fill="#d2e7ad" stroke-width="5"/>
+      <path d="M-99 -31Q-86 -31 -84 -45H84Q86 -31 99 -31V31Q86 31 84 45H-84Q-86 31 -99 31Z" fill="#80a66b" stroke-width="4"/>
+      <path d="M-90 -26H90V26H-90Z" fill="url(#halftone)" opacity=".65"/>
+      <path d="M-82 -34H82M-82 34H82" stroke-width="4"/>
+      <g fill="#e1efc9" stroke-width="4">
+        <circle cx="-73" r="13"/><circle cx="73" r="13"/>
+        <ellipse rx="44" ry="51"/>
+      </g>
+      <path d="M16 -20C11 -32 -16 -32 -16 -15S17 -8 17 10C17 29 -12 32 -18 18M0 -39V39" fill="none" stroke-width="11"/>
+      <path d="M-109 -56H109V55H-109Z" stroke="none" fill="url(#toner)" opacity=".22"/>
+    </g>
+    <!-- Each line on the receipt is a month at the new rate. -->
+    <text id="payment-amount" x="0" y="21" font-size="52" textLength="111" lengthAdjust="spacingAndGlyphs" fill="#171613">{{fact.nycIncreasedRent}}</text>
+    <g id="stamp-border" stroke="currentColor" fill="none">
+      <rect x="-99" y="-29" width="198" height="58" rx="4" stroke-width="5"/>
+      <path d="M-91 -22H91M-91 22H91" stroke-width="2"/>
+    </g>
+    <g id="paid-mark" color="#315e20" fill="currentColor">
+      <use href="#stamp-border"/>
+      <path d="M-79 -1L-66 12 -46 -13" stroke="currentColor" stroke-width="9" fill="none"/>
+      <text x="-31" y="16" font-size="40" textLength="108" lengthAdjust="spacingAndGlyphs">{{paid}}</text>
+    </g>
+    <g id="unpaid-mark" color="#b31c12" fill="currentColor">
+      <use href="#stamp-border"/>
+      <path d="M-84 -13L-58 13M-58 -13L-84 13" stroke="currentColor" stroke-width="8"/>
+      <text x="-43" y="16" font-size="40" textLength="127" lengthAdjust="spacingAndGlyphs">{{unpaid}}</text>
+    </g>
+    <path id="receipt" d="M0 2L97 0 202 4 282 1 385 4 384 140 388 230 384 384 369 380 354 387 341 381 322 385 306 380 290 386 271 382 253 387 230 382 203 386 175 381 157 385 141 379 125 384 107 378 89 385 73 381 57 386 44 380 25 385 0 380 3 209 -2 167Z"/>
   </defs>
 
   <!-- The bay covers the boxes in the static illustration. Everything inside
@@ -352,9 +418,38 @@
         <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#171717" stroke-width="12"/>
         <path d="M292 -35 299 -3H346L351 -35" class="marker" stroke="#ddd" stroke-width="5"/>
         <path class="shade" d="M0 -745L830 -610V0H0Z" fill="url(#exposure)" opacity="0"/>
-        <!-- Counter the closed shutter's offset and tilt. Both papers then
-             travel with the slats and disappear under the lintel. -->
+        <!-- Counter the closed shutter's offset and tilt. Both notices and
+             the sale stamp travel with the slats under the lintel. -->
         <g class="posted-notices" transform="skewY(2.1) translate(-380 -1075)">
+          <g transform="translate(435 431) rotate(2.2)">
+            <g class="ledger" opacity="0" aria-hidden="true">
+              <use href="#receipt" transform="translate(6 10)" fill="#14110a" opacity=".48"/>
+              <use href="#receipt" fill="#faf4e5" stroke="#fffdf3" stroke-width="5"/>
+              <path d="M4 178L383 159 14 188ZM151 5L167 378 146 228Z" fill="#aa9773" opacity=".19"/>
+              <path d="M6 182L382 160M154 9L166 377" stroke="#fffef6" stroke-width="3"/>
+              <text x="26" y="68" font-size="50" textLength="331" lengthAdjust="spacingAndGlyphs" fill="#151412">{{monthlyRent}}</text>
+              <path d="M24 81H359M24 366H359" stroke="#24211c" stroke-width="4"/>
+              <path d="M24 153H359M24 224H359M24 295H359" stroke="#8c8370" stroke-width="2" stroke-dasharray="8 6"/>
+              <g class="payment" opacity="0" transform="translate(27 116)">
+                <use href="#payment-amount"/>
+                <g transform="translate(226 0) rotate(-4)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
+              </g>
+              <g class="payment" opacity="0" transform="translate(27 187)">
+                <use href="#payment-amount"/>
+                <g transform="translate(231 0) rotate(2)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
+              </g>
+              <g class="payment" opacity="0" transform="translate(27 258)">
+                <use href="#payment-amount"/>
+                <g transform="translate(225 0) rotate(-2)"><use class="payment-stamp pivot" href="#paid-mark" opacity="0"/></g>
+              </g>
+              <g class="payment" opacity="0" transform="translate(27 329)">
+                <use href="#payment-amount"/>
+                <g transform="translate(232 0) rotate(-4)"><use class="payment-stamp pivot" href="#unpaid-mark" opacity="0"/></g>
+              </g>
+              <use href="#receipt" fill="url(#toner)" opacity=".19"/>
+              <use href="#tape" transform="translate(190 0) rotate(-5) scale(.66)"/>
+            </g>
+          </g>
           <g class="due-sheet" transform="translate(424 448) rotate(4.5) scale(1.11)">
             <g class="notice due" opacity="0" aria-hidden="true">
               <use class="paper-shadow" href="#sheet" fill="#0d0e0a" opacity=".34"/>
@@ -375,27 +470,26 @@
               <path d="M9 43H362V142H9Z" fill="url(#toner)" opacity=".16"/>
               <use class="corner" href="#dogear"/>
               <use href="#tape" transform="translate(56 7) rotate(-12) scale(.74)"/>
-
-              <!-- Stamp the lower half of the notice, clear of the auction heading. -->
-              <g transform="translate(201 221) rotate(-4) scale(.54)">
-                <g class="sold pivot" opacity="0">
-                  <g filter="url(#fibers)">
-                    <rect x="-322" y="-115" width="644" height="230" rx="9" fill="#f6eddd" opacity=".96"/>
-                    <rect x="-313" y="-107" width="626" height="214" rx="10" fill="none" stroke="#c3180c" stroke-width="15"/>
-                    <path d="M-293 -87H293V87H-293Z" fill="none" stroke="#ce1d11" stroke-width="5"/>
-                    <text x="-273" y="70" font-size="161" fill="#c3180c" textLength="546" lengthAdjust="spacingAndGlyphs">{{sold}}</text>
-                    <path d="M-316 -41L-191 -52 -310 -35ZM-233 46L-47 34 -185 48ZM32 107L214 96 87 108ZM118 -57L205 -67 175 -56ZM245 50L317 35 289 51Z" fill="#fff8e9" opacity=".72"/>
-                    <rect x="-319" y="-113" width="638" height="226" rx="16" fill="url(#toner)" opacity=".28"/>
-                  </g>
-                </g>
-                <g class="flecks" opacity="0" fill="#ce1d11">
-                  <path d="M-364 -90l31 7-6 7z M-295 -143l18 13-3 6z M326 -42l53 -11-50 20z M-355 91l24 -13 3 10z"/>
-                  <circle cx="-324" cy="-128" r="6"/><circle cx="-366" cy="-62" r="4"/>
-                  <circle cx="-337" cy="36" r="8"/><circle cx="331" cy="-97" r="6"/>
-                  <circle cx="348" cy="72" r="7"/><circle cx="356" cy="-73" r="4"/>
-                  <circle cx="363" cy="61" r="3"/><circle cx="-308" cy="-153" r="4"/>
-                </g>
+            </g>
+          </g>
+          <!-- Span the shutter independently of the two paper sizes. -->
+          <g class="sale-stamp" transform="translate(802 692) rotate(-13) scale(1.09)" aria-hidden="true">
+            <g class="sold" opacity="0">
+              <g filter="url(#fibers)">
+                <rect x="-322" y="-115" width="644" height="230" rx="9" fill="#fff9e9" opacity=".82"/>
+                <rect x="-313" y="-107" width="626" height="214" rx="10" fill="none" stroke="#c3180c" stroke-width="15"/>
+                <path d="M-293 -87H293V87H-293Z" fill="none" stroke="#ce1d11" stroke-width="5"/>
+                <text x="-273" y="70" font-size="161" fill="#c3180c" textLength="546" lengthAdjust="spacingAndGlyphs">{{sold}}</text>
+                <path d="M-316 -41L-191 -52 -310 -35ZM-233 46L-47 34 -185 48ZM32 107L214 96 87 108ZM118 -57L205 -67 175 -56ZM245 50L317 35 289 51Z" fill="#fff8e9" opacity=".72"/>
+                <rect x="-319" y="-113" width="638" height="226" rx="16" fill="url(#toner)" opacity=".28"/>
               </g>
+            </g>
+            <g class="flecks" opacity="0" fill="#ce1d11">
+              <path d="M-279 -168l35 33 -13 3z M-163 -153l18 19 -8 3z M216 138l32 29 -41 -22z M-310 144l41 -23 2 10z"/>
+              <circle cx="-264" cy="-128" r="6"/><circle cx="-242" cy="-156" r="4"/>
+              <circle cx="-192" cy="-137" r="5"/><circle cx="120" cy="-139" r="5"/>
+              <circle cx="256" cy="135" r="7"/><circle cx="193" cy="162" r="4"/>
+              <circle cx="275" cy="153" r="3"/><circle cx="-208" cy="148" r="4"/>
             </g>
           </g>
         </g>
@@ -409,14 +503,14 @@
   <!-- Objects lifted out of the bay can cross the sill in front of the building. -->
   <g class="sorting" opacity="0" aria-hidden="true" clip-path="url(#cutout-edge)">
     <g class="take-camera">
-      <use href="#glove" transform="scale(-1 1)"/>
+      <use href="#bidder-arm"/>
       <use href="#camera" opacity="0"/>
-      <g transform="scale(-1 1)"><use href="#fingers"/></g>
+      <use href="#fingers"/>
     </g>
     <g class="take-toolbox">
-      <use href="#glove"/>
+      <use href="#bidder-arm" transform="scale(-1 1)"/>
       <use href="#toolbox" opacity="0"/>
-      <use href="#fingers"/>
+      <g transform="scale(-1 1)"><use href="#fingers"/></g>
     </g>
     <g class="bag"><use class="bag-mouth" href="#bag-back"/></g>
     <g class="tipping" opacity="0">
@@ -424,8 +518,8 @@
       <use href="#box-toy"/>
     </g>
     <g class="tip-hand">
-      <g transform="scale(-.8 .8)">
-        <use href="#glove"/>
+      <g transform="scale(.8)">
+        <use href="#bidder-arm"/>
         <use href="#fingers"/>
       </g>
     </g>
@@ -443,8 +537,10 @@
       <use class="bag-mouth" href="#open-rim"/>
     </g>
     <g class="last-grab">
-      <use href="#glove"/>
-      <use href="#fingers"/>
+      <g transform="scale(-1 1)">
+        <use href="#bidder-arm"/>
+        <use href="#fingers"/>
+      </g>
     </g>
   </g>
 
@@ -485,34 +581,30 @@
     </g>
   </g>
 
-  <!-- The printed offer stays behind the handwritten rent increase. -->
+  <!-- A square-cut print ad. The replay strip clears space for the handwritten rate. -->
   <g transform="translate(854 677) rotate(-9)">
     <g class="price">
-      <g transform="translate(0 -117) scale(1 1.28)" filter="url(#fibers)">
-        <use href="#bill" fill="#141009" opacity=".26" transform="translate(-4 14) skewX(-2)"/>
-        <use href="#bill" fill="#141009" opacity=".44" transform="translate(-6 6)"/>
-        <use href="#bill" fill="#f6efe0" stroke="#fffdf2" stroke-width="7"/>
-        <path d="M3 149 410 98 0 163Z M75 415 456 264 438 274Z M11 255 89 236 9 269Z M282 3L271 234 294 6Z" fill="#746859" opacity=".18"/>
-        <path d="M0 165 321 111M68 415 368 300M277 198 293 3" stroke="white" opacity=".75" stroke-width="4"/>
-        <path d="M1 22L5 5 41 2 62 6 81 0 118 3 12 10ZM479 327L473 403 439 407 455 397Z" fill="#fffcf4"/>
-      </g>
+      <rect x="-10" y="-104" width="477" height="537" fill="#161510" opacity=".65"/>
+      <rect y="-117" width="476" height="536" fill="#131410" stroke="#fffdf3" stroke-width="10"/>
+      <rect x="9" y="1" width="458" height="409" fill="#fffbed"/>
       <g class="offer" fill="#131410" text-anchor="middle">
-        <path d="M20 -92H455V-5H20Z"/>
-        <text aria-hidden="true" x="238" y="-21" fill="#c6ff32" font-size="63" textLength="397" lengthAdjust="spacingAndGlyphs">{{rateHeading}}</text>
-        <text class="offer-price" aria-hidden="true" x="238" y="179" font-size="180" textLength="364" lengthAdjust="spacingAndGlyphs">{{fact.nycOriginalRent}}</text>
+        <path d="M9 -108H467V-8H9Z" fill="#c6ff32"/>
+        <text aria-hidden="true" x="238" y="-29" font-size="66" textLength="420" lengthAdjust="spacingAndGlyphs">{{rateHeading}}</text>
+        <g class="offer-price" aria-hidden="true">
+          <text x="191" y="179" font-size="180" textLength="330" lengthAdjust="spacingAndGlyphs">{{fact.nycOriginalRent}}</text>
+          <text x="408" y="179" font-size="64" textLength="84" lengthAdjust="spacingAndGlyphs">{{perMonth}}</text>
+        </g>
         <g class="monthly" opacity="0" visibility="hidden">
-          <g class="rent-today" aria-label="{{rentToday}} {{playAnimation}}">
-            <path class="rent-strip" d="M21 264H455V391H21Z" fill="#c6ff32" stroke="transparent" stroke-width="20"/>
-            <path d="M38 301H54L72 327 54 353H38L56 327ZM62 301H78L96 327 78 353H62L80 327Z" id="offer-arrows"/>
-            <use href="#offer-arrows" transform="translate(476 0) scale(-1 1)"/>
-            <text x="238" y="356" font-size="69" textLength="255" lengthAdjust="spacingAndGlyphs">{{rentToday}}</text>
+          <g class="rent-today" fill="#c6ff32" aria-label="{{rentToday}}. {{playAnimation}}">
+            <path class="rent-strip" d="M26 262H450V392H26Z" fill="#131410" stroke="transparent" stroke-width="20"/>
+            <text x="186" y="359" font-size="75" textLength="269" lengthAdjust="spacingAndGlyphs">{{rentToday}}</text>
+            <path d="M343 317H389L369 297 383 283 427 327 383 371 369 357 389 337H343Z"/>
           </g>
         </g>
       </g>
-      <use href="#bill" transform="translate(0 -117) scale(1 1.28)" fill="url(#toner)" opacity=".22"/>
-      <use href="#tape" transform="translate(255 -123) rotate(-4) scale(.9)"/>
+      <rect y="-117" width="476" height="536" fill="url(#toner)" opacity=".16"/>
       <!-- Thin, offset strokes give the broad marker a chisel edge on the downstrokes. -->
-      <g class="marker increase" stroke="#12110f" stroke-width="21" filter="url(#ink)">
+      <g class="marker increase" transform="translate(12 15) scale(.95)" stroke="#c7190d" stroke-width="21" filter="url(#ink)">
         <g class="digit">
           <path pathLength="1" d="M145 260C132 226 51 272 72 294S157 301 121 336Q98 356 54 342"/>
           <path pathLength="1" stroke-width="7" d="M141 255C122 217 49 267 63 292S148 307 115 333Q99 351 60 335"/>
@@ -530,9 +622,11 @@
           <path pathLength="1" d="M401 242C353 226 315 352 364 353C416 355 445 224 394 239"/>
           <path pathLength="1" stroke-width="7" d="M399 245C362 225 320 349 368 355C423 359 453 222 394 237"/>
         </g>
+        <path class="ring" pathLength="1" stroke="#e22112" stroke-width="11" d="M340 204C71 151 -86 327 84 380C232 426 456 396 463 281Q468 173 229 193"/>
+        <path class="ring" pathLength="1" stroke="#e22112" stroke-width="6" d="M232 190C-13 194 -61 392 184 405S473 340 456 263Q442 185 288 199"/>
       </g>
       <g class="marker increase" fill="none" stroke="#e22112" filter="url(#ink)">
-        <path class="heading-strike" pathLength="1" stroke-width="11" stroke="#f33823"
+        <path class="heading-strike" pathLength="1" stroke-width="12" stroke="#d51d0e" transform="translate(0 -9)"
           d="M27 -31Q69 -60 149 -77C178 -84 78 -40 51 -20
              C40 -10 188 -67 236 -74Q253 -77 143 -25
              C116 -9 239 -58 286 -70Q339 -84 222 -20
@@ -540,11 +634,150 @@
              C300 -12 405 -48 449 -66Q456 -62 379 -20
              Q364 -13 437 -40C364 -50 155 -35 24 -57"/>
         <g class="strike">
-          <path pathLength="1" stroke-width="15" d="M34 146Q197 94 445 71"/>
-          <path pathLength="1" stroke-width="4" d="M29 139Q244 84 448 61"/>
+          <path pathLength="1" stroke-width="15" d="M27 145Q181 98 368 66"/>
+          <path pathLength="1" stroke-width="4" d="M23 138Q188 90 370 57"/>
         </g>
-        <path class="ring" pathLength="1" stroke-width="11" d="M340 204C71 151 -86 327 84 380C232 426 456 396 463 281Q468 173 229 193"/>
-        <path class="ring" pathLength="1" stroke-width="6" d="M232 190C-13 194 -61 392 184 405S473 340 456 263Q442 185 288 199"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- The renter's thumb and the front pocket stay in front of the cash. -->
+  <g class="rent-money" opacity="0" aria-hidden="true" pointer-events="none" clip-path="url(#cutout-edge)">
+    <ellipse class="penny-shadow" cx="230" cy="1079" rx="39" ry="7" fill="#14110a" opacity="0"/>
+    <g class="penny" opacity="0">
+      <g class="coin-face">
+        <circle r="32" fill="#612c15" stroke="#fffbee" stroke-width="6"/>
+        <circle cy="-3" r="28" fill="#ec9a52" stroke="#49220c" stroke-width="4"/>
+        <path d="M-22 1A22 22 0 0 1 17 -17" fill="none" stroke="#ffe0a2" stroke-width="4"/>
+        <text x="-17" y="11" font-size="33" textLength="34" lengthAdjust="spacingAndGlyphs" fill="#401d0a">1¢</text>
+      </g>
+    </g>
+    <g class="rent-wallet">
+      <g transform="translate(-140 40)">
+        <g class="paying-arm" stroke-linejoin="round">
+          <path d="M-380 -30L-108 -59 -44 -46 15 -41 22 46 -86 56 -380 101Z" fill="#eae6dc" stroke="#fffdf5" stroke-width="11"/>
+          <path d="M-380 -30L-108 -59 -44 -46 15 -41 22 46 -86 56 -380 101Z" fill="none" stroke="#141413" stroke-width="5"/>
+          <path d="M-330 18L-117 -4 -28 30 5 17 0 45 -122 59 -330 89Z" fill="url(#halftone)"/>
+          <path d="M-350 -48L-114 -69 -104 -62 -57 -67 -43 64 -103 72 -127 68 -350 119Z" fill="#454441" stroke="#fffdf6" stroke-width="8"/>
+          <path d="M-350 -48L-114 -69 -104 -62 -57 -67 -43 64 -103 72 -127 68 -350 119Z" fill="url(#toner)" stroke="#141413" stroke-width="5" opacity=".58"/>
+          <path d="M-100 -56L-88 61M-86 -57L-74 60M-72 -58L-60 59" stroke="#201e1c" stroke-width="6"/>
+        </g>
+      </g>
+      <path d="M-173 3L-142 -32 -90 -51 23 14 43 70Q43 95 18 98L-72 110Q-115 111 -167 86" fill="#d7d4cb" stroke="#fffdf6" stroke-width="9"/>
+      <path d="M-164 79L-88 59 7 76 -52 107 -95 104Z" fill="url(#halftone)"/>
+      <!-- Leather spine and the dark opening behind the bills. -->
+      <path d="M-143 50L-143 -67Q-141 -92 -117 -92L112 -93Q135 -92 135 -72L140 42Z" fill="#49423b" stroke="#fffdf5" stroke-width="11"/>
+      <path d="M-143 50L-143 -67Q-141 -92 -117 -92L112 -93Q135 -92 135 -72L140 42Z" fill="none" stroke="#161411" stroke-width="6"/>
+      <path d="M-135 -57Q-132 -83 -108 -81L121 -80 131 -64 131 10H-135Z" fill="#100f0e"/>
+      <use class="banknote" href="#rent-note"/>
+      <use class="banknote" href="#rent-note"/>
+      <use class="banknote" href="#rent-note"/>
+      <path d="M-143 -65Q-137 -52 -116 -53L128 -61Q144 -62 144 -44L145 61Q143 79 124 80L-117 85Q-142 83 -142 64Z" fill="#302b27" stroke="#fffdf4" stroke-width="9"/>
+      <path d="M-143 -65Q-137 -52 -116 -53L128 -61Q144 -62 144 -44L145 61Q143 79 124 80L-117 85Q-142 83 -142 64Z" fill="url(#toner)" stroke="#0f0f0e" stroke-width="6" opacity=".7"/>
+      <path d="M-134 -49L-12 -47 116 -54 -91 -37 -121 -1ZM-101 76L132 39 126 71Z" fill="#a89b86" opacity=".35"/>
+      <path d="M-128 -34L130 -47 131 65 -122 72Z" fill="none" stroke="#dac6a8" stroke-dasharray="8 6" stroke-width="3"/>
+      <path d="M143 -29L75 -27C38 -24 39 31 75 32L148 29 148 -24Z" fill="#595046" stroke="#0e0e0e" stroke-width="6"/>
+      <circle cx="83" cy="2" r="18" fill="url(#chrome)" stroke="#141411" stroke-width="5"/>
+      <path d="M-171 8Q-151 -14 -124 -13L-64 -33C-32 -42 -26 2 -54 14L-96 35Q-105 70 -135 74L-169 82" fill="#ede9df" stroke="#181714" stroke-width="5"/>
+      <path d="M-166 69L-122 48 -54 9 -93 36 -110 62 -144 77Z" fill="url(#halftone)"/>
+      <path d="M-75 -21Q-51 -34 -46 -13L-53 0 -71 3Z" fill="#fffdf6" stroke="#76736a" stroke-width="3"/>
+      <path d="M-97 -10L-90 6M-105 -6L-99 5M-136 43L-109 28 -98 35" fill="none" stroke="#62605b" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- The loose postcard falls in front of the mailbox. -->
+  <g class="mail" opacity="0" aria-hidden="true" pointer-events="none" clip-path="url(#cutout-edge)">
+    <g class="mailbox">
+      <!-- Post, arched opening and lowered door. -->
+      <path d="M109 759H176L184 1071 112 1076Z" fill="url(#chrome)" stroke="#fffdf4" stroke-width="9"/>
+      <path d="M111 791L175 774 176 865 112 931Z" opacity=".76"/>
+      <path d="M50 1074L110 1062 162 1065 201 1060 310 1079 259 1089 124 1091 77 1084Z" fill="#141411" opacity=".65"/>
+      <ellipse class="card-shadow" cx="239" cy="1081" rx="43" ry="8" opacity="0"/>
+      <path d="M176 769V645C176 528 333 534 333 646V759Z" fill="#131313" stroke="#fffef6" stroke-width="15"/>
+      <path d="M196 745V644C196 548 322 554 322 648V753Z" fill="url(#steel)" stroke="#8c8b87" stroke-width="7"/>
+      <path d="M204 760L330 751 389 774Q408 786 360 791L267 796Z" fill="url(#chrome)" stroke="#fffdf6" stroke-width="7"/>
+      <path d="M210 760L325 754 379 775 264 781Z" fill="#363632"/>
+      <!-- The envelope rests on the open door with one corner behind the near wall. -->
+      <use href="#envelope" transform="translate(263 704) rotate(11) scale(.72)"/>
+      <path d="M36 781V641Q36 574 101 565L254 561Q193 571 193 647V771Z" fill="#e1dfd7" stroke="#fffef6" stroke-width="14"/>
+      <path d="M36 781V641Q36 574 101 565L254 561Q193 571 193 647V771Z" fill="url(#toner)" stroke="#171715" stroke-width="6" opacity=".75"/>
+      <path d="M40 642Q44 611 57 601L206 596Q191 618 190 651V767L40 777Z" fill="url(#halftone)" opacity=".68"/>
+      <path d="M40 719L189 707V768L40 779Z" fill="#171715" opacity=".72"/>
+      <path d="M44 764L191 754M61 606L183 600" stroke="white" stroke-width="4"/>
+      <path d="M130 676L126 480 53 482 54 536 105 534 109 677Z" fill="url(#red-enamel)" stroke="#fffdf5" stroke-width="7"/>
+      <circle cx="119" cy="675" r="22" fill="#b4180d" stroke="#fffef6" stroke-width="5"/>
+      <circle cx="119" cy="675" r="9" fill="url(#chrome)"/>
+    </g>
+    <!-- A short reach from the right. The bare thumb lifts off the address side. -->
+    <g class="toss-hand" fill="#edeae2" stroke="#171716" stroke-linejoin="round" stroke-width="5">
+      <path d="M830 -137L466 -59Q430 -52 387 -62L315 -80 242 -87 187 -78Q162 -73 177 -54L216 -41 264 -38 168 -33Q137 -29 148 -8L176 3 245 6 191 13Q164 17 174 36L197 44 259 45 226 56Q202 66 217 81L257 84 310 74Q369 96 430 74L471 59 830 45Z"/>
+      <path d="M167 -12L275 -10 340 9 301 5 241 6 179 3ZM179 29L269 31 317 43 257 44 199 43ZM225 73L290 58 362 69 415 45 480 35 821 -18 817 42 469 56 395 81 346 81 310 71 252 81Z" stroke="none" fill="#383735"/>
+      <path d="M285 0L379 16 450 -21 490 7 829 -73 827 33 474 55 385 70 336 63Z" stroke="none" fill="url(#halftone)" opacity=".77"/>
+      <path d="M211 -42L300 -38M281 -21L291 -11M239 14L282 12M309 32L298 18M264 46L298 46M457 -39L435 3M469 -27L453 0M503 -38L702 -85" fill="none" stroke="#57554f" stroke-width="4"/>
+    </g>
+    <g class="postcard">
+      <g class="postcard-paper" transform-origin="245px 0">
+        <path d="M-243 -127L249 -131 255 145 -239 142Z" fill="#16130d" opacity=".55"/>
+        <path d="M-246 -134L246 -131 244 135 -245 132Z" fill="#fff9e9" stroke="#fffef8" stroke-width="6"/>
+        <rect x="-234" y="-120" width="468" height="240" fill="none" stroke="#cc2516" stroke-width="10"/>
+        <path d="M139 -98V98M-213 -98H121M-213 97H121" stroke="#201c16" stroke-width="4"/>
+        <text x="-213" y="-14" fill="#181612" font-size="77" textLength="334" lengthAdjust="spacingAndGlyphs">{{postcardLine1}}</text>
+        <text x="-213" y="79" fill="#c52212" font-size="93" textLength="334" lengthAdjust="spacingAndGlyphs">{{postcardLine2}}</text>
+        <rect x="158" y="-94" width="55" height="68" fill="none" stroke="#666258" stroke-width="4" stroke-dasharray="8 5"/>
+        <path d="M156 32H214M156 53H214M156 74H197" stroke="#46433e" stroke-width="6"/>
+        <rect x="-245" y="-131" width="489" height="263" fill="url(#toner)" opacity=".24"/>
+      </g>
+    </g>
+    <g class="toss-thumb">
+      <g transform="translate(358 -46)">
+        <g class="thumb-joint" stroke="#171716" stroke-width="5" stroke-linejoin="round">
+          <path d="M38 -12Q-10 -31 -57 -15L-105 12 -151 24C-190 32 -179 75 -140 71L-87 59 -39 47Q-13 68 17 56" fill="#edeae2"/>
+          <path d="M-163 61L-95 43 -48 25 -21 29 -41 44 -117 66Z" fill="url(#halftone)" stroke="none"/>
+          <path d="M-163 37Q-143 22 -128 29L-124 49Q-143 58 -162 54Z" fill="#fffdf4" stroke="#78766e" stroke-width="3"/>
+          <path d="M-96 23L-87 40M-83 20L-78 32M-36 45L-16 51" stroke="#67645f" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- The torn paper edge stays put as the bidders leave together. -->
+  <g clip-path="url(#crowd-edge)" pointer-events="none">
+    <g class="crowd" opacity="0" aria-hidden="true">
+      <g class="bidder">
+        <svg x="30" y="858" width="270" height="270" viewBox="0 320 320 320"><use href="#bidder-backs"/></svg>
+      </g>
+      <g class="bidder">
+        <svg x="276" y="891" width="245" height="245" viewBox="320 0 320 320"><use href="#bidder-backs"/></svg>
+      </g>
+      <g class="bidder">
+        <g transform="translate(109 1068) scale(.86)">
+          <g class="bid">
+            <use href="#upper-sleeve"/>
+            <g class="elbow">
+              <use href="#lower-sleeve"/>
+              <g class="wrist">
+                <use href="#bid-paddle"/>
+                <text x="0" y="-80" text-anchor="middle" font-size="82">42</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <svg x="-38" y="913" width="215" height="215" viewBox="0 0 320 320"><use href="#bidder-backs"/></svg>
+      </g>
+      <g class="bidder">
+        <g transform="translate(331 1065) scale(.93)">
+          <g class="bid">
+            <use href="#upper-sleeve"/>
+            <g class="elbow">
+              <use href="#lower-sleeve"/>
+              <g class="wrist">
+                <use href="#bid-paddle"/>
+                <text x="0" y="-80" text-anchor="middle" font-size="82">08</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <svg x="162" y="893" width="243" height="243" viewBox="320 320 320 320"><use href="#bidder-backs"/></svg>
       </g>
     </g>
   </g>

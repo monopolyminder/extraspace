@@ -10,11 +10,154 @@ function buildShutter(scene) {
   }
 }
 
+// A pose records time relative to the sequence, position in the SVG, angle and scale.
+function motionFrom(cue, start) {
+  return function move(target, poses) {
+    const first = poses[0][0];
+    const length = poses.at(-1)[0] - first;
+    cue(target, start + first, length, poses.map(([time, x, y, angle = 0, scale = 1, easing = 'linear']) => ({
+      offset: (time - first) / length, easing,
+      transform: `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale})`,
+    })));
+  };
+}
+
+function sendPostcard(cue, start) {
+  const move = motionFrom(cue, start);
+  const scale = .78;
+  const release = 1190;
+  const landed = release + 1550;
+  cue('.mail', start, landed + 180, [
+    { opacity: 1 }, { opacity: 1, offset: .96 }, { opacity: 0 },
+  ], 'linear', 'none');
+
+  // Scale around the foot of the post so the opening and landing stay aligned.
+  const boxX = 150 * (1 - scale);
+  const boxY = 1080 * (1 - scale);
+  const position = `translate(${boxX}px, ${boxY}px) scale(${scale})`;
+  cue('.mailbox', start + 200, 500, [
+    { opacity: 0, transform: position }, { opacity: 1, transform: position },
+  ], 'ease-in-out');
+
+  // Keep the paper pinched between the fingers and thumb through the windup.
+  const held = [
+    [0, 1630, 211, -3, scale, 'ease-out'], [280, 928, 266, -5, scale, 'ease-out'],
+    [390, 940, 264, -4, scale], [release - 260, 944, 265, -3, scale, 'ease-in-out'],
+    [release - 130, 975, 282, -6, scale, 'ease-in'], [release, 867, 241, 5, scale],
+  ];
+  for (const part of ['.toss-hand', '.toss-thumb']) {
+    move(part, [
+      ...held, [release + 90, 833, 234, 9, scale, 'ease-in'], [release + 400, 1325, 219, -4, scale],
+    ]);
+  }
+  cue('.thumb-joint', start + release - 50, 180, {
+    transform: ['rotate(0deg)', 'rotate(27deg)'],
+  }, 'ease-out');
+  // Keep the right edge under the thumb. The flight sets the final size at the mailbox.
+  cue('.postcard-paper', start + release, 400, { transform: ['scale(.86)', 'scale(1)'] });
+
+  // The card falls in front of the mailbox, following its local coordinates.
+  const cardScale = .145 * scale;
+  function flutter(afterRelease, x, y, angle, tilt) {
+    return [release + afterRelease, boxX + x * scale, boxY + y * scale,
+      angle, `${cardScale}, ${cardScale * tilt}`];
+  }
+  move('.postcard', [
+    ...held, [release + 110, 660, 232, 15, .73 * scale], [release + 250, 464, 335, 6, .39 * scale],
+    [release + 400, 354, 529, -19, .19 * scale], flutter(560, 326, 650, -28, 1),
+    flutter(630, 316, 695, 7, .54), flutter(750, 337, 744, 27, .95),
+    flutter(840, 316, 785, -8, .43), flutter(980, 216, 851, -29, 1),
+    flutter(1070, 184, 890, 4, .44), flutter(1200, 226, 942, 22, .97),
+    flutter(1290, 221, 977, -6, .5), flutter(1410, 197, 1031, -17, .95),
+    flutter(1490, 232, 1068, 8, .48), flutter(1550, 239, 1076, -4, .37),
+  ]);
+  cue('.card-shadow', start + landed - 140, 140, { opacity: [0, .65] }, 'ease-in');
+}
+
+function payRent(scene, cue, start, first, month, missed, due) {
+  const move = motionFrom(cue, start);
+  const turn = missed - start;
+  const impact = 830;
+  const rows = scene.querySelectorAll('.payment');
+  cue('.rent-money', start, due - start, [
+    { opacity: 1 }, { opacity: 1, offset: .97 }, { opacity: 0 },
+  ], 'linear', 'none');
+  cue('.ledger', start, 290, {
+    opacity: [0, 1], transform: ['translateY(-21px)', 'none'],
+  }, 'ease-out');
+
+  // Hold the pocket still for the payments, then tip it and give it a second shake.
+  move('.rent-wallet', [
+    [0, -215, 787, -19, 1, 'ease-out'], [230, 207, 704, -4], [300, 200, 708, -6],
+    [turn, 200, 708, -6, 1, 'ease-in'], [turn + 90, 177, 688, -12, 1, 'ease-in-out'],
+    [turn + 355, 165, 553, 99], [turn + 410, 166, 584, 110, 1, 'ease-out'],
+    [turn + 535, 155, 528, 90, 1, 'ease-in'], [turn + 625, 167, 562, 104, 1, 'ease-out'],
+    [turn + 900, 118, 632, 33, 1, 'ease-in'], [turn + 1220, -220, 757, -8],
+  ]);
+  // The sleeve pivots at the wrist as the palm turns.
+  cue('.paying-arm', missed + 90, 1130, [
+    { transform: 'none', easing: 'ease-in-out' },
+    { transform: 'rotate(-66deg)', offset: 265 / 1130 },
+    { transform: 'rotate(-64deg)', offset: 535 / 1130, easing: 'ease-out' },
+    { transform: 'rotate(-19deg)', offset: 810 / 1130 },
+    { transform: 'none' },
+  ]);
+
+  function stamp(row, at) {
+    cue(row.querySelector('.payment-stamp'), at - 120, 240, [
+      { opacity: 0, transform: 'scale(1.38)', easing: 'ease-in' },
+      { opacity: 1, transform: 'scale(.94)', offset: .5 },
+      { opacity: 1, transform: 'scale(1)' },
+    ]);
+  }
+
+  // Peel from the front of the fan. Endpoints are the receipt amounts in wallet coordinates.
+  const fan = [[30, -89, 17], [2, -112, 0], [-31, -121, -17]];
+  const bills = [...scene.querySelectorAll('.banknote')].reverse();
+  bills.forEach((bill, index) => {
+    const at = first + index * month;
+    const lift = at - start;
+    const [x, y, angle] = fan[index];
+    const rowY = -124 + 70 * index;
+    move(bill, [
+      [lift, x, y, angle, 1, 'ease-in'],
+      [lift + 90, x + 44, y - 64, angle - 12],
+      [lift + 175, 103, -195 + 49 * index, -6, .86],
+      [lift + 260, 231, rowY - 10, 14, .62, 'ease-out'],
+      [lift + 350, 328 - 10 * index, rowY, 8, .49],
+    ]);
+    cue(bill, at + 285, 65, { opacity: [1, 0] });
+    cue(rows[index], at + 290, 95, { opacity: [0, 1] });
+    stamp(rows[index], at + 465);
+  });
+
+  // On the fourth beat only a penny comes out. The red stamp lands on its first bounce.
+  const last = rows[rows.length - 1];
+  cue(last, missed, 120, { opacity: [0, 1] });
+  stamp(last, missed + impact);
+  const fall = motionFrom(cue, missed);
+  fall('.penny', [
+    [380, 189, 674, -26, 1, 'ease-in'], [impact, 226, 1045, 37, 1, 'ease-out'],
+    [impact + 107, 230, 984, 52, 1, 'ease-in'], [impact + 215, 233, 1045, 23, 1, 'ease-out'],
+    [impact + 268, 234, 1031, 12, 1, 'ease-in'], [impact + 320, 233, 1045, 3],
+    [impact + 422, 230, 1069, 0],
+  ]);
+  cue('.penny', missed + 380, 35, { opacity: [0, 1] });
+  cue('.coin-face', missed + 380, impact - 380, {
+    transform: ['scaleX(1)', 'scaleX(.22)', 'scaleX(1)'],
+  });
+  cue('.coin-face', missed + impact + 320, 102, {
+    transform: ['none', 'scaleY(.28)'],
+  }, 'linear', 'forwards');
+  cue('.penny-shadow', missed + impact - 130, 130, { opacity: [0, .66] }, 'ease-in');
+}
+
 // Times in this sequence are relative to the start of the cleanout. The objects in
 // the bay hand off to identical cutouts in front of the doorway at contact.
 function sortBelongings(scene, cue, follow, start, gone) {
+  const move = motionFrom(cue, start);
   const camera = 460;
-  const toolbox = 1440;
+  const toolbox = 1340;
   const tip = 2110;
   const spill = 2660;
   const landed = 3160;
@@ -24,15 +167,6 @@ function sortBelongings(scene, cue, follow, start, gone) {
   const cinched = gather + 330;
   const drag = gone - 470;
 
-  // A pose records the time, the grip point in the SVG, angle and scale.
-  function move(target, poses) {
-    const first = poses[0][0];
-    const length = poses.at(-1)[0] - first;
-    cue(target, start + first, length, poses.map(([time, x, y, angle = 0, scale = 1, easing = 'linear']) => ({
-      offset: (time - first) / length, easing,
-      transform: `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale})`,
-    })));
-  }
   function show(target, from, until) {
     cue(target, start + from, until - from, { opacity: [1, 1] }, 'linear', 'none');
   }
@@ -41,26 +175,29 @@ function sortBelongings(scene, cue, follow, start, gone) {
   }
 
   show('.sorting', 0, gone);
-  function take(item, contact, side) {
+  // Reach from the nearer edge, leaving the props in their original orientation.
+  function take(item, contact, side, reach = 390, easing = 'ease-out') {
     const shelf = scene.querySelector(`.cargo use[href="#${item}"]`);
     const x = Number(shelf.getAttribute('x'));
     const y = Number(shelf.getAttribute('y'));
     const hand = '.take-' + item;
     remove(shelf, contact);
     const outside = side < 0 ? -165 : 1567;
-    show(hand + ` use[href="#${item}"]`, contact, contact + 570);
+    const exit = contact + 490;
+    show(hand + ` use[href="#${item}"]`, contact, exit);
     move(hand, [
-      [contact - 390, outside, 653, -4 * side, 1, 'ease-out'],
+      [contact - reach, outside, 653, -4 * side, 1, easing],
       [contact - 85, x + 26 * side, y - 42, -3 * side],
       [contact, x, y, 0, 1, 'ease-in-out'],
-      [contact + 225, x + 72 * side, 632, -5 * side, 1.14, 'ease-in'],
-      [contact + 570, outside, 602, 6 * side, 1.12],
+      [contact + 190, x + 72 * side, 632, -5 * side, 1.14, 'ease-in'],
+      [exit, outside, 602, 6 * side, 1.12],
     ]);
     move(hand + ' use[href="#fingers"]', [
-      [contact - 85, -8, -15, -8, 1.12], [contact + 28, 0, 0],
+      [contact - 85, 8, -15, 8, 1.12], [contact + 28, 0, 0],
     ]);
   }
-  take('camera', camera, -1);
+  // Ease in as the shutter clears the camera, then slow down at the handle.
+  take('camera', camera, -1, camera, 'cubic-bezier(.28,0,.58,.91)');
   take('toolbox', toolbox, 1);
 
   // Draw the remaining boxes forward in the wake of each pickup.
@@ -147,38 +284,98 @@ function sortBelongings(scene, cue, follow, start, gone) {
     [drag, 1060, 811, 0, 1, 'ease-in'], [gone, 1644, 770, 10],
   ]);
   move('.last-grab use[href="#fingers"]', [
-    [pickup - 70, -9, -18, -7, 1.14], [pickup, 0, 0], [drop, 0, 0],
-    [drop + 70, -15, -16, -12, 1.16], [gather, 0, 0], [cinched, 0, 0],
-    [cinched + 100, -12, -14, -6, 1.08], [drag, 0, 0],
+    [pickup - 70, 9, -18, 7, 1.14], [pickup, 0, 0], [drop, 0, 0],
+    [drop + 70, 15, -16, 12, 1.16], [gather, 0, 0], [cinched, 0, 0],
+    [cinched + 100, 12, -14, 6, 1.08], [drag, 0, 0],
   ]);
+}
+
+// The crowd steps into the foreground only after the auction notice settles.
+function auctionBids(scene, cue, follow, firstBid, winningBid, impact) {
+  const enter = firstBid - 530;
+  cue('.crowd', enter, 1, { opacity: [0, 1] });
+  scene.querySelectorAll('.bidder').forEach((person, i) => {
+    cue(person, enter + i * 55, 430, [
+      { opacity: 0, transform: 'translate(-100px, 250px)', easing: 'ease-out' },
+      { opacity: 1, transform: 'translateY(-5px)', offset: .75 },
+      { opacity: 1, transform: 'none' },
+    ]);
+  });
+  // Move the entire group once the winning paddle is down.
+  follow('.crowd', impact + 480, 530, [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: 'translate(-150px, 270px)' },
+  ], 'ease-in');
+
+  // Angles are measured from vertical. Subtract the parent's angle at each
+  // joint so the handle stays in the grip as the elbow opens and closes.
+  const bids = [
+    { start: firstBid, lower: winningBid + 90, tilt: -9 },
+    { start: winningBid, lower: impact + 160, tilt: -4 },
+  ];
+  scene.querySelectorAll('.bid').forEach((arm, i) => {
+    const { start, lower, tilt } = bids[i];
+    const length = lower + 285 - start;
+    // At rest the paddle tucks behind the head. Ease only the ends of the
+    // swing so the paddle stays solid as the next bidder raises theirs.
+    const poses = [
+      [0, 142, -26, -28, 0],
+      [65, 98, -32, -40, 1],
+      [120, 62, -23, -25, 1],
+      [270, 21, -6, tilt + 3, 1, 'ease-out'],
+      [350, 25, -8, tilt, 1],
+      [lower - start, 26, -9, tilt - 2, 1, 'ease-in'],
+      [length - 115, 68, -19, -10, 1],
+      [length - 65, 98, -32, -28, 1],
+      [length, 142, -26, -28, 0],
+    ];
+    function joint(node, position) {
+      cue(node, start, length, poses.map(([time, upper, forearm, paddle, opacity, easing = 'linear']) => ({
+        offset: time / length, easing, ...position(upper, forearm, paddle, opacity),
+      })));
+    }
+    joint(arm, (upper, forearm, paddle, opacity) => ({ opacity, transform: `rotate(${upper}deg)` }));
+    joint(arm.querySelector('.elbow'), (upper, forearm) => ({
+      transform: `translateY(-116px) rotate(${forearm - upper}deg)`,
+    }));
+    joint(arm.querySelector('.wrist'), (upper, forearm, paddle) => ({
+      transform: `translateY(-120px) rotate(${paddle - forearm}deg)`,
+    }));
+  });
 }
 
 // A common end time keeps even the short pen strokes in sync when resuming.
 function makeTimeline(scene) {
-  const closeAt = 2440;
-  const closeDuration = 1110;
+  const closeAt = 2180;
+  const closeDuration = 1000;
   const settledAt = closeAt + closeDuration;
-  const renterLockAt = settledAt + 260;
+  const renterLockAt = settledAt + 180;
   const lockDuration = 960;
   const scribbleAt = renterLockAt + lockDuration + 500;
   const hikeAt = scribbleAt + 680;
   const ringAt = hikeAt + 1830;
   const retraceAt = ringAt + 380;
   const circledAt = retraceAt + 230;
-  const redLockAt = circledAt + 1500;
-  const dueAt = redLockAt + 300;
-  const auctionAt = dueAt + 1410;
-  const stampAt = auctionAt + 1300;
+  const paymentsAt = circledAt + 2000;
+  const firstPaymentAt = paymentsAt + 350;
+  const month = 750;
+  const missedAt = firstPaymentAt + 3 * month;
+  const dueAt = missedAt + 1650;
+  const redLockAt = dueAt + 1390;
+  const auctionAt = redLockAt + 1500;
+  const firstBidAt = auctionAt + 980;
+  const winningBidAt = firstBidAt + 545;
+  const stampAt = winningBidAt + 700;
   const impactAt = stampAt + 180;
-  const clearAt = impactAt + 1180;
-  const unlockAt = clearAt + 430;
-  const openAt = unlockAt + 900;
-  const openedAt = openAt + 1220;
-  const sortingAt = openedAt + 560;
+  const unlockAt = impactAt + 1070;
+  const openAt = unlockAt + 840;
+  const openedAt = openAt + 1060;
+  const sortingAt = openedAt - 220;
   const sortingDuration = 6370;
   const emptyAt = sortingAt + sortingDuration;
-  const offerAt = emptyAt + 1200;
-  const duration = offerAt + 740;
+  const resetAt = emptyAt + 550;
+  const offerAt = resetAt + 720;
+  const duration = offerAt + 520;
   const tracks = [];
   function cue(target, start, length, frames, easing = 'linear', fill = 'both') {
     const element = typeof target === 'string' ? scene.querySelector(target) : target;
@@ -196,6 +393,20 @@ function makeTimeline(scene) {
   function follow(target, start, length, frames, easing) {
     cue(target, start, length, frames, easing, 'forwards');
   }
+
+  // Share the scene clock so the label and segments pause and replay with the art.
+  // Keep the payment label through the missed payment and past-due notice.
+  const stages = [0, scribbleAt, paymentsAt, redLockAt, auctionAt, offerAt];
+  scene.closest('.hero-art').querySelectorAll('.scene-journey li').forEach((step, index) => {
+    const start = stages[index];
+    const last = index === stages.length - 1;
+    const end = stages[index + 1] ?? duration;
+    const fill = last ? 'forwards' : 'none';
+    cue(step, start, end - start, { backgroundColor: ['var(--accent)', 'var(--accent)'] }, 'linear', fill);
+    cue(step.querySelector('span'), start, end - start, { visibility: ['visible', 'visible'] }, 'linear', fill);
+    // Switch on the next label's cue so rounding can't leave two segments lit.
+    if (!last) follow(step, end, 0, { backgroundColor: ['var(--text)', 'var(--text)'] });
+  });
 
   // The tall stack rocks on its base. The last, open box stops more gently.
   const loads = [
@@ -257,7 +468,7 @@ function makeTimeline(scene) {
     return { offset: (time - hikeAt) / (openedAt - hikeAt), opacity };
   }
   cue('.shade', hikeAt, openedAt - hikeAt, [
-    shadeAt(hikeAt, 0), shadeAt(circledAt, .24), shadeAt(dueAt, .64),
+    shadeAt(hikeAt, 0), shadeAt(circledAt, .24), shadeAt(missedAt, .24), shadeAt(dueAt, .64),
     shadeAt(auctionAt, .86), shadeAt(openAt, .86), shadeAt(openedAt, 0),
   ]);
 
@@ -289,12 +500,14 @@ function makeTimeline(scene) {
   // Reveal the latch only after the shutter has settled on the sill.
   const retracted = 'translateX(42px)';
   cue('.hasp', settledAt, 90, { opacity: [0, 1] });
-  cue('.bolt', settledAt + 60, 200, { transform: [retracted, 'none'] }, 'ease-in');
+  cue('.bolt', settledAt + 40, 140, { transform: [retracted, 'none'] }, 'ease-in');
   lockCycle('.renter-lock', renterLockAt, 14, unlockAt + 240);
 
-  // Scribble over the headline, ending at the left edge for the price strike.
+  // Bring the postcard in with the first stroke over the headline.
   draw('.heading-strike', scribbleAt, 945, 'cubic-bezier(.25,.06,.73,1)');
-  const advertisedPrice = 'translate(-12px, 6px) scale(1.05, 1.27)';
+  sendPostcard(cue, scribbleAt);
+
+  const advertisedPrice = 'var(--advertised-price)';
   cue('.offer-price', hikeAt, 320, { transform: [advertisedPrice, 'none'] }, 'ease-in-out');
   cue('.monthly', hikeAt, 200, { opacity: [1, 0], visibility: ['visible', 'hidden'] }, 'ease-in');
   draw('.strike', hikeAt + 350, 210, 'cubic-bezier(.5,0,.2,1)');
@@ -308,33 +521,40 @@ function makeTimeline(scene) {
   draw(rings[0], ringAt, retraceAt - ringAt, 'ease-in');
   draw(rings[1], retraceAt, circledAt - retraceAt, 'ease-out');
 
-  // The red shackle closes on contact with the notice, jostling the first lock.
+  payRent(scene, cue, paymentsAt, firstPaymentAt, month, missedAt, dueAt);
+  // The past-due notice covers the payment record before the second lock arrives.
+  post('.due', dueAt, -13);
+  follow('.ledger', dueAt + 70, 110, { opacity: [1, 0] });
   lockCycle('.padlock', redLockAt, -6, unlockAt);
-  cue('.renter-lock', dueAt + 150, 490, {
+  cue('.renter-lock', redLockAt + 450, 490, {
     transform: ['rotate(14deg)', 'rotate(26deg)', 'rotate(9deg)', 'rotate(16deg)', 'rotate(14deg)'],
   }, 'ease-out', 'none');
-  post('.due', dueAt, -13);
   post('.auction', auctionAt, 10);
 
+  // Peel the ad away as the bidding starts.
+  cue('.price', auctionAt + 420, 430, [
+    { opacity: 1, transform: 'none' },
+    { opacity: 0, transform: 'translate(70px, -94px) rotate(14deg) scale(1.08)' },
+  ], 'ease-in');
+  auctionBids(scene, cue, follow, firstBidAt, winningBidAt, impactAt);
+
+  // Keep the letters between the rails even on the way down.
   cue('.sold', stampAt, 400, [
-    { opacity: 0, transform: 'scale(1.52) rotate(7deg)', easing: 'ease-in' },
+    { opacity: 0, transform: 'scale(1.16) rotate(7deg)', easing: 'ease-in' },
     { opacity: 1, transform: 'scale(.97) rotate(0deg)', offset: .45 },
     { opacity: 1, transform: 'scale(1.018)', offset: .67 },
     { opacity: 1, transform: 'scale(1)' },
   ]);
-  cue('.auction', impactAt, 215, {
-    transform: ['none', 'translateY(4px) scaleY(.965)', 'scaleY(1.01)', 'none'],
-  }, 'ease-out', 'none');
+  scene.querySelectorAll('.posted-notices .notice').forEach(paper => {
+    cue(paper, impactAt, 215, {
+      transform: ['none', 'translateY(4px) scaleY(.965)', 'scaleY(1.01)', 'none'],
+    }, 'ease-out', 'none');
+  });
   cue('.flecks', impactAt, 390, {
-    opacity: [0, 1, 0], transform: ['scale(.82)', 'scale(1.08)', 'scale(1.35)'],
+    opacity: [0, 1, 0], transform: ['scale(.86)', 'scale(1.04)', 'scale(1.23)'],
   });
 
-  // The flyer leaves first. The sale notice stays on the door as the locks
-  // come off and rolls out of sight with the slats.
-  cue('.price', clearAt, unlockAt - clearAt, [
-    { opacity: 1, transform: 'none' },
-    { opacity: 0, transform: 'translate(70px, -94px) rotate(14deg) scale(1.08)' },
-  ], 'ease-in');
+  // The stamp and notices roll out of sight with the slats after the crowd leaves.
   follow('.bolt', unlockAt + 600, 140, { transform: ['none', retracted] }, 'ease-out');
   follow('.hasp', unlockAt + 740, 80, { opacity: [1, 0] });
   const raised = shutter(-1.04);
@@ -345,8 +565,8 @@ function makeTimeline(scene) {
 
   sortBelongings(scene, cue, follow, sortingAt, sortingDuration);
 
-  // Return the empty bay to its original position before advertising it again.
-  follow('.curtain', emptyAt + 250, 780, {
+  // Hold on the empty bay, then return to the opening shot with only the old offer.
+  follow('.curtain', resetAt, offerAt - resetAt, {
     transform: [raised, shutter(0)],
   }, 'cubic-bezier(.25,0,.7,1)');
   scene.querySelectorAll('.increase').forEach(group => {
@@ -356,12 +576,9 @@ function makeTimeline(scene) {
   follow('.monthly', offerAt, 100, {
     opacity: [0, 1], visibility: ['hidden', 'visible'],
   });
-  follow('.price', offerAt, 520, [
-    { opacity: 0, transform: 'translateY(-80px) rotate(8deg) scale(1.16)', easing: 'ease-in' },
-    { opacity: 1, transform: 'translateY(3px) rotate(-1deg) scale(.98)', offset: .38 },
-    { opacity: 1, transform: 'skewX(1deg) scaleY(1.017)', offset: .6 },
-    { opacity: 1, transform: 'none' },
-  ]);
+  follow('.price', offerAt, duration - offerAt, {
+    opacity: [0, 1], transform: ['translateY(-46px) rotate(4deg)', 'none'],
+  }, 'ease-out');
 
   const clock = cue(scene, 0, duration, [
     { offset: 0, transform: 'none' },
@@ -414,7 +631,7 @@ function initScene() {
     for (const track of tracks) track.currentTime = 0;
     playback = 'playing';
     sync();
-    // The flyer's button disappears during playback. Keep Pause within reach.
+    // The ad's button disappears during playback. Keep Pause within reach.
     if (document.activeElement === rentToday) button.focus({ preventScroll: true });
   }
   rentToday.addEventListener('click', startOver);

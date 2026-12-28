@@ -27,7 +27,7 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.deepEqual([facts.nycOriginalRent, facts.nycIncreasedRent], ['$120', '$320']);
     assert.match(description, lang === 'es' ? /osito de peluche.*bolsa de basura/ : /teddy bear.*trash bag/);
     const caption = doc.querySelector('.hero-art figcaption > span');
-    const title = lang === 'es' ? 'MANUAL DEL GANCHO Y CAMBIO' : 'BAIT AND SWITCH PLAYBOOK';
+    const title = lang === 'es' ? 'MANUAL DE EXTRA SPACE' : 'EXTRA SPACE PLAYBOOK';
     assert.equal(caption.querySelector('strong').textContent, title);
     assert.equal(caption.querySelector('span').textContent, title + (lang === 'es' ? ' Ilustrado' : ' Illustrated'));
     const source = caption.querySelector('a');
@@ -37,9 +37,33 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal(scene.querySelectorAll('.cargo .stack').length, 4);
     assert.equal(scene.querySelectorAll('.increase .digit').length, 5);
     assert(scene.querySelector('.increase .heading-strike[pathLength="1"]'));
+    const mail = scene.querySelector('.mail[opacity="0"][aria-hidden="true"][pointer-events="none"]');
+    assert(!mail.closest('.roller'));
+    assert.equal(mail.querySelectorAll('.mailbox use[href="#envelope"]').length, 1);
+    // Keep the loose notice in front of the mailbox and between the fingers and thumb.
+    assert(mail.querySelector('.mailbox ~ .toss-hand ~ .postcard ~ .toss-thumb'));
+    assert.equal([...mail.querySelectorAll('.postcard text')].map(line => line.textContent).join(' '),
+      lang === 'es' ? 'AVISO DE AUMENTO DE RENTA' : 'RENT INCREASE NOTICE');
+    assert.match(description, lang === 'es'
+      ? /última caja.*candado.*marcador rojo.*garabatos.*postal sin sello.*sobre.*buzón.*tacha el precio.*lanza.*al suelo/
+      : /last box.*locks the unit.*red marker.*scribbles.*unstamped.*postcard.*envelope.*mailbox.*crosses out the price.*tosses.*ground/);
     // Both shots use the same prop drawings on either side of the door clip.
     const sorting = scene.querySelector('.sorting[opacity="0"][aria-hidden="true"]');
     assert(!sorting.closest('.roller'));
+    // The winning bidder's suit and hand carry through every pickup.
+    for (const sleeve of ['lower-sleeve', 'bidder-arm']) {
+      assert(scene.querySelector(`#${sleeve} use[href="#suit-buttons"]`));
+    }
+    for (const [reach, fromRight] of [
+      ['take-camera', false], ['take-toolbox', true], ['tip-hand', false], ['last-grab', true],
+    ]) {
+      const hand = sorting.querySelector('.' + reach);
+      for (const part of ['bidder-arm', 'fingers']) {
+        const drawing = hand.querySelector(`use[href="#${part}"]`);
+        assert(drawing);
+        assert.equal(Boolean(drawing.closest('[transform="scale(-1 1)"]')), fromRight, reach + ' ' + part);
+      }
+    }
     for (const id of ['camera', 'toolbox', 'framed-photo', 'open-carton', 'box-toy']) {
       assert(scene.querySelector(`.cargo .stack use[href="#${id}"]`));
       assert(sorting.querySelector(`use[href="#${id}"]`));
@@ -50,7 +74,19 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal(sorting.querySelectorAll('.bag .bag-mouth').length, 2);
     assert(sorting.querySelector('.bag .bag-knot[href="#tied-neck"]'));
     assert(scene.querySelector('.curtain .posted-notices .due'));
-    assert(scene.querySelector('.curtain .posted-notices .auction .sold'));
+    assert(scene.querySelector('.curtain .posted-notices .auction'));
+    // The full-width stamp stays on the shutter when the auction sheet resizes.
+    const stamp = scene.querySelector('.curtain .posted-notices > .auction-sheet + .sale-stamp[aria-hidden="true"]');
+    assert(stamp.querySelector('.sold[opacity="0"]'));
+    assert(stamp.querySelector('.flecks[opacity="0"]'));
+    const crowd = scene.querySelector('.crowd[opacity="0"][aria-hidden="true"]');
+    assert(!crowd.closest('.roller'));
+    assert.equal(crowd.querySelectorAll('.bidder use[href="#bidder-backs"]').length, 4);
+    assert.deepEqual([...crowd.querySelectorAll('.bid .elbow .wrist text')].map(node => node.textContent),
+      ['42', '08']);
+    assert.match(description, lang === 'es'
+      ? /postores.*Dos levantan sus paletas numeradas.*VENDIDO.*puerta/
+      : /bidders.*Two raise numbered paddles.*SOLD.*across the door/);
     assert(!scene.querySelector('.curtain .bolt'));
     assert(scene.querySelector('.hasp[opacity="0"] .bolt'));
     // Without JavaScript, the background and handwritten increase are visible.
@@ -58,12 +94,13 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal(scene.querySelector('.monthly').getAttribute('visibility'), 'hidden');
     const offer = Array.from(scene.querySelectorAll('.offer text'), node => node.textContent);
     assert.deepEqual(offer, lang === 'es'
-      ? ['TARIFA MENSUAL BAJA', facts.nycOriginalRent, '¡RENTE HOY!']
-      : ['LOW MONTHLY RATE', facts.nycOriginalRent, 'RENT TODAY!']);
+      ? ['TARIFA ESPECIAL EN LÍNEA', facts.nycOriginalRent, '/mes', 'RENTE HOY']
+      : ['SPECIAL ONLINE RATE', facts.nycOriginalRent, '/mo', 'RENT TODAY']);
+    assert(!scene.querySelector('.price use[href="#tape"]'));
     const strip = scene.querySelector('.monthly .rent-today');
     assert.equal(strip.getAttribute('aria-label'), lang === 'es'
-      ? '¡RENTE HOY! Reproducir la animación desde el inicio'
-      : 'RENT TODAY! Play the animation from the start');
+      ? 'RENTE HOY. Reproducir la animación desde el inicio'
+      : 'RENT TODAY. Play the animation from the start');
     assert(!strip.closest('[aria-hidden="true"]'));
     const words = ['.due', '.auction', '.sold'].map(selector =>
       scene.querySelector(selector + ' text').textContent);
@@ -74,6 +111,41 @@ test('the rent illustration is localized and only loads on the homepages', () =>
     assert.equal(button.getAttribute('data-begin'), lang === 'es' ? 'Iniciar mudanza' : 'Move in');
     assert(button.querySelector('path.play'));
     for (const state of ['pause', 'play']) assert(button.getAttribute('data-' + state));
+  }
+});
+
+test('the six-stage renter journey ends with the original offer on an empty unit', () => {
+  for (const { page, lang, file } of editions) {
+    if (page.slug !== 'index') continue;
+    const doc = createDocument(readFileSync(join('dist', file), 'utf8'));
+    const art = doc.querySelector('.hero-art');
+    const stages = [...art.querySelectorAll('.scene-journey li span')].map(label => label.textContent);
+    assert.deepEqual(stages, lang === 'es' ? [
+      'Anuncian una tarifa «mensual» baja', 'Le suben la tarifa enseguida', 'Intenta mantenerse al día',
+      'Le bloquean el acceso', 'Subastan sus pertenencias', 'Atraen a la próxima víctima',
+    ] : [
+      'They advertise a low “monthly” rate', 'They raise your rate fast', 'You try to keep up',
+      'They lock you out', 'They auction off your belongings', 'They lure in the next victim',
+    ]);
+    // All the belongings are in the move-in stacks that the auction clears.
+    for (const carton of art.querySelectorAll('.interior use[href="#carton"]')) {
+      assert(carton.closest('.cargo .stack'));
+    }
+    const money = art.querySelector('.rent-money[opacity="0"][aria-hidden="true"][pointer-events="none"]');
+    assert(!money.closest('.roller'));
+    assert.equal(money.querySelectorAll('.rent-wallet .banknote[href="#rent-note"]').length, 3);
+    assert.equal(money.querySelector('.penny[opacity="0"] .coin-face text').textContent, '1¢');
+    const ledger = art.querySelector('.posted-notices .ledger[opacity="0"]');
+    assert.equal(art.querySelector('#payment-amount').textContent, facts.nycIncreasedRent);
+    assert.equal(ledger.querySelectorAll('.payment use[href="#payment-amount"]').length, 4);
+    assert.deepEqual([...ledger.querySelectorAll('.payment-stamp[opacity="0"]')].map(mark => mark.getAttribute('href')),
+      ['#paid-mark', '#paid-mark', '#paid-mark', '#unpaid-mark']);
+    assert.deepEqual(['#paid-mark', '#unpaid-mark'].map(selector =>
+      art.querySelector(selector + ' text').textContent), lang === 'es'
+      ? ['PAGADO', 'IMPAGO'] : ['PAID', 'UNPAID']);
+    assert.match(art.querySelector('.scene').getAttribute('aria-label'), lang === 'es'
+      ? /tres meses.*billete.*cartera.*PAGADO.*centavo.*IMPAGO.*pago vencido.*candado rojo.*subasta.*unidad queda vacía.*anuncio/
+      : /three months.*bill.*wallet.*PAID.*penny.*UNPAID.*past-due notice.*red padlock.*auction.*unit stands empty.*offer returns/);
   }
 });
 
