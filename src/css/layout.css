@@ -157,7 +157,7 @@ dialog a:hover { color: var(--lime); }
   background: url('/img/illustrations.webp') 0 0 / 200% 200%;
 }
 .stories .container::after { background-position: 100% 0; }
-.about .container::after { background-position: 0 100%; }
+.about-cta .container::after { background-position: 0 100%; }
 .sources .container::after { background-position: 100% 100%; width: min(19%, 225px); }
 .topic-index { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; padding-block: 22px; border-bottom: 1px solid var(--rule); }
 .topic-index a { font-size: 16px; font-weight: 700; }

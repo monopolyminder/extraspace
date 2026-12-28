@@ -55,19 +55,19 @@ export const PAGES = [
     priority: { en: 0.6, es: 0.5 },
     llms: {
       en: 'About', es: 'Acerca de',
-      summary: "Why the site exists, the customer's story, and how readers can act or submit their own.",
+      summary: "The founder’s account of rent increases in two states, how the site is funded and edited, and how to share a story.",
     },
     en: {
       title: "About | ExtraSpaceScam.com",
-      description: "Why ExtraSpaceScam.com exists: built by an Extra Space customer.",
-      socialTitle: "About ExtraSpaceScam.com",
-      socialDescription: "Built by an Extra Space customer.",
+      description: "An Extra Space Storage customer explains how two rent increase postcards led to this independent, self-funded site and how other renters can share their stories.",
+      socialTitle: "I got the postcard, too. | ExtraSpaceScam.com",
+      socialDescription: "I rented from Extra Space Storage in two states. In both places, a rent increase arrived exactly 90 days after I moved in.",
     },
     es: {
       title: "Acerca de | ExtraSpaceScam.com",
-      description: "Por qué existe ExtraSpaceScam.com: construido por un cliente de Extra Space.",
-      socialTitle: "Acerca de ExtraSpaceScam.com",
-      socialDescription: "Construido por un cliente de Extra Space.",
+      description: "Un cliente de Extra Space Storage cuenta cómo dos avisos de aumento de renta lo llevaron a crear este sitio independiente y cómo puede compartir su historia.",
+      socialTitle: "Yo también recibí la postal. | ExtraSpaceScam.com",
+      socialDescription: "Renté bodegas de Extra Space Storage en dos estados. En ambos casos, el aviso de aumento llegó exactamente 90 días después de la mudanza.",
     },
   },
   {

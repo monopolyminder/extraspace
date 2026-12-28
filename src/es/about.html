@@ -1,154 +1,105 @@
   <!-- include nav -->
 
-  <header class="page-head illustrated about">
-    <div class="container">
-      <span class="section-label">Acerca de</span>
-      <h1>Por Qué Existe Este Sitio</h1>
-      <p class="section-intro">
-        Este sitio es 100% autofinanciado, independiente y no está afiliado a Extra Space Storage. Lo construyó uno de
-        sus clientes, quien no tiene intereses en el negocio del almacenamiento, solo una persona que
-        rentó unidades de la manera normal y pagó su cuenta cada mes.
-      </p>
+  <header class="hero about">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Acerca del sitio · Nota del fundador</span>
+        <h1><span>Yo también</span> <mark>recibí la postal.</mark></h1>
+        <p>Renté bodegas de Extra Space Storage en dos estados. En ambos, el aviso de aumento de renta llegó <strong>exactamente 90 días después de la mudanza.</strong></p>
+        <p class="personal-note">Creé este sitio para comparar experiencias.</p>
+      </div>
+      <img src="/img/postcards-1200.webp" srcset="/img/postcards-600.webp 600w, /img/postcards-1200.webp 1200w"
+        sizes="(max-width: 760px) min(84vw, 400px), min(43vw, 610px)"
+        width="1200" height="960" fetchpriority="high" alt="">
     </div>
   </header>
 
-  <!-- ─── PREGUNTAS JUSTAS ─── -->
-  <section id="questions" class="section">
+  <nav class="about-links" aria-label="En esta página">
     <div class="container">
-      <h2>Preguntas Justas Sobre Este Sitio</h2>
+      <a href="#story">Mi historia</a>
+      <a href="#questions">Cómo llevo el sitio</a>
+      <a href="#take-action">Cuente su historia</a>
+    </div>
+  </nav>
 
-      <div class="reveal-grid">
-        <div class="reveal-card">
-          <h3>¿Quién está detrás de esto?</h3>
-          <p>
-            <strong>Un cliente</strong> cuya historia está abajo: he puesto mucho cuidado en documentar las afirmaciones y mantener estándares editoriales básicos. Sin embargo, no soy abogado, y en América cualquiera puede demandar por cualquier cosa; por eso dejé mi nombre fuera de este sitio. Dado el registro, simplemente no puedo asumir con seguridad que Extra Space no emprendería litigios frívolos contra mí por hablar en su contra. Además, este movimiento debe ser impulsado por la gente, no por mí. No quiero crédito; solo quiero que pare la explotación.
-          </p>
-        </div>
+  <article id="story" class="section container founder-story">
+    <header>
+      <span class="section-label">Mi historia</span>
+      <h2>La reseña que nunca escribí</h2>
+      <a class="source-link" href="#anonymous">Por qué prefiero el anonimato</a>
+    </header>
 
-        <div class="reveal-card">
-          <h3>¿Alguien paga por esto?</h3>
-          <p>
-            Solo yo. Este sitio es autofinanciado. No hay anuncios, ni enlaces de afiliados, ni botón de
-            donaciones, ni nada a la venta. Ningún bufete, competidor o grupo
-            del sector tuvo parte en esto. Solo uno de sus clientes que sabe cómo se ve un esquema de gancho y cambio.
-          </p>
-        </div>
+    <div class="story-file-body">
+      <p>Un día de lluvia encontré mis cosas en un charco de agua. En la oficina me ofrecieron otra bodega lejos de la gotera. Ni una disculpa. Trasladé mis cosas.</p>
+      <p>Después le rentaron mi antigua bodega a otra persona sin reparar la gotera.</p>
+      <p>Durante las semanas siguientes vi cómo esa misma gotera arruinó las pertenencias de esa persona y las de quienes rentaban las bodegas de al lado. Vi a una mujer de pie en ese pasillo, llorando por lo que había perdido.</p>
+      <p>En recepción dije que iba a publicar una reseña. Me dijeron que, si lo hacía, <strong>tendría 48 horas para vaciar todas las bodegas a mi nombre, en todas las sucursales.</strong></p>
+      <p>No podía sacar todo en dos días. Así que me quedé callado.</p>
 
-        <div class="reveal-card">
-          <h3>¿Qué pasa si envío mi historia por correo?</h3>
-          <p>
-            Haré mi mejor esfuerzo por confirmar los detalles de su experiencia, y solo publicaré los datos con los que usted se sienta cómodo y acepte compartir. Puede permanecer en el anonimato. Sus historias impulsarán el movimiento al reconstruir el registro público y exponer el costo humano de estas prácticas explotadoras.
-          </p>
-        </div>
+      <h3>La segunda postal</h3>
+      <p>Unas semanas después me llegó una postal que parecía publicidad. Me avisaban que la renta iba a subir a casi el doble.</p>
+      <p>Extra Space tiene una aplicación. Tiene mi dirección de correo electrónico. Cuando se acerca la fecha de pago, no tiene ningún problema en avisarme por esos medios. Para esto me mandó una postal.</p>
+      <p>Después me llegó otra por una bodega que había rentado en otro estado. Lo que me llamó la atención fueron las fechas. <strong>En ambos casos, el aviso llegó exactamente 90 días después de la mudanza.</strong></p>
+      <p>En las dos oficinas me dijeron que no sabían de ningún calendario de aumentos. Hasta usaron la misma frase, «aumentos ocasionales del mercado».</p>
+      <p>Tres meses después, más postales.</p>
 
-        <div class="reveal-card">
-          <h3>¿No es "estafa" una palabra demasiado fuerte?</h3>
-          <p>
-            Ningún tribunal lo ha declarado una, y la palabra aquí es una
-            opinión. Una opinión formada después de revisar una demanda de la
-            ciudad que llamó al modelo de precios un <strong>"clásico gancho y cambio",</strong> junto con más de mil quejas que describieron la misma
-            secuencia. Lea las fuentes y decida por usted mismo.
-          </p>
-        </div>
+      <h3>Así que empecé a investigar</h3>
+      <p>Leí reportajes, expedientes judiciales, un <a href="{{cite.pricingPaper}}">estudio sobre la fijación de precios</a> y transcripciones de <a href="{{cite.earningsQ12025}}">llamadas con inversionistas</a>. En las <a href="{{cite.bbbComplaints}}">quejas ante el Better Business Bureau</a> encontraba mi propia historia una y otra vez.</p>
+      <p>Hasta fui a varias sucursales haciéndome pasar por cliente nuevo. Salí convencido de que la tarifa del anuncio solo me iba a durar unos meses.</p>
+      <p>Lo que más me preocupa es qué les pasa a quienes no pueden pagar el aumento ni costear otra mudanza. Si las disputas se resuelven en <a href="index.html#hidden">arbitraje privado</a>, ¿cómo se va a enterar el próximo cliente de lo que pasó?</p>
+      <p>Por eso reuní aquí los documentos y las <a href="stories.html">historias de otros clientes</a>. Quiero que sepa lo que nos pasó mientras todavía puede elegir dónde guardar sus cosas.</p>
+    </div>
+  </article>
 
-        <div class="reveal-card">
-          <h3>¿Cómo se construyó este sitio?</h3>
-          <p>
-            Trabajé como ingeniero web al inicio de mi carrera. Aunque no me considero periodista, tomé cada decisión editorial de este sitio: qué cubrir, citar y decir. Redacté personalmente la sustancia de cada sección, tras una revisión a fondo de la investigación citada. Respaldo cada palabra de mi relato en <a href="#story">Mi Experiencia con Extra Space</a>. Usé búsqueda tradicional así como llms de frontera para ayudarme en la programación, la investigación y la edición. Soy una sola persona enfrentándose a una corporación multimillonaria, así que usé cada herramienta a mi alcance. Un gran agradecimiento a todos los amigos y familiares que me ayudaron en el camino.
-          </p>
-        </div>
+  <section id="questions" class="section band-alt">
+    <div class="container">
+      <header class="faq-heading">
+        <span class="section-label">Preguntas sobre el sitio</span>
+        <h2>Cómo llevo el sitio</h2>
+        <p class="section-intro">Soy cliente de Extra Space. Pago este sitio de mi bolsillo. Es independiente y no está afiliado a Extra Space Storage.</p>
+        <a class="source-link" href="sources.html">Fuentes y criterios editoriales →</a>
+      </header>
+
+      <div>
+        <details id="anonymous">
+          <summary>Por qué prefiero el anonimato</summary>
+          <p>Ni siquiera había publicado la reseña. Solo había mencionado en recepción que pensaba hacerlo. Fue entonces cuando me dijeron que, si la publicaba, tendría 48 horas para vaciar todas las bodegas a mi nombre.</p>
+          <p>Soy un cliente que paga este sitio de su bolsillo. Si algún día Extra Space me demandara, tendría que sacar tiempo y dinero para defenderme, incluso si ganara el caso.</p>
+          <p>Aquella advertencia de las 48 horas me hizo guardar silencio. Mantener mi nombre en privado me permite hablar ahora. Respaldo cada palabra de <a href="#story">mi relato</a> y, si me equivoqué en algo, puede <a href="mailto:editor@extraspacescam.com">escribirme directamente</a>.</p>
+        </details>
+        <details>
+          <summary>¿Alguien más financia el sitio?</summary>
+          <p>No. Yo cubro el 100% de los gastos. No hay anuncios, enlaces de afiliados, donaciones ni productos a la venta. Ningún bufete, competidor ni grupo del sector participó en su creación.</p>
+        </details>
+        <details>
+          <summary>¿Por qué usa la palabra «estafa»?</summary>
+          <p>«Estafa» expresa mi opinión. Me basé en mi experiencia, en las quejas de otros clientes y en <a href="{{cite.nycComplaint}}">la demanda de la ciudad de Nueva York por presuntas tarifas gancho (PDF)</a>. Lea <a href="how-it-works.html#response">la respuesta de Extra Space y cómo terminó el caso</a> y decida por usted mismo.</p>
+        </details>
+        <details>
+          <summary>¿Quién escribió los textos y creó el sitio?</summary>
+          <p>Al principio de mi carrera trabajé como ingeniero web. No soy periodista profesional. Revisé las fuentes, redacté el contenido de cada sección y tomé todas las decisiones editoriales sobre qué temas abordar, qué citar y qué decir.</p>
+          <p>Usé buscadores tradicionales y llms de última generación como apoyo para investigar, programar y editar. Agradezco a los amigos y familiares que me ayudaron en el camino.</p>
+          <p>Si encuentra algún error, escríbame a <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si le envío mi historia?</summary>
+          <p>Escríbame a <a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a>. Haré lo posible por verificar los detalles. Puede mantener el anonimato y solo publicaré lo que me autorice expresamente a compartir.</p>
+          <p>La <a href="privacy.html">política de privacidad</a> explica cómo manejo su correo y cómo pedirme que lo elimine.</p>
+        </details>
       </div>
-      <p class="section-intro">
-        Vea también: <a href="sources.html">fuentes y estándares editoriales</a>.
-      </p>
     </div>
   </section>
 
-  <!-- ─── MI HISTORIA ─── -->
-  <section id="story" class="section band-alt">
+  <section id="take-action" class="page-return band-green illustrated about-cta">
     <div class="container">
-      <h2>Mi Experiencia con Extra Space</h2>
-      <div class="timeline timeline--story">
-        <div class="timeline-item">
-          <div class="timeline-year">El Comienzo</div>
-          <div class="timeline-text">
-            Mi experiencia empezó de manera normal. Un día lluvioso y una
-            filtración que dejó mis pertenencias empapadas en agua. <strong>Ninguna disculpa.</strong> La oficina me ofreció
-            otra unidad lejos de la filtración.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">Mi Conmoción</div>
-          <div class="timeline-text">
-            <strong>Luego dieron la vuelta y rentaron la unidad con la filtración, todavía sin reparar, a la siguiente persona.</strong> En las semanas siguientes, vi cómo las pertenencias de ese inquilino y las de las unidades de alrededor se arruinaban de la misma manera. Vi a una mujer parada en ese pasillo llorando por lo que había perdido. Fue terrible de presenciar, y todo se debía a una filtración que la empresa conocía y no le importó lo suficiente para reparar. Cuando le dije a la recepción que dejaría una reseña sobre lo que pasó, me dijeron que <strong>si dejaba una reseña tendría 48 horas para vaciar todas las unidades de mi cuenta, en todas las ubicaciones.</strong> Sabiendo que entonces no podía cumplir con semejante petición, me quedé callado. Hasta ahora.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">El Susurro Conveniente</div>
-          <div class="timeline-text">
-            Poco después, llegó una pequeña postal por correo, de esas que parecen
-            correo basura, fáciles de pasar por alto. Era un aviso de aumento de renta, indicando que mi tarifa casi se duplicaba. <strong>Una POSTAL de una empresa que tiene una APP</strong>, guarda mi
-            CORREO ELECTRÓNICO en el expediente y no tiene ningún problema
-            para contactarme ELECTRÓNICAMENTE cuando hay un pago pendiente.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">Patrones Emergentes</div>
-          <div class="timeline-text">
-            No pasó mucho antes de recibir otro aumento de tarifa por una unidad distinta que había rentado en otro estado. Ambos llegaron exactamente 90 días después de la mudanza, a pesar de que empleados en ambas ubicaciones afirmaban no tener conocimiento de aumentos estructurados, usando en cambio el mismo guion de "aumentos ocasionales del mercado". Pero como un reloj, tres meses después, más postales. Un aumento de renta es un arrendador siendo arrendador. <strong>Aumentos sistemáticos, en la misma línea de tiempo, en instalaciones sin relación entre sí y rodeadas de unidades vacías, parecen algo que corre con un programa.</strong>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">La Realización</div>
-          <div class="timeline-text">
-            Así que empecé a escarbar. Primero las noticias, luego los expedientes judiciales, luego el artículo académico escrito desde dentro de la empresa, las llamadas a inversionistas, el expediente del Better Business Bureau, miles de desconocidos en línea describiendo la misma secuencia de eventos casi palabra por palabra. Incluso fui a varias ubicaciones haciéndome pasar por cliente nuevo, y una cosa quedó clara: todos parecen muy entrenados para desviar cada conversación de una sola respuesta honesta, que <strong>la tarifa anunciada nunca iba a ser el precio.</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="algo-detail story-why">
-        <h3>Por Qué Construí Esto</h3>
-        <p style="margin-bottom:0;">
-          No para recuperar mi dinero ni para ajustar cuentas. Este sitio
-          existe para arrojar luz sobre el patrón, revelando que la <strong>"amigable
-          empresa de almacenamiento del barrio"</strong> que se hace pasar por un pequeño
-          negocio es en realidad <strong>el último atraco de Wall Street</strong> para extraer todo lo
-          posible de estadounidenses comunes, trabajadores y desprevenidos. </p>
-          <p>Quienes más resultan lastimados por el esquema suelen ser quienes menos pueden permitírselo, despojando dinero y/o pertenencias a los ciudadanos más vulnerables. Obligarlos a pasar por arbitraje a menudo los deja sin recurso.</p>
-        <p>Esto está ocurriendo <strong>por diseño</strong>, a cada cliente, dejado en la oscuridad, que probablemente cree que solo le está pasando a él o ella.</p>
-      </div>
-      <p class="section-intro">
-        El arbitraje forzoso mantiene las disputas fuera de los tribunales públicos, y las prohibiciones de demandas colectivas
-        impiden que los clientes junten sus casos. Así que la evidencia queda
-        dispersa y la narrativa permanece oculta.
-      </p>
-    </div>
-  </section>
-
-  <section id="take-action" class="section">
-    <div class="container">
-      <span class="section-label">Defiéndase</span>
-      <h2>Qué Puede Hacer Desde Aquí</h2>
-      <p class="section-intro" style="margin-bottom: 28px;">
-        Este sitio está hecho para ayudarle a actuar. Empiece
-        con la guía paso a paso de la página de inicio, o sume su experiencia
-        al registro.
-      </p>
-
-      <div class="action-matrix">
-        <a href="index.html#action" class="action-cell case-card">
-          <span class="recourse-label">Lo Más Importante</span>
-          <h3>Presente las Tres Quejas Gratuitas</h3>
-          <p>El Fiscal General de su estado, luego la FTC y después el BBB. Presentar es gratis, y quejas como estas son la única razón por la que existe la demanda de NYC.</p>
-          <span class="action-cell-link">Ir a Tomar Acción &rarr;</span>
-        </a>
-
-        <div class="action-cell case-card">
-          <span class="recourse-label">Comparta</span>
-          <h3>Envíe Su Historia por Correo</h3>
-          <p>Cuéntenos qué pasó. Las historias ayudan a que la siguiente persona sepa que no está sola y reconstruyen el registro público que el arbitraje está hecho para borrar.</p>
-          <span class="action-cell-link"><a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a> &middot; <a href="stories.html">Lea las historias &rarr;</a></span>
-        </div>
+      <span class="section-label">Su historia</span>
+      <h2>¿Qué le pasó a usted?</h2>
+      <p class="section-intro">Si recibió una postal, cuénteme cuánto pagaba al principio, cuál era la nueva tarifa y cuándo le llegó el aviso. Si su historia es distinta, también me gustaría conocerla.</p>
+      <p><strong>Puede mantener el anonimato. Solo publicaré lo que usted me autorice a compartir.</strong></p>
+      <div class="page-return-actions">
+        <a href="mailto:stories@extraspacescam.com" class="cta-btn">Enviar mi historia ↗</a>
+        <a href="stories.html" class="cta-btn cta-btn--outline">Leer otras historias</a>
+        <a href="index.html#action" class="cta-btn cta-btn--outline">Presentar una queja gratis →</a>
       </div>
     </div>
   </section>
