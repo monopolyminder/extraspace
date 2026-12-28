@@ -38,6 +38,7 @@ export function renderPage(edition, css) {
     homePrefix: home ? '' : 'index.html',
     hiwAttr: how ? current : '',
     storiesAttr: page.slug === 'stories' ? current : '',
+    sourcesAttr: page.slug === 'sources' ? current : '',
     aboutAttr: page.slug === 'about' ? current : '',
   });
   const footer = render(partial(prefix + 'footer'), {
@@ -63,7 +64,9 @@ export function renderPage(edition, css) {
     }
   ) : '';
   const filingGuide = home ? render(partial(prefix + 'complaints'), { offices: officeDirectory(lang) }) : '';
-  const parts = render(source, { heroScene, filingGuide }).split('<!-- include nav -->');
+  const parts = render(source, {
+    heroScene, filingGuide, pageUpdated: formatDate(page.modified, lang, 'month'),
+  }).split('<!-- include nav -->');
   if (parts.length !== 2) throw new Error(`${file}: expected one navigation include`);
   const doc = createDocument(parts[1]);
   if (page.slug === 'stories') {

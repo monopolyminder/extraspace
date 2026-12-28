@@ -40,5 +40,9 @@
   "legalAid": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
   "arbitration": "https://adr.org/rules-forms-and-fees/consumer/",
   "lawHelp": "https://www.lawhelp.org",
-  "nycClaimFunds": "https://www.nyc.gov/claim-funds"
+  "nycClaimFunds": "https://www.nyc.gov/claim-funds",
+  "youtubePrivacy": {
+    "en": "https://support.google.com/youtube/answer/171780?hl=en",
+    "es": "https://support.google.com/youtube/answer/171780?hl=es"
+  }
 }

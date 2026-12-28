@@ -155,6 +155,11 @@ test('both editions expose the corresponding social card, story index and reader
     const main = doc.querySelector('main');
     assert.equal(doc.querySelector('.skip').getAttribute('href'), '#' + main.id);
     assert.equal(doc.querySelector('.nav-toggle').getAttribute('aria-controls'), doc.querySelector('.nav-links').id);
+    assert.deepEqual(Array.from(doc.querySelectorAll('.nav-links a'), a => a.textContent), lang === 'es'
+      ? ['Cómo funciona', 'Preguntas', 'Historias', 'Fuentes', 'Acerca de']
+      : ['How it works', 'FAQ', 'Stories', 'Sources', 'About']);
+    const sources = doc.querySelector('.nav-links a[href="sources.html"]');
+    assert.equal(sources.getAttribute('aria-current'), page.slug === 'sources' ? 'page' : null);
     for (const selector of ['.nav-logo', '.footer-title']) {
       const logo = doc.querySelector(selector);
       assert.equal(logo.querySelector('.site-wordmark-strike').textContent, 'Storage');
@@ -175,6 +180,10 @@ test('both editions expose the corresponding social card, story index and reader
     if (page.slug === 'index') {
       const actions = [...main.querySelectorAll('.hero-ctas a')];
       assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#lawsuits', '#filing']);
+      assert(main.querySelector('.record a[href="#lawsuits"]'));
+      const caseLinks = [...main.querySelectorAll('#lawsuits .case-links a')];
+      assert.deepEqual(caseLinks.map(a => a.getAttribute('href')), ['sources.html#sources', 'how-it-works.html']);
+      assert(caseLinks.every(a => !a.closest('details')));
       assert.deepEqual(actions.map(a => a.textContent.trim()), lang === 'es'
         ? ['Ver las pruebas', 'Presentar una queja']
         : ['See the evidence', 'File a complaint']);

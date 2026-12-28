@@ -8,6 +8,10 @@
 .case-lead { margin-bottom: 48px; }
 .case-lead .section-intro { margin-bottom: 20px; }
 .case-lead .source-link { width: fit-content; color: var(--text); margin-top: 12px; }
+.case-links { margin-top: 24px; }
+.case-links a { color: var(--text-muted); font-size: 15px; text-decoration: none; }
+.case-links strong { display: block; width: fit-content; color: var(--text); font-size: 18px; text-decoration: underline; }
+.case-links a:is(:hover, :focus-visible) strong { color: var(--ink); background: var(--lime); }
 .claim-callout {
   padding: clamp(24px, 3vw, 46px);
   border: 2px solid;
@@ -672,6 +676,41 @@ a.action-cell:hover .action-cell-link { background: var(--lime); color: var(--in
 .source-notes .cta-btn { margin-top: 22px; }
 
 /* Privacy */
-.privacy-copy { max-width: 74ch; }
-.privacy-copy h2 { font: 700 28px/1.2 'DM Sans', sans-serif; letter-spacing: -.035em; text-transform: none; margin-bottom: 16px; }
-.privacy-copy p + h2 { margin-top: 32px; }
+.privacy-copy { max-width: 72ch; padding-block: clamp(32px, 4vw, 60px) var(--space); }
+.privacy-copy header {
+  display: grid;
+  grid-template-columns: 1fr min(28%, 138px);
+  gap: 10px 4%;
+  align-items: end;
+  padding-bottom: 26px;
+  border-bottom: 2px solid;
+}
+.privacy-copy header::after {
+  content: '';
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url('/img/fine-print.webp') 100% 0 / 200% 200% no-repeat;
+}
+.privacy-copy h1 { font-size: clamp(42px, 13vw, 82px); }
+.privacy-copy header p { align-self: start; font-size: 15px; color: var(--text-muted); text-wrap: balance; }
+.privacy-copy section { padding-top: 28px; }
+.privacy-copy section + section { margin-top: 28px; border-top: 1px solid var(--rule); }
+.privacy-copy h2 {
+  margin-bottom: 12px;
+  font: 700 clamp(23px, 4vw, 28px)/1.2 'DM Sans', sans-serif;
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+.privacy-copy dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  margin-top: 24px;
+  border-left: 4px solid var(--lime);
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.privacy-copy dt { font-weight: 700; }

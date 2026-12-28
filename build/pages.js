@@ -94,13 +94,13 @@ export const PAGES = [
     changefreq: 'yearly',
     en: {
       title: "Privacy | ExtraSpaceScam.com",
-      description: "What ExtraSpaceScam.com collects: only what you send us by email, and how we use it.",
-      socialDescription: "What we collect and how we use it.",
+      description: "What happens when you visit ExtraSpaceScam.com, draft a complaint or send an email, and how to ask for a message to be deleted.",
+      socialDescription: "How the complaint guide and email work, and how to request deletion of a message.",
     },
     es: {
       title: "Privacidad | ExtraSpaceScam.com",
-      description: "Qué recopila ExtraSpaceScam.com: solo lo que usted nos envía por correo, y cómo lo usamos.",
-      socialDescription: "Qué recopilamos y cómo lo usamos.",
+      description: "Qué pasa con sus datos cuando visita ExtraSpaceScam.com, prepara una queja o envía un correo y cómo pedir que se elimine un mensaje.",
+      socialDescription: "Cómo se manejan los borradores y los correos, y cómo pedir que se elimine un mensaje.",
     },
   },
   {
