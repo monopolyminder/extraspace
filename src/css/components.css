@@ -7,7 +7,7 @@
 }
 .case-lead { margin-bottom: 48px; }
 .case-lead .section-intro { margin-bottom: 20px; }
-.case-lead .source-link { width: fit-content; color: var(--text); }
+.case-lead .source-link { width: fit-content; color: var(--text); margin-top: 12px; }
 .claim-callout {
   padding: clamp(24px, 3vw, 46px);
   border: 2px solid;

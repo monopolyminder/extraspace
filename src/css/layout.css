@@ -58,7 +58,16 @@
   align-items: center;
   gap: 18px;
 }
-.hero-ctas { gap: clamp(20px, 2.1vw, 34px); }
+.hero-ctas { align-items: stretch; gap: 16px; }
+#filing-help {
+  display: block;
+  margin-top: 12px;
+  max-width: 97%;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
 .cta-btn, .watch {
   font-weight: 700;
   text-decoration: none;
@@ -83,7 +92,14 @@
 .cta-btn:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
 .cta-btn--green { color: var(--ink); background-color: var(--lime); }
 .cta-btn--green:hover { color: var(--paper); background: var(--text); }
-.watch { gap: 10px; padding: 10px 0; }
+.file-complaint:not(:hover) svg { color: var(--lime); }
+:is([data-theme=dark], :root:has(#themeDark:checked)) .file-complaint {
+  color: var(--ink);
+  background: var(--lime);
+}
+:is([data-theme=dark], :root:has(#themeDark:checked)) .file-complaint svg { color: inherit; }
+:is([data-theme=dark], :root:has(#themeDark:checked)) .file-complaint:hover { background: var(--text); }
+.watch { width: fit-content; min-height: 44px; gap: 10px; padding: 4px 0; }
 .watch svg { width: 31px; border-radius: 50%; }
 .watch:hover svg { color: var(--ink); background-color: var(--lime); }
 /* Click-to-play news footage */

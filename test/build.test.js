@@ -101,6 +101,12 @@ test('both editions expose the corresponding social card, story index and reader
         stories.map(article => ['#' + article.id, article.querySelector('h2').textContent.trim()]));
     }
     if (page.slug === 'index') {
+      const actions = [...main.querySelectorAll('.hero-ctas a')];
+      assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#lawsuits', '#filing']);
+      assert.deepEqual(actions.map(a => a.textContent.trim()), lang === 'es'
+        ? ['Ver las pruebas', 'Presentar una queja']
+        : ['See the evidence', 'File a complaint']);
+      assert(main.querySelector('#' + actions[1].getAttribute('aria-describedby'))?.textContent.trim());
       assert.equal(main.querySelector('#original').getAttribute('value'), facts.nycOriginalRent);
       assert.equal(main.querySelector('#current').getAttribute('value'), facts.nycIncreasedRent);
       assert.equal(main.querySelector('.comparison output').getAttribute('for'), 'original current');
@@ -113,7 +119,7 @@ test('both editions expose the corresponding social card, story index and reader
       assert.equal(main.querySelector('#filing .filing-hint a').getAttribute('href'),
         interpolate('{{cite.consumerOffices}}', { lang, file, plain: true }));
       assert.equal(doc.querySelectorAll('iframe').length, 0);
-      const video = main.querySelector('#heroVideoTrigger');
+      const video = main.querySelector('#lawsuits #heroVideoTrigger');
       assert.equal(new URL(video.getAttribute('href')).searchParams.get('v'), video.getAttribute('data-yt-id'));
     }
   }
