@@ -35,7 +35,7 @@ export const PAGES = [
     priority: { en: 0.8, es: 0.7 },
     llms: {
       en: 'How It Works', es: 'Cómo Funciona',
-      summary: "A renter’s move, a rent increase and the cost of switching. Six chapters cover month-to-month pricing, tenant reinsurance, how Extra Space tracks move-outs, third-party management, acquisitions and the company’s response to New York City’s allegations.",
+      summary: "A renter’s guide to introductory rates, the cost of moving again, tenant reinsurance and rent increases. It also covers third-party management, acquisitions and Extra Space’s response to New York City’s allegations.",
     },
     en: {
       title: "How It Works — The Cost of Moving Twice | ExtraSpaceScam.com",

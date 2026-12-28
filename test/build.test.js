@@ -116,7 +116,7 @@ test('both editions expose the corresponding social card, story index and reader
   }
 });
 
-test('How It Works keeps chapter links, rent examples and story excerpts in sync', () => {
+test('How It Works keeps topic links, rent examples and story excerpts in sync', () => {
   const full = readFileSync('dist/llms-full.txt', 'utf8');
   const amount = value => Number(value.slice(1));
   assert.equal(amount(facts.nycIncreasedRent) - amount(facts.nycOriginalRent), amount(facts.nycMonthlyDifference));
@@ -125,11 +125,17 @@ test('How It Works keeps chapter links, rent examples and story excerpts in sync
     const home = read('index');
     const article = read('how-it-works');
     const stories = read('stories');
-    const chapters = [...article.querySelectorAll('section.chapter')];
-    assert.equal(chapters.length, 6);
-    assert.deepEqual([...home.querySelectorAll('.chapter-matrix a')].map(a =>
-      [a.getAttribute('href'), a.querySelector('h3').textContent]),
-      chapters.map(section => ['how-it-works.html#' + section.id, section.querySelector('h2').textContent]));
+    const topics = [...article.querySelectorAll('section.guide-topic')];
+    assert.equal(topics.length, 6);
+    const links = [...home.querySelectorAll('.topic-grid a')];
+    assert.equal(links.length, topics.length);
+    for (const [i, topic] of topics.entries()) {
+      const label = topic.querySelector('.section-label').textContent;
+      assert.equal(links[i].getAttribute('href'), 'how-it-works.html#' + topic.id);
+      assert.equal(links[i].querySelector('.recourse-label').textContent, label);
+      assert.equal(links[i].querySelector('h3').textContent, topic.querySelector('h2').textContent);
+      assert.equal(article.querySelector(`.topic-index a[href="#${topic.id}"]`).textContent, label);
+    }
     assert.equal(article.querySelectorAll('.move-story > li').length, 6);
     const steps = article.querySelectorAll('.playbook-steps > li');
     assert.equal(steps.length, 4);

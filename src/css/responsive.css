@@ -128,9 +128,9 @@
   .illustrated .section-intro { grid-column: 1 / -1; margin-top: 24px; }
   .page-head h1 { font-size: clamp(50px, 12vw, 74px); }
   h2 { font-size: clamp(38px, 9.5vw, 54px); }
-  .chapter-index { justify-content: start; }
-  .chapter-index a { font-size: 15px; }
-  .how-it-works .container, .chapter-columns, .move-story > li, .playbook-steps, .lease-note { grid-template-columns: 1fr; }
+  .topic-index { justify-content: start; }
+  .topic-index a { font-size: 15px; }
+  .how-it-works .container, .topic-columns, .move-story > li, .playbook-steps, .lease-note { grid-template-columns: 1fr; }
   .how-it-works h1 { font-size: clamp(32px, 8.7vw, 52px); }
   .how-it-works img { justify-self: center; max-width: min(85vw, 410px); }
   .move-story { --rail: 32px; }

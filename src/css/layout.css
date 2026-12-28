@@ -143,9 +143,9 @@ dialog a:hover { color: var(--lime); }
 .stories .container::after { background-position: 100% 0; }
 .about .container::after { background-position: 0 100%; }
 .sources .container::after { background-position: 100% 100%; width: min(19%, 225px); }
-.chapter-index { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; padding-block: 22px; border-bottom: 1px solid var(--rule); }
-.chapter-index a { font-size: 16px; font-weight: 700; }
-.chapter-index a:hover, .source-link:hover { background: var(--lime); color: var(--ink); }
+.topic-index { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+.topic-index a { font-size: 16px; font-weight: 700; }
+.topic-index a:hover, .source-link:hover { background: var(--lime); color: var(--ink); }
 .section, .page-return, .calculator { padding-block: var(--space); }
 .section-intro {
   max-width: 72ch;
