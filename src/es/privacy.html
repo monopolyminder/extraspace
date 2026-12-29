@@ -1,47 +1,32 @@
   <!-- include nav -->
 
-  <header class="page-head page-head--green">
-    <div class="container">
+  <article class="container privacy-copy">
+    <header>
       <h1>Privacidad</h1>
-    </div>
-  </header>
+      <p>Actualizado en {{pageUpdated}}</p>
+    </header>
 
-  <section class="section">
-    <div class="container">
-      <div class="case-card" style="max-width: 720px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px;">Cuando visita el sitio</h2>
-        <p style="margin-bottom: 12px;">
-          No usamos cookies ni analíticas. Las preferencias de tema e idioma se
-          quedan en su navegador y no se nos envían.
-        </p>
-        <p style="margin-bottom: 0;">
-          El video de la página de inicio usa el reproductor mejorado para
-          privacidad de YouTube (<code>youtube-nocookie.com</code>). No usa
-          cookies a menos que usted pulse reproducir.
-        </p>
+    <section id="visit">
+      <h2>Cuando visita el sitio</h2>
+      <p><strong>No uso cookies ni herramientas de análisis de visitas.</strong> Sus preferencias de tema e idioma se quedan en su navegador. El servicio que aloja este sitio registra su dirección IP por seguridad.</p>
+      <p>La página de inicio solo carga el <a href="{{cite.youtubePrivacy}}">reproductor de YouTube con privacidad mejorada</a> cuando selecciona «Ver video de CBS».</p>
+    </section>
 
-        <h2 style="font-size: 1.15rem; margin: 28px 0 16px;">Cuando nos escribe</h2>
-        <p style="margin-bottom: 12px;">
-          Si escribe a
-          <a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a>
-          o
-          <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>,
-          recibimos lo que usted incluya: su dirección de correo, su nombre (si
-          lo da) y el contenido del mensaje.
-        </p>
-        <ul>
-          <li>Lo usamos para responder si hace falta, verificar una historia o corregir un error en el sitio</li>
-          <li>Conservamos los mensajes solo el tiempo necesario para esos fines</li>
-          <li>No vendemos ni compartimos su correo o mensaje con nadie más</li>
-          <li>No publicamos nada de su correo sin su permiso explícito</li>
-          <li>Para pedir que borremos algo que envió, escriba a
-            <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>
-          </li>
-        </ul>
+    <section id="complaint">
+      <h2>Cuando prepara una queja</h2>
+      <p>La <a href="index.html#filing">guía para presentar quejas</a> funciona en su navegador. <strong>No recibo ni guardo sus respuestas ni su borrador.</strong></p>
+      <p>Al copiar el borrador, el texto pasa al portapapeles de su dispositivo. Usted decide qué enviar a la agencia. Al presentar la queja, se aplica la política de privacidad de esa agencia.</p>
+    </section>
 
-        <p style="margin-top: 28px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);">
-          Última actualización: agosto de 2026.
-        </p>
-      </div>
-    </div>
-  </section>
+    <section id="email">
+      <h2>Cuando me escribe</h2>
+      <p>Recibo su dirección de correo, su mensaje y su nombre si lo incluye. Los conservo solo el tiempo necesario para responder, verificar una historia o corregir un error.</p>
+      <p>No vendo ni comparto su dirección de correo ni su mensaje. <strong>Solo publico lo que usted me autoriza expresamente a compartir.</strong></p>
+      <dl>
+        <dt>Compartir su historia</dt>
+        <dd><a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a></dd>
+        <dt>Pedir que corrija un error o borre un correo</dt>
+        <dd><a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a></dd>
+      </dl>
+    </section>
+  </article>

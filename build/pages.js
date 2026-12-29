@@ -8,7 +8,7 @@ export const LANGS = ['en', 'es'];
 // curated page lists and English full-text export.
 export const PAGES = [
   {
-    slug: 'index', modified: '2026-12-27', indexable: true,
+    slug: 'index', modified: '2026-12-28', indexable: true,
     published: '2026-02-01', faq: true,
     priority: { en: 1.0, es: 0.9 },
     llms: {
@@ -31,23 +31,23 @@ export const PAGES = [
     },
   },
   {
-    slug: 'how-it-works', modified: '2026-12-27', indexable: true,
+    slug: 'how-it-works', modified: '2026-12-28', indexable: true,
     priority: { en: 0.8, es: 0.7 },
     llms: {
       en: 'How It Works', es: 'Cómo Funciona',
-      summary: "A deep dive on the business model in six chapters — the bait-and-switch playbook (4 steps), the tenant insurance business ({{fact.insurancePremiumsMillions}}M collected / {{fact.insuranceNetMillions}}M retained in 2025), the pricing algorithm (from the 2009 DPDM paper to the CEO's 2026 description of nightly repricing across {{fact.unitsMillions}} million units), \"The Platform Behind the Sign\" (how ManagementPlus turns {{fact.managedStores}} independently owned stores into stores priced by the same system), the acquisition/monopoly timeline, and Extra Space's own public statements with rebuttals.",
+      summary: "A renter’s guide to introductory rates, the cost of moving again, tenant reinsurance and rent increases. It also covers third-party management, acquisitions and Extra Space’s response to New York City’s allegations.",
     },
     en: {
-      title: "How It Works — Inside the Business Model | ExtraSpaceScam.com",
-      description: "How Extra Space Storage's bait-and-switch playbook, tenant-insurance business, pricing algorithm, third-party management platform, and market consolidation work — with sources and the company's own statements.",
-      socialTitle: "How Extra Space Storage's Model Works",
-      socialDescription: "The bait-and-switch playbook, the tenant-insurance business, the pricing algorithm, market consolidation, and Extra Space's public responses — sourced.",
+      title: "How It Works — The Cost of Moving Twice | ExtraSpaceScam.com",
+      description: "What happens when Extra Space Storage raises your rent? Compare the cost of moving with the savings, and see what the company tells investors about pricing.",
+      socialTitle: "What Would It Cost to Move Twice?",
+      socialDescription: "See how Extra Space Storage sets prices and how long it would take for a cheaper unit to cover your moving costs.",
     },
     es: {
-      title: "Cómo Funciona — Dentro del Modelo de Negocio | ExtraSpaceScam.com",
-      description: "Cómo funcionan el manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la plataforma de administración para terceros y la consolidación de mercado de Extra Space Storage — con fuentes y las declaraciones de la propia empresa.",
-      socialTitle: "Cómo Funciona el Modelo de Extra Space Storage",
-      socialDescription: "El manual del gancho y cambio, el negocio de seguros, el algoritmo de precios, la consolidación de mercado y las respuestas públicas de Extra Space — con fuentes.",
+      title: "Cómo funciona — Lo que cuesta otra mudanza | ExtraSpaceScam.com",
+      description: "¿Qué pasa cuando Extra Space Storage sube la renta? Compare lo que cuesta mudarse con el ahorro y lea cómo explica la empresa sus precios a los inversionistas.",
+      socialTitle: "¿Cuánto le costaría volver a mudarse?",
+      socialDescription: "Vea cómo fija sus precios Extra Space Storage y calcule cuánto tardaría en recuperar el costo de mudarse a una bodega más barata.",
     },
   },
   {
@@ -55,36 +55,36 @@ export const PAGES = [
     priority: { en: 0.6, es: 0.5 },
     llms: {
       en: 'About', es: 'Acerca de',
-      summary: "Why the site exists, the customer's story, and how readers can act or submit their own.",
+      summary: "The founder’s account of rent increases in two states, how the site is funded and edited, and how to share a story.",
     },
     en: {
       title: "About | ExtraSpaceScam.com",
-      description: "Why ExtraSpaceScam.com exists: built by an Extra Space customer.",
-      socialTitle: "About ExtraSpaceScam.com",
-      socialDescription: "Built by an Extra Space customer.",
+      description: "An Extra Space Storage customer explains how two rent increase postcards led to this independent, self-funded site and how other renters can share their stories.",
+      socialTitle: "I got the postcard, too. | ExtraSpaceScam.com",
+      socialDescription: "I rented from Extra Space Storage in two states. In both places, a rent increase arrived exactly 90 days after I moved in.",
     },
     es: {
       title: "Acerca de | ExtraSpaceScam.com",
-      description: "Por qué existe ExtraSpaceScam.com: construido por un cliente de Extra Space.",
-      socialTitle: "Acerca de ExtraSpaceScam.com",
-      socialDescription: "Construido por un cliente de Extra Space.",
+      description: "Un cliente de Extra Space Storage cuenta cómo dos avisos de aumento de renta lo llevaron a crear este sitio independiente y cómo puede compartir su historia.",
+      socialTitle: "Yo también recibí la postal. | ExtraSpaceScam.com",
+      socialDescription: "Renté bodegas de Extra Space Storage en dos estados. En ambos casos, el aviso de aumento llegó exactamente 90 días después de la mudanza.",
     },
   },
   {
-    slug: 'sources', modified: '2026-12-27', indexable: true,
+    slug: 'sources', modified: '2026-12-28', indexable: true,
     priority: { en: 0.5, es: 0.4 },
     llms: {
       en: 'Sources & Standards', es: 'Fuentes',
-      summary: "Primary source list and editorial rules for how factual claims are verified and cited.",
+      summary: "A topic index of court records, company disclosures, reporting and renter complaints, with editorial standards and a contact for corrections.",
     },
     en: {
       title: "Sources & Standards | ExtraSpaceScam.com",
-      description: "Primary sources and editorial standards for ExtraSpaceScam.com: court filings, government records, company statements, and how factual claims are verified.",
+      description: "Find the records behind Extra Space Storage rent increases, lawsuits and acquisitions. Read how the site uses sources and report an error.",
       socialDescription: "Read the NYC complaint, court records, Extra Space Storage’s SEC filings and earnings call transcripts.",
     },
     es: {
       title: "Fuentes y Estándares | ExtraSpaceScam.com",
-      description: "Fuentes primarias y estándares editoriales de ExtraSpaceScam.com: expedientes judiciales, registros gubernamentales, declaraciones de la empresa y cómo se verifican los hechos.",
+      description: "Consulte documentos sobre aumentos de renta, demandas y adquisiciones de Extra Space Storage. Vea cómo se usan las fuentes y cómo señalar un error.",
       socialDescription: "Consulte la demanda de la Ciudad de Nueva York, los expedientes judiciales, los informes de Extra Space Storage ante la SEC y las transcripciones de sus llamadas de resultados.",
     },
   },
@@ -94,13 +94,13 @@ export const PAGES = [
     changefreq: 'yearly',
     en: {
       title: "Privacy | ExtraSpaceScam.com",
-      description: "What ExtraSpaceScam.com collects: only what you send us by email, and how we use it.",
-      socialDescription: "What we collect and how we use it.",
+      description: "What happens when you visit ExtraSpaceScam.com, draft a complaint or send an email, and how to ask for a message to be deleted.",
+      socialDescription: "How the complaint guide and email work, and how to request deletion of a message.",
     },
     es: {
       title: "Privacidad | ExtraSpaceScam.com",
-      description: "Qué recopila ExtraSpaceScam.com: solo lo que usted nos envía por correo, y cómo lo usamos.",
-      socialDescription: "Qué recopilamos y cómo lo usamos.",
+      description: "Qué pasa con sus datos cuando visita ExtraSpaceScam.com, prepara una queja o envía un correo y cómo pedir que se elimine un mensaje.",
+      socialDescription: "Cómo se manejan los borradores y los correos, y cómo pedir que se elimine un mensaje.",
     },
   },
   {

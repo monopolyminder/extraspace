@@ -1,149 +1,105 @@
   <!-- include nav -->
 
-    <header class="page-head page-head--green">
-    <div class="container">
-      <span class="section-label">About</span>
-      <h1>Why This Site Exists</h1>
-      <p class="section-intro">
-        This site is 100% self-funded, independent, and not affiliated with Extra Space Storage. It was built by
-        one of their customers who rented units the ordinary way and paid the bill every month.
-      </p>
+  <header class="hero about">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">About · A note from the founder</span>
+        <h1><span>I got the</span> <mark>postcard, too.</mark></h1>
+        <p>I rented from Extra Space Storage in two states. In both places, a rent increase came in the mail <strong>exactly 90 days after I moved in.</strong></p>
+        <p class="personal-note">I built this site so we could compare notes.</p>
+      </div>
+      <img src="/img/postcards-1200.webp" srcset="/img/postcards-600.webp 600w, /img/postcards-1200.webp 1200w"
+        sizes="(max-width: 760px) min(84vw, 400px), min(43vw, 610px)"
+        width="1200" height="960" fetchpriority="high" alt="">
     </div>
   </header>
 
-  <!-- ─── FAIR QUESTIONS ─── -->
-  <section id="questions" class="section">
+  <nav class="page-links" aria-label="On this page">
     <div class="container">
-      <h2>Fair Questions About This Site</h2>
+      <a href="#story">My story</a>
+      <a href="#questions">How I run this site</a>
+      <a href="#take-action">Share your story</a>
+    </div>
+  </nav>
 
-      <div class="reveal-grid">
-        <div class="reveal-card">
-          <h3>Who runs this?</h3>
-          <p>
-            <strong>A customer</strong> whose story is below: I've taken much care to source claims and maintain basic editorial standards. However, I am not a lawyer, and in America, anyone can sue for anything; so, I left my name off this site. Given the record, I simply cannot safely assume that Extra Space is above pursuing frivolous litigation against me for speaking out against them. Moreover, this movement is powered by the people, not me. I don't want credit, just the exploitation to stop.
-          </p>
-        </div>
+  <article id="story" class="section container founder-story">
+    <header>
+      <span class="section-label">My story</span>
+      <h2>The review I never wrote</h2>
+      <a class="source-link" href="#anonymous">Why I’m staying anonymous</a>
+    </header>
 
-        <div class="reveal-card">
-          <h3>Is anyone paying for this?</h3>
-          <p>
-            Just me. This site is self-funded. There are no ads, no affiliate links, no donation button, and
-            nothing for sale. No law firm, competitor, or industry group had
-            any hand in it. Just one of their customers who knows what a bait-and-switch scheme looks like.
-          </p>
-        </div>
+    <div class="story-file-body">
+      <p>One rainy day I found my belongings sitting in water. The office offered me another unit away from the leak. No apology. I moved my things.</p>
+      <p>Then they rented my old unit to the next person without fixing the leak.</p>
+      <p>Over the next few weeks, I watched the same leak ruin that renter’s belongings and the things in the units around it. I saw a woman standing in that hallway crying over what she’d lost.</p>
+      <p>I told the front desk I was going to leave a review. They told me that if I did, <strong>I’d have 48 hours to empty every unit on my account, at every location.</strong></p>
+      <p>I couldn’t move everything in two days. So I stayed quiet.</p>
 
-        <div class="reveal-card">
-          <h3>What happens if I email my story?</h3>
-          <p>
-            I will do my best to confirm the details of your experience, and only publish details you are comfortable with and agree to share. You can remain anonymous. Your stories power the movement by rebuilding the public record and exposing the human cost of these exploitative practices.
-          </p>
-        </div>
+      <h3>The second postcard</h3>
+      <p>A few weeks later, a little postcard arrived. It looked like junk mail. My rent was nearly doubling.</p>
+      <p>Extra Space has an app. They have my email address. When a payment is due, they have no trouble reaching me electronically. For this, they sent a postcard.</p>
+      <p>Then I got another one for a unit I’d rented in a different state. What caught my attention was the timing. <strong>Both notices came exactly 90 days after move-in.</strong></p>
+      <p>Employees at both offices said they didn’t know of any schedule for increases. Both used the same phrase, “occasional market increases.”</p>
+      <p>Three months later, more postcards.</p>
 
-        <div class="reveal-card">
-          <h3>Isn't "scam" too strong a word?</h3>
-          <p>
-            No court has ruled it one, and the word here is an opinion. One formed after reviewing a city lawsuit that called the pricing model a <strong>"classic bait-and-switch scheme,"</strong> along with more than a thousand complaints describing the same sequence. Read the sources and decide for yourself.
-          </p>
-        </div>
+      <h3>So I started digging</h3>
+      <p>I read news stories, court filings, a <a href="{{cite.pricingPaper}}">paper on pricing</a> and transcripts of <a href="{{cite.earningsQ12025}}">calls with investors</a>. In the <a href="{{cite.bbbComplaints}}">Better Business Bureau complaints</a>, I kept recognizing my own experience.</p>
+      <p>I even went to several locations posing as a new customer. I came away convinced that the advertised rate was never going to be the price I’d keep paying.</p>
+      <p>What worries me most is what happens to people who can’t afford the higher rent and can’t afford another move either. When disputes go to <a href="index.html#hidden">private arbitration</a>, how is the next renter supposed to find out what happened?</p>
+      <p>That’s why I put the records and <a href="stories.html">other renters’ stories</a> in one place. I want you to know what happened to us while you still have a choice about where to put your things.</p>
+    </div>
+  </article>
 
-        <div class="reveal-card">
-          <h3>How was this site built?</h3>
-          <p>
-            I worked as a web engineer at the start of my career. While I am not a professional journalist, I made every editorial decision on this site: what to cover, cite, and say. I personally drafted the substance of every section, following an in-depth review of the research cited. I stand behind every word of my account in <a href="#story">My Extra Space Experience</a>. I used traditional search as well as frontier llms to assist in coding, researching, and editing. I'm one person standing up to a multi-billion-dollar corporation, and I used every tool at my disposal. A big thank you to all the friends and family who helped me along the way.
-          </p>
-        </div>
+  <section id="questions" class="section band-alt">
+    <div class="container">
+      <header class="faq-heading">
+        <span class="section-label">Fair questions</span>
+        <h2>How I run this site</h2>
+        <p class="section-intro">I’m an Extra Space customer. I pay for this site myself. It’s independent and has no affiliation with Extra Space Storage.</p>
+        <a class="source-link" href="sources.html">Sources &amp; editorial standards →</a>
+      </header>
+
+      <div>
+        <details id="anonymous">
+          <summary>Why I’m staying anonymous</summary>
+          <p>I hadn’t even posted a review. I’d only mentioned it to the front desk. That’s when I was told I’d have 48 hours to empty every unit on my account if I went ahead with it.</p>
+          <p>I’m one customer paying for this site out of my own pocket. If Extra Space ever sued me, I’d have to find the time and money to defend myself, even if I won.</p>
+          <p>That 48-hour warning kept me quiet once. Keeping my name private lets me speak up now. I stand behind <a href="#story">my account</a>, and you can <a href="mailto:editor@extraspacescam.com">write to me directly</a> if I’ve got something wrong.</p>
+        </details>
+        <details>
+          <summary>Does anyone else fund this?</summary>
+          <p>No. It’s 100% self-funded. There are no ads, affiliate links, donations or products for sale. No law firm, competitor or industry group had a hand in it.</p>
+        </details>
+        <details>
+          <summary>Why call it a “scam”?</summary>
+          <p>“Scam” is my opinion. I formed it from my own experience, other renters’ complaints and <a href="{{cite.nycComplaint}}">New York City’s allegations of bait-and-switch pricing (PDF)</a>. You can read <a href="how-it-works.html#response">Extra Space’s response and how the case ended</a> and decide for yourself.</p>
+        </details>
+        <details>
+          <summary>Who wrote and built the site?</summary>
+          <p>I worked as a web engineer early in my career. I’m not a professional journalist. I reviewed the sources, drafted the substance of each section and made every editorial decision about what to cover, cite and say.</p>
+          <p>I used traditional search and frontier llms to help with research, coding and editing. I’m grateful to the friends and family who helped me along the way.</p>
+          <p>If I got something wrong, please email <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>.</p>
+        </details>
+        <details>
+          <summary>What happens if I send you my story?</summary>
+          <p>Write to <a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a>. I’ll do my best to verify the details. I’ll only publish what you explicitly agree to share, and you can stay anonymous.</p>
+          <p>The <a href="privacy.html">privacy policy</a> explains how I handle your email and how to ask me to delete it.</p>
+        </details>
       </div>
-      <p class="section-intro">
-        See also: <a href="sources.html">sources &amp; editorial standards</a>.
-      </p>
     </div>
   </section>
 
-  <!-- ─── MY STORY ─── -->
-  <section id="story" class="section band-alt">
+  <section id="take-action" class="page-return band-green illustrated about-cta">
     <div class="container">
-      <h2>My Extra Space Experience</h2>
-      <div class="timeline timeline--story">
-        <div class="timeline-item">
-          <div class="timeline-year">The Start</div>
-          <div class="timeline-text">
-            My experience started out ordinary. A rainy day and a leak that
-            left my belongings sitting in water. <strong>No
-            apology.</strong> The office offered me another unit away from the
-            leak.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">My Shock</div>
-          <div class="timeline-text">
-            <strong>They then turned around and rented the leaking unit, still unrepaired, to the next person.</strong> In the weeks that followed, I saw that renter's belongings and the belongings in the units around it get ruined the same way. I saw a woman standing in that hallway crying over what she had lost. It was terrible to witness, and all of it traced back to a leak the company knew about and did not care enough to fix. When I told the front desk I would leave a review about what happened, I was told that <strong>if I left a review I would have 48 hours to clear out every unit on my account, at every location.</strong> Knowing I could not comply with such a request at the time, I stayed quiet. Until now.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">The Convenient Whisper</div>
-          <div class="timeline-text">
-            A short time later, a small postcard arrived in the mail, the kind that looks like spam, easy to miss. It was a rent increase notice, stating that my rate was nearly doubling. <strong>A POSTCARD from a company that runs an APP</strong>, keeps my EMAIL address on file, and has no trouble reaching me ELECTRONICALLY when a payment is due.
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">Patterns Emerging</div>
-          <div class="timeline-text">
-            It was not long before I got another rate increase for a different unit I had rented in another state. Both arrived exactly 90 days after move in, despite employees at both locations claiming no knowledge of structured increases, instead using the same script of "Occasional market increases". But like clockwork three months later, more postcards. One rent hike is a landlord being a landlord. <strong>Systematic hikes, on the same timeline, at unrelated facilities with vacancies all around, look like something running on a program.</strong>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">The Realization</div>
-          <div class="timeline-text">
-            So I started digging. First the news stories, then the court dockets, then the academic paper written from inside the company, the investor calls, the Better Business Bureau file, thousands of online strangers describing the same sequence of events almost word for word. I even went to several locations posing as a new customer, and one thing became clear: they all seem highly trained to steer every conversation away from one honest answer, which
-            is that <strong>the advertised rate was never going to be the price.</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="algo-detail story-why">
-        <h3>Why I Built This</h3>
-        <p style="margin-bottom:0;">
-          Not to get my money back and not to settle a score. This site
-          exists to shed light on the pattern, to reveal that the <strong>"friendly
-          neighborhood storage company"</strong> posing as a small business is actually
-          <strong>Wall Street's latest heist</strong> to extract as much
-          as possible from unsuspecting, hard-working, average everyday Americans. </p>
-          <p>The people most injured by the scheme are often those who can least afford it, stripping money and/or property from the most vulnerable citizens. Forcing them through arbitration often leaves them with no recourse.</p>
-        <p>This is happening <strong>by design</strong> to each customer left in the dark, who likely thinks it's only happening to them.</p>
-      </div>
-      <p class="section-intro">
-        Forced arbitration keeps disputes out of public courtrooms, and class-action
-        bans keep customers from pooling their cases. So the evidence stays
-        scattered and the narrative stays hidden.
-      </p>
-    </div>
-  </section>
-
-  <section id="take-action" class="section">
-    <div class="container">
-      <span class="section-label">Fight Back</span>
-      <h2>What You Can Do From Here</h2>
-      <p class="section-intro" style="margin-bottom: 28px;">
-        This site is built to help you act. Start with the
-        step-by-step toolkit on the homepage, or add your experience to the
-        record.
-      </p>
-
-      <div class="action-matrix">
-        <a href="index.html#action" class="action-cell case-card">
-          <span class="recourse-label">Most Important</span>
-          <h3>File the Three Free Complaints</h3>
-          <p>State Attorney General, then the FTC, then the BBB. Free to file, and complaints like these are the only reason the NYC lawsuit exists.</p>
-          <span class="action-cell-link">Go to Take Action &rarr;</span>
-        </a>
-
-        <div class="action-cell case-card">
-          <span class="recourse-label">Share</span>
-          <h3>Email Your Story</h3>
-          <p>Tell us what happened. Stories help the next person know they're not alone and rebuild the public record arbitration is built to erase.</p>
-          <span class="action-cell-link"><a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a> &middot; <a href="stories.html">Read the stories &rarr;</a></span>
-        </div>
+      <span class="section-label">Your story</span>
+      <h2>What happened to you?</h2>
+      <p class="section-intro">If you got a postcard, tell me what you paid when you moved in, what the new rate was and when the notice arrived. If your story is different, I’d like to hear that, too.</p>
+      <p><strong>You can stay anonymous. I’ll only publish what you agree to share.</strong></p>
+      <div class="page-return-actions">
+        <a href="mailto:stories@extraspacescam.com" class="cta-btn">Email your story ↗</a>
+        <a href="stories.html" class="cta-btn cta-btn--outline">Read customer stories</a>
+        <a href="index.html#action" class="cta-btn cta-btn--outline">File a complaint for free →</a>
       </div>
     </div>
   </section>

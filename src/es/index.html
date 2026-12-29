@@ -1,119 +1,116 @@
-    <nav class="section-rail" id="sectionRail" aria-label="Navegación de secciones">
-    <span class="rail-fill" aria-hidden="true"></span>
-    <a class="rail-link" href="#lawsuits"><span class="rail-label">Demandas</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#hidden"><span class="rail-label">A Plena Vista</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#faq"><span class="rail-label">Preguntas</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#action"><span class="rail-label">Tomar Acción</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#protect"><span class="rail-label">Protéjase</span><span class="rail-dot" aria-hidden="true"></span></a>
-    <a class="rail-link" href="#deep-dive"><span class="rail-label">A Fondo</span><span class="rail-dot" aria-hidden="true"></span></a>
-  </nav>
-
   <!-- include nav -->
 
   <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-layout">
-        <div class="hero-media">
-          <div class="hero-video-frame" id="heroVideoHost">
-            <a
-              class="hero-video-facade js-yt-facade"
-              id="heroVideoTrigger"
-              href="https://www.youtube.com/watch?v=ZHKLErRY-Zo"
-              target="_blank"
-              rel="noopener"
-              data-yt-id="ZHKLErRY-Zo"
-              aria-label="Reproducir video (en inglés): panorama de Extra Space Storage y las quejas de consumidores"
-            >
-              <img
-                class="hero-video-poster"
-                src="/img/hero-video-poster-960.webp"
-                srcset="/img/hero-video-poster-480.webp 480w, /img/hero-video-poster-960.webp 960w, /img/hero-video-poster-1280.webp 1280w"
-                sizes="(max-width: 900px) calc(100vw - 44px), 340px"
-                alt=""
-                width="1280"
-                height="720"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-              >
-              <div class="yt-facade-chrome" aria-hidden="true">
-                <div class="yt-facade-top">
-                  <div class="yt-facade-meta">
-                    <span class="yt-facade-title">NYC sues self-storage company over pricing</span>
-                    <span class="yt-facade-channel">CBS New York</span>
-                  </div>
-                </div>
-                <div class="yt-facade-play-wrap">
-                  <span class="yt-facade-play-btn">
-                    <svg class="yt-facade-play-triangle" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path fill="#ffffff" d="M8 4 L8 20 L20 12 Z"/>
-                    </svg>
-                  </span>
-                </div>
-                <div class="yt-facade-bottom">
-                  <span class="yt-facade-watermark">CBS NEWS <em>NEW YORK</em></span>
-                  <span class="yt-facade-watch-pill">
-                    <span class="yt-facade-brand">
-                      <svg class="yt-facade-brand-mark" viewBox="0 0 24 18" width="22" height="17" focusable="false" aria-hidden="true">
-                        <rect width="24" height="18" rx="4" fill="#ff0000"/>
-                        <path fill="#ffffff" d="M9.5 4.5v9l7.5-4.5-7.5-4.5z"/>
-                      </svg>
-                      <span class="yt-facade-brand-name">YouTube</span>
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Investigación independiente</span>
+        <h1><span>No es una<br> bodega.</span> <mark>Es una trampa.</mark></h1>
+        <p>Los clientes de <strong>Extra Space Storage</strong> denuncian que la empresa los atrae con precios bajos y sube la renta una vez que guardan sus cosas.</p>
+        <div class="hero-ctas">
+          <a class="cta-btn cta-btn--outline" href="#lawsuits">Ver las pruebas</a>
+          <a class="cta-btn file-complaint" aria-describedby="filing-help" href="#filing">Presentar una queja <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v24M6 18l10 10 10-10"/></svg></a>
         </div>
-        <div class="hero-copy">
-          <h1 class="hero-megatitle">
-            <span class="hero-megatitle-line">No Es Una</span>
-            <span class="hero-megatitle-line">Bodega.</span>
-            <span class="hero-megatitle-line hero-megatitle-line--accent">Es Una Trampa.</span>
-          </h1>
-          <div class="hero-text">
-            <p class="hero-lead">Extra Space Storage no es una empresa de almacenamiento de barrio: es un REIT de Wall Street (NYSE: EXR).</p>
-            <p class="hero-sub">El acuerdo de cumplimiento de NYC de {{date.settled.month}} y varias demandas colectivas describen el mismo manual: anunciar una tarifa baja y luego usar precios algorítmicos y consolidación de mercado para subirla una vez que sus pertenencias están adentro. El Better Business Bureau ha registrado más de {{fact.bbbComplaints}} quejas.</p>
-          </div>
-          <div class="hero-ctas">
-            <a href="#action" class="cta-btn hero-cta">Presentar una Queja &darr;</a>
-            <a href="how-it-works.html" class="cta-btn cta-btn--outline hero-cta">Ver el Modelo de Negocio &rarr;</a>
-            <p class="cta-note">¿Tiene su propia historia? <a href="mailto:stories@extraspacescam.com">Compártala con nosotros</a></p>
-          </div>
-        </div>
+        <small id="filing-help">Encuentre dónde presentar su queja y prepare un borrador gratis.</small>
       </div>
+      <figure class="hero-art">
+        <div class="scene" role="group" aria-label="Ejemplo ilustrativo. Solo las rentas provienen de la demanda de la ciudad de Nueva York. Un anuncio verde y negro ofrece una tarifa especial en línea de {{fact.nycOriginalRent}} al mes. Un inquilino guarda sus pertenencias. De la última caja asoma un osito de peluche. El inquilino cierra la unidad con candado. Mientras un marcador rojo cubre «Tarifa especial en línea» con garabatos, una mano muestra una postal con el aviso de aumento de renta. Un marcador tacha el precio y escribe {{fact.nycIncreasedRent}}. El inquilino paga la nueva renta durante dos meses. Al tercer mes, el inquilino se atrasa en el pago. Aparece un aviso de pago vencido. Luego, un candado rojo bloquea el acceso a la unidad. Aparece un aviso de subasta. A la izquierda vemos de espaldas a cuatro postores con trajes oscuros. Dos levantan sus paletas numeradas por turnos. Un sello rojo de VENDIDO cruza la puerta en diagonal. Quien ganó la subasta retira una cámara por la izquierda y luego una caja de herramientas por la derecha. Se ve el puño blanco de la camisa bajo la manga del traje oscuro. Una foto enmarcada cae en una bolsa de basura. El osito cae al suelo. La mano vuelve por la derecha, lo levanta por una pata, lo tira a la bolsa, la cierra y se la lleva a rastras. La unidad queda vacía. Vuelve el anuncio de {{fact.nycOriginalRent}} al mes.">
+          <img src="/img/lockup-1040.webp"
+            srcset="/img/lockup-640.webp 640w, /img/lockup-1040.webp 1040w, /img/lockup-1402.webp 1402w"
+            sizes="(max-width: 760px) 90vw, (max-width: 1440px) 48vw, 680px"
+            width="1402" height="1122" fetchpriority="high" alt="">
+          {{heroScene}}
+        </div>
+        <ol class="scene-journey" aria-hidden="true">
+          <li><span>Anuncie una tarifa «mensual» baja</span></li>
+          <li><span>Suba la renta enseguida</span></li>
+          <li><span>A los inquilinos les cuesta pagar</span></li>
+          <li><span>Bloquéeles el acceso</span></li>
+          <li><span>Subaste sus pertenencias</span></li>
+          <li><span>Atraiga a la próxima víctima</span></li>
+        </ol>
+        <figcaption>
+          <button type="button" class="scene-control" hidden
+            data-begin="Iniciar mudanza" data-pause="Pausar" data-play="Reanudar">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M5 3h4v14H5zM12 3h4v14h-4z"/>
+              <path class="play" d="M5 2l12 8-12 8z"/>
+            </svg>
+            <span></span>
+          </button>
+          <span>
+            <span><strong>MANUAL DE EXTRA SPACE</strong> Ilustrado</span>
+            <span class="rent-source">Rentas de la <a href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">Demanda de NYC</a></span>
+          </span>
+        </figcaption>
+      </figure>
+      <script src="/scene.js" defer></script>
     </div>
+    <dialog aria-labelledby="videoTitle" id="report">
+      <div class="video-head">
+        <strong id="videoTitle">CBS New York · NYC demanda a empresa de almacenamiento por sus tarifas (en inglés)</strong>
+        <form method="dialog"><button aria-label="Cerrar video">×</button></form>
+      </div>
+      <div id="heroVideoHost"></div>
+      <a href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+    </dialog>
   </header>
 
-  <!-- ─── DEMANDAS ─── -->
-  <section id="lawsuits" class="section band-alt">
+  <div class="record">
     <div class="container">
-      <span class="section-label">En el Registro</span>
-      <h2>Demandas</h2>
-      <p class="section-intro">
-        En febrero de 2026, la Ciudad de Nueva York demandó a Extra Space
-        Storage. El caso se resolvió el {{date.settled}} por {{fact.settlementMillions}} millones
-        ({{fact.restitutionMillions}} millón en restitución más {{fact.penalties}} en sanciones), sin admisión de
-        responsabilidad. Agencias de gobierno y tribunales ya han tomado
-        acciones formales antes. Esto es lo que consta en el registro.
-      </p>
+      <a href="#calculator">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 25 12 15l6 6L30 7M20 7h10v10"/></svg>
+        <strong>{{fact.nycRentIncrease}}</strong>
+        <span>Aumento en un caso de NYC</span>
+      </a>
+      <a href="#complaints">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h20q3 0 3 3v14q0 3-3 3H14l-8 6v-6q-3 0-3-3V7q0-3 3-3ZM9 11h14M9 17h9"/></svg>
+        <strong>{{fact.bbbComplaints}}+</strong>
+        <span>Quejas ante el BBB en 3 años</span>
+      </a>
+      <a href="#lawsuits">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 15 2l10 10-9 9zM8 9l10 10M13 4l10 10M21 16l9 9-3 3-9-9M2 29h15M5 25h9"/></svg>
+        <strong>{{fact.settlementMillions}}M</strong>
+        <span>Acuerdo con NYC</span>
+      </a>
+      <a href="how-it-works.html#monopoly">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 28V10L16 3l14 7v18h-6V14H8v14ZM8 28h16M8 19h16M8 24h16"/></svg>
+        <strong>{{fact.stores}}</strong>
+        <span>Instalaciones de almacenaje</span>
+      </a>
+    </div>
+  </div>
 
-      <div class="claim-callout" role="note">
-        <span class="claim-callout-badge">Podrían deberle dinero</span>
-        <div class="claim-callout-body">
-          <h4>¿Alquiló con Extra Space en la Ciudad de Nueva York entre el {{date.claimStart}} y el {{date.claimEnd}}?</h4>
-          <p>El acuerdo creó un <strong>fondo de restitución de {{fact.restitutionMillions}} millón</strong> para clientes cuyas pertenencias se dañaron por plagas, moho o filtraciones, cuya renta subió dentro de los primeros seis meses o más de un {{fact.claimRateThreshold}}, o cuyas pertenencias se subastaron sin el aviso debido. Presentar un reclamo es gratis, pero el plazo cierra el <strong>{{date.claimDeadline}}</strong>, o antes si se agota el fondo.</p>
+  <section id="lawsuits" class="section">
+    <div class="container">
+      <div class="case-lead">
+        <div>
+          <span class="section-label">En el expediente</span>
+          <h2>Demandas y acuerdos</h2>
+          <p class="section-intro">En febrero de 2026, la Ciudad de Nueva York demandó a Extra Space Storage por presuntos precios engañosos, cargos y condiciones insalubres. El {{date.settled}}, la empresa acordó pagar <strong>{{fact.settlementMillions}} millones</strong> sin admitir responsabilidad.</p>
+          <a class="watch" id="heroVideoTrigger" href="https://www.youtube.com/watch?v=ZHKLErRY-Zo" data-yt-id="ZHKLErRY-Zo">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M13 10v12l10-6z" fill="currentColor"/></svg>
+            Ver video de CBS
+          </a>
+          <a class="source-link" href="{{cite.nycComplaint}}" target="_blank" rel="noopener">Leer la demanda (PDF en inglés) ↗</a>
+          <a class="source-link" href="how-it-works.html#response">La respuesta de Extra Space →</a>
         </div>
-        <a href="{{cite.nycSettlement}}" class="cta-btn cta-btn--green claim-callout-cta" target="_blank" rel="noopener">Vea si califica &rarr;</a>
+        <aside class="claim-callout">
+          <span class="recourse-label">Fondo de restitución de NYC</span>
+          <h3>¿Alquiló en la ciudad de Nueva York?</h3>
+          <p>Si alquiló con Extra Space entre el {{date.claimStart}} y el {{date.claimEnd}}, podría recibir parte del fondo de {{fact.restitutionMillions}} millón por daños, aumentos de renta o subastas indebidas. Se incluyen aumentos en los primeros seis meses o superiores al {{fact.claimRateThreshold}} durante el alquiler.</p>
+          <p>El plazo vence el <strong>{{date.claimDeadline}}</strong> o antes si se agota el fondo.</p>
+          <a href="{{cite.nycSettlement}}" class="cta-btn" target="_blank" rel="noopener">Ver requisitos en NYC.gov ↗</a>
+        </aside>
       </div>
 
-      <div class="case-featured case-card">
-        <div class="case-badge case-badge--lead">2026 &middot; Resuelta &middot; Acción gubernamental</div>
-        <h3>Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) v. Extra Space Storage</h3>
+      <details class="case-file">
+        <summary>
+          <span class="case-badge case-badge--lead"><b>Resuelta</b> 2026 &middot; Acción gubernamental</span>
+          <span>Departamento de Protección al Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP) v. Extra Space Storage</span>
+        </summary>
         <p class="case-court">Tribunal Supremo de Nueva York (Condado de Nueva York) &mdash; presentada por el DCWP de NYC</p>
         <div class="case-highlights">
-          <p class="case-highlight">Documenta aumentos de tarifa de hasta <strong>{{fact.nycRentIncrease}} en un solo mes</strong></p>
+          <p class="case-highlight">Describe un aumento de <strong>aproximadamente el {{fact.nycRentIncrease}} en el plazo de un año</strong> para una clienta de Harlem</p>
           <p class="case-highlight">Alega precios con gancho y cambio (bait-and-switch), cargos basura, unidades infestadas de plagas y prácticas predatorias</p>
           <p class="case-highlight">Resuelta por <strong>{{fact.settlementMillions}} millones</strong> el {{date.settled}} &mdash; {{fact.restitutionMillions}} millón en restitución más {{fact.penalties}} en sanciones (sin admisión de responsabilidad)</p>
         </div>
@@ -126,21 +123,24 @@
           <li>Desde el 25 de agosto de 2026, bajo la <strong>Ley Local 171 de 2025</strong>, toda instalación de autoalmacenamiento en NYC debe tener licencia del DCWP, una norma que el Concejo Municipal adoptó en respuesta a los precios con gancho y cambio en toda la industria</li>
         </ul>
         <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">Fuente: comunicado oficial de NYC.gov (en inglés) &rarr;</a>
-      </div>
+      </details>
 
-      <div class="case-card case-card--pending">
-        <div class="case-badge">2026 &middot; En curso &middot; Demanda colectiva propuesta</div>
-        <h3>Reyes v. Extra Space Storage, Inc.</h3>
+      <details class="case-file">
+        <summary>
+          <span class="case-badge"><b>En curso</b> 2026 &middot; Demanda colectiva propuesta</span>
+          <span>Reyes v. Extra Space Storage, Inc.</span>
+        </summary>
         <p class="case-court">Tribunal Federal de Distrito, Distrito Oeste de Nueva York (6:26-cv-06494)</p>
         <ul>
           <li>Alega que Extra Space <strong>subastó las pertenencias de miembros del servicio militar sin una orden judicial</strong>, como lo exige la Ley de Alivio Civil para Miembros del Servicio (SCRA), mientras estaban en servicio activo o dentro de los 90 días posteriores</li>
           <li>Alega que Extra Space <strong>se benefició de esas ventas</strong> y se apropió indebidamente de los bienes de los miembros del servicio, mientras promocionaba su almacenamiento directamente al personal militar cerca de las bases</li>
           <li>Busca el valor de las pertenencias perdidas, las ganancias de las ventas y una orden que obligue a Extra Space a obtener una orden judicial antes de vender la unidad de un miembro del servicio en activo</li>
-          <li>Extra Space busca llevar el caso a arbitraje individual; el tribunal aún no ha decidido</li>        </ul>
+          <li>Extra Space busca llevar el caso a arbitraje individual; el tribunal aún no ha decidido</li>
+        </ul>
         <p class="source-link">Fuente: PACER &mdash; demanda enmendada (ECF No. 20) y moción de desestimación de Extra Space (ECF No. 40), en inglés</p>
-      </div>
+      </details>
 
-      <details class="case-collapse" open>
+      <details class="case-collapse">
         <summary class="cases-subhead">Casos anteriores</summary>
 
         <div class="cases-grid cases-grid--archive">
@@ -199,8 +199,10 @@
         </div>
       </details>
 
-      <div class="bbb-note">
-        <h3>Más de {{fact.bbbComplaints}} Quejas ante el Better Business Bureau</h3>
+      <details class="case-entry" id="complaints">
+        <summary>
+          <span>Más de {{fact.bbbComplaints}} Quejas ante el Better Business Bureau</span>
+        </summary>
         <p>
           Además de las demandas, el Better Business Bureau ha registrado
           <strong>más de {{fact.bbbComplaints}} quejas</strong> contra Extra Space Storage tan
@@ -211,24 +213,60 @@
           empresa.
         </p>
         <a href="{{cite.bbbComplaints}}" class="source-link" target="_blank" rel="noopener">Ver el perfil de quejas en el Better Business Bureau (en inglés) &rarr;</a>
+      </details>
+
+      <div class="action-matrix case-links">
+        <a href="sources.html#sources">
+          <strong>Consultar todas las fuentes →</strong>
+          Documentos judiciales, transcripciones de llamadas con inversionistas e informes de la empresa.
+        </a>
+        <a href="how-it-works.html">
+          <strong>Vea cómo funciona →</strong>
+          ¿Cómo puede seguir tan baja la tarifa en línea mientras sube su renta?
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="calculator" id="calculator" aria-labelledby="calc-heading">
+    <div class="container">
+      <div>
+        <span class="section-label">Calculadora de renta</span>
+        <h2 id="calc-heading">¿Cuánto más está pagando?</h2>
+        <p>Según la <a href="{{cite.nycComplaint}}#page=17">demanda de NYC</a>, la renta mensual de una clienta de Harlem pasó de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en el plazo de un año. <span class="calc-prompt">Ingrese sus tarifas para ver la diferencia.</span></p>
+      </div>
+      <div class="comparison">
+        <div class="rates">
+          <label>Renta original
+            <input id="original" inputmode="decimal" value="{{fact.nycOriginalRent}}" maxlength="12" autocomplete="off">
+          </label>
+          <label>Renta actual
+            <input id="current" inputmode="decimal" value="{{fact.nycIncreasedRent}}" maxlength="12" autocomplete="off">
+          </label>
+        </div>
+        <output for="original current" aria-live="polite">
+          <span class="calc-error" hidden>Ingrese dos cantidades positivas en dólares, con hasta dos decimales.</span>
+          <span class="totals">
+            <span><b></b>Cambio</span>
+            <span><b></b>Al mes</span>
+            <span><b></b>En 12 meses</span>
+          </span>
+        </output>
+        <a href="#filing">Denunciar un aumento ↓</a>
       </div>
     </div>
   </section>
 
   <!-- ─── LO QUE NO LE DICEN ─── -->
-  <section id="hidden" class="section band-alt">
+  <section id="hidden" class="section fine-print">
     <div class="container">
-      <span class="section-label">A Plena Vista</span>
-      <h2>Lo Que la Mayoría No Sabe</h2>
-      <p class="section-intro">
-        Lo que más importa al rentar con Extra Space es justo lo que nunca
-        aparece en el anuncio. Esto es lo que suele salir a la luz cuando ya
-        firmó.
-      </p>
+      <span class="section-label">A plena vista</span>
+      <h2>Lo que el anuncio no dice</h2>
+      <p class="section-intro">Cuatro puntos del contrato que conviene revisar antes de guardar sus cosas.</p>
 
       <div class="reveal-grid">
-        <div class="reveal-card">
-          <h3>El Arbitraje Forzoso Lo Mantiene en Silencio</h3>
+        <details class="arbitration">
+          <summary>El arbitraje obligatorio es privado</summary>
           <p>
             Sus contratos de renta incluyen cláusulas de arbitraje obligatorio.
             Si usted intenta demandar, el caso se traslada a un procedimiento
@@ -237,39 +275,33 @@
             arbitraje por encima de la objeción del demandante. Así es como los
             patrones permanecen ocultos.
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Pueden Subastar Sus Pertenencias</h3>
+        <details class="auction">
+          <summary>Pueden subastar sus pertenencias</summary>
           <p>
             Según la demanda de NYC, cuando los clientes reclaman por los
             aumentos o se atrasan en pagos inflados, Extra Space ha amenazado
             con subastar su propiedad almacenada. Algunos clientes reportaron
             candados cambiados y pertenencias retiradas sin el debido aviso
             legal.
+            <a href="#faq-bid">¿Puede pujar por sus propias pertenencias? →</a>
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>El Seguro Que Venden Puede Cubrir Poco</h3>
+        <details class="insurance">
+          <summary>Extra Space ganó {{fact.insuranceNetMillions}} millones con el seguro de inquilinos en 2025</summary>
           <p>
-            Extra Space ofrece insistentemente su propio "plan de protección"
-            al firmar. Pero según la queja del Departamento de Protección al
-            Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP),
-            cuando los clientes
-            presentaron reclamos por propiedad dañada o destruida, los
-            remitieron a cláusulas de limitación de responsabilidad. Hubo
-            clientes que reportaron más de {{fact.nycDamage}} en daños por ratas y agua
-            y recuperaron poco o nada. Además es un negocio en sí mismo: según
-            las presentaciones de la empresa ante la SEC de 2025, el seguro de
-            inquilinos generó {{fact.insurancePremiumsMillions}} millones y retuvo {{fact.insuranceNetMillions}} millones como
-            ingreso neto, unos {{fact.insuranceMargin}} centavos de cada dólar de prima.
-            <a href="how-it-works.html#insurance">Cómo funciona el circuito del seguro &rarr;</a>
+            Una aseguradora externa emite la póliza, pero casi toda la prima
+            va a una empresa de Extra Space. Tras cubrir los reclamos y otros gastos operativos,
+            <a href="{{cite.reinsurance2025}}">Extra Space se quedó con <strong>unos {{fact.insuranceMargin}} centavos de cada dólar</strong>
+            que recibió por el reaseguro de inquilinos</a>, antes de gastos generales e impuestos.
+            <a href="how-it-works.html#insurance">Vea adónde va el dinero y qué cubre el plan →</a>
           </p>
-        </div>
+        </details>
 
-        <div class="reveal-card">
-          <h3>Los Plazos de Aviso Son Más Cortos de lo Que Cree</h3>
+        <details class="notice">
+          <summary>Pueden subir la renta con poco aviso</summary>
           <p>
             La demanda de NYC alega que Extra Space subió tarifas sin dar ni
             siquiera el aviso de 30 días que sus propios contratos establecen.
@@ -277,7 +309,7 @@
             tener días, no semanas, para decidir. Abra todo lo que le envíen
             el mismo día que llegue.
           </p>
-        </div>
+        </details>
       </div>
 
       <p class="section-source">
@@ -289,248 +321,292 @@
   </section>
 
   <!-- ─── PREGUNTAS ─── -->
-  <section id="faq" class="section">
+  <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="container">
-      <h2>Preguntas y Respuestas</h2>
+      <header class="faq-header">
+        <div>
+          <span class="section-label">Preguntas frecuentes</span>
+          <h2 id="faq-title">¿Qué hago ahora?</h2>
+        </div>
+        <a href="#action" class="source-link">Presentar una queja ↓</a>
+      </header>
 
-      <div class="faq-list">
-        <span class="recourse-label faq-group-label">Si Ya Está Atrapado</span>
+      <nav class="faq-topics" aria-label="Preguntas por tema">
+        <a href="#faq-rates">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 10 12l4 4 7-10M14 6h7v7"/></svg>
+          Aumentos de renta
+        </a>
+        <a href="#faq-auctions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          Acceso y subastas
+        </a>
+        <a href="#faq-claims">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+          Daños y reclamos
+        </a>
+        <a href="#faq-renting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-6 10 6v12H2zM6 21V10h12v11M6 14h12M6 18h12"/></svg>
+          Antes de rentar
+        </a>
+      </nav>
 
-        <details class="faq-item" open>
-          <summary class="faq-q">Mi tarifa acaba de subir. ¿Qué puedo hacer ahora mismo?</summary>
-          <div class="faq-a">
-            <p>
-              Primero documente todo: guarde la tarifa original, el aviso de
-              aumento y las fechas. Luego presente tres quejas gratuitas, en
-              este orden: el
-              <a href="{{cite.attorneyGeneral}}" target="_blank" rel="noopener">Fiscal General de su estado</a>,
-              la <a href="{{cite.reportFraud}}" target="_blank" rel="noopener">Comisión Federal de Comercio (FTC)</a>
-              y el <a href="{{cite.bbb}}" target="_blank" rel="noopener">Better Business Bureau</a>.
-              <a href="#action">Tomar Acción</a> le guía por las tres. Saque
-              las cuentas de mudarse: aun con la molestia, suele ser más
-              barato que pagar meses la tarifa inflada.
-            </p>
+      <div class="faq-answers">
+        <section class="faq-topic" id="faq-rates">
+          <h3>Aumentos de renta</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-increase" open>
+              <summary class="faq-q">Me subieron la renta. ¿Por dónde empiezo?</summary>
+              <div class="faq-a">
+                <p><strong>Guarde el aviso y la última factura.</strong> Anote cuándo le llegó el aviso y a partir de qué fecha le cobrarán la nueva tarifa. Si llegó por correo, guarde el sobre o tome fotos de ambos lados de la postal.</p>
+                <p>Pídale al gerente que le mantenga la tarifa anterior y le confirme su decisión por escrito. Si cree que el cobro sigue siendo incorrecto, <a href="#filing">prepare una queja para su estado</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-notice">
+              <summary class="faq-q">¿Y si nunca recibí el aviso?</summary>
+              <div class="faq-a">
+                <p>Pida una copia del aviso. Pregunte cuándo lo enviaron y a qué dirección postal o de correo electrónico. Compare esos datos con lo que dice su contrato sobre los avisos. Guarde la primera factura con el aumento y los mensajes que intercambió con la sucursal.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-online">
+              <summary class="faq-q">¿Puedo pagar la tarifa más baja que vi en línea por la bodega que ya rento?</summary>
+              <div class="faq-a">
+                <p><strong>No. La tarifa inicial que se anuncia en línea es solo para clientes nuevos.</strong></p>
+                <p>Guarde una captura de pantalla donde se vean la fecha, la sucursal, el tamaño de la bodega y el precio. Puede usarla para pedirle al gerente que revise el aumento de su renta. <a href="how-it-works.html#algorithm">¿Por qué es más baja la tarifa en línea?</a></p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-amount">
+              <summary class="faq-q">¿Cuánto podría subir mi renta?</summary>
+              <div class="faq-a">
+                <p>Según <a href="{{cite.nycComplaint}}#page=17">la demanda de la ciudad de Nueva York (PDF en inglés, pág. 17)</a>, la renta mensual de una clienta de Harlem pasó de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}} en un año, un aumento de aproximadamente el {{fact.nycRentIncrease}}. Su caso puede ser distinto. <a href="#calculator">Compare sus dos facturas</a> para ver cuánto sumaría la diferencia en un año.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-moving">
+              <summary class="faq-q">¿Me saldría más barato mudarme?</summary>
+              <div class="faq-a">
+                <p>Si gasta $300 entre el camión, la ayuda y los cargos iniciales, y ahorra $50 al mes, tardará seis meses en recuperar el gasto. ¿Seguirá necesitando la bodega para entonces? Pregunte cuánto durará la nueva tarifa y <a href="how-it-works.html#moving-costs">haga el cálculo con sus cifras</a>.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Pida que revisen su tarifa</h4>
+            <p>Vi que subió la renta de mi bodega. ¿Pueden mantener mi tarifa actual? Si tiene que cambiar, por favor indíquenme por escrito cuál es la tarifa más baja que me pueden ofrecer, a partir de qué fecha y por cuánto tiempo.</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">¿Cuánto puede subir realmente mi renta?</summary>
-          <div class="faq-a">
-            <p>
-              Mucho, y rápido. El Departamento de Protección al Consumidor y al
-              Trabajador de la Ciudad de Nueva York (DCWP) documentó la renta
-              de un cliente que saltó {{fact.nycRentIncrease}} en un solo mes, de {{fact.nycOriginalRent}} a {{fact.nycIncreasedRent}}.
-              Las quejas de clientes describen tarifas que se duplican o
-              triplican en un año. Nadie puede predecir su aumento exacto.
-            </p>
+        <section class="faq-topic" id="faq-auctions">
+          <h3>Acceso y subastas</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-sale-notice" open>
+              <summary class="faq-q">Recibí un aviso de subasta. ¿Qué puedo hacer hoy?</summary>
+              <div class="faq-a">
+                <p><strong>Llame a la sucursal de inmediato.</strong> Confirme la fecha de la subasta, el día y la hora límite para pagar y qué debe hacer para detener la venta. Pida que le confirmen cualquier cambio por escrito.</p>
+                <p>Tenga el aviso a mano y <a href="{{cite.legalAid}}">busque ayuda legal en su zona</a>. No espere la respuesta a una queja ni dé por hecho que presentarla detendrá la subasta.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-bid">
+              <summary class="faq-q">¿Puedo pujar por el contenido de mi propia bodega?</summary>
+              <div class="faq-a">
+                <p><strong>A veces sí.</strong> Primero, <a href="#faq-sale-notice">pregunte cómo detener la venta</a>. Si no puede pagar toda la deuda a tiempo, ganar la subasta podría permitirle recuperar sus cosas pagando menos de entrada. Otra persona podría ofrecer más.</p>
+                <p><a href="{{cite.auctionProcess}}">Extra Space dice que las reglas varían</a>. Pídale al gerente que le confirme por escrito si puede pujar por el contenido de la bodega que renta y recoger sus cosas si gana. Antes de fijar su límite, revise en <a href="#faq-listing">el anuncio</a> las comisiones, los impuestos, el depósito de limpieza y los plazos para pagar y vaciar la bodega.</p>
+                <p><strong>Puede quedar un saldo pendiente.</strong> Si debe $600 y le acreditan $200 por la venta, todavía debe $400. <a href="{{cite.auctionProceeds}}">Extra Space dice que pasa las deudas pendientes a cobranza</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-listing">
+              <summary class="faq-q">¿Dónde encuentro mi subasta en línea?</summary>
+              <div class="faq-a">
+                <p>Revise el aviso. Pídale al gerente el enlace y el número de la subasta, o la dirección si es presencial. En 2019 <a href="{{cite.auctionPartner}}">Extra Space eligió a StorageTreasures para sus subastas en línea</a>. Confirme dónde se hará la suya.</p>
+                <p>En <a href="{{cite.storageTreasures}}">StorageTreasures</a>, busque por nombre de la sucursal o código postal. Verifique la dirección y el número de la subasta. Guarde el anuncio y las condiciones adicionales de venta (“Additional Terms of Sale”). <a href="{{cite.auctionSearch}}">Si no inicia sesión, verá los horarios de Arizona</a>. Confirme la hora de cierre y la zona horaria con la sucursal.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-bid-refused">
+              <summary class="faq-q">¿Qué hago si gano y la sucursal se niega a venderme mis cosas?</summary>
+              <div class="faq-a">
+                <p>Si la subasta es por StorageTreasures, muéstrele al gerente la <a href="{{cite.auctionFacilities}}">pregunta 31 de la guía para sucursales</a>. Indica que la sucursal debe cancelar esa subasta si se niega a venderle el contenido al inquilino que ganó. Guarde el aviso de que ganó y constancia de la negativa. <a href="{{cite.auctionSupport}}">Comuníquese de inmediato con StorageTreasures</a> y dé el número de la subasta.</p>
+                <p>Según la <a href="{{cite.auctionBuyers}}">pregunta 33 de la guía para compradores</a>, si deja pasar el plazo para pagar o vaciar la bodega, la sucursal puede venderle el contenido a otro postor. Guarde pruebas de que se presentó a tiempo para pagar y vaciarla. La cancelación no salda la deuda.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-timing">
+              <summary class="faq-q">¿Cuánto tiempo tengo antes de que subasten mis cosas?</summary>
+              <div class="faq-a">
+                <p><a href="{{cite.auctionTiming}}">Los plazos dependen de la ley estatal</a>. Revise las fechas de cada aviso y confirme que la sucursal tenga su dirección postal y su correo electrónico actuales. Si falta una fecha o hay dudas, hable con el gerente y <a href="{{cite.legalAid}}">busque ayuda legal en su zona</a> de inmediato.</p>
+                <p>El tipo de venta también varía. En Texas, la sección 59.045 exige una venta pública y permite las pujas en línea. Nueva York permite ventas públicas o privadas. <a href="sources.html#auctions">Compare las reglas de las subastas y las leyes estatales</a>.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-locked-out">
+              <summary class="faq-q">Mi código dejó de funcionar. ¿Me bloquearon el acceso?</summary>
+              <div class="faq-a">
+                <p>Llame a la sucursal para averiguarlo. <a href="{{cite.latePayments}}">Extra Space dice que puede restringir el acceso</a> si hay un pago atrasado. Pida un desglose del saldo y pregunte qué debe hacer para volver a entrar. Si ya pagó, envíe una copia del recibo.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-sold">
+              <summary class="faq-q">¿Y si ya vendieron mis pertenencias?</summary>
+              <div class="faq-a">
+                <p><strong>Pregunte enseguida por sus fotos familiares y documentos personales.</strong> <a href="{{cite.auctionProcess}}">Extra Space dice que los compradores suelen entregar los objetos personales a la sucursal</a>. Deje sus datos de contacto para que le avisen si recuperan algo.</p>
+                <p>Pida copias de los avisos, el comprobante de la venta y un desglose de cómo se aplicó el dinero que recibieron. Haga una lista de lo que tenía en la bodega y reúna fotos, recibos y comprobantes de pago. Lleve esos documentos a <a href="{{cite.lawHelp}}">una organización de asistencia legal de su estado</a>.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Antes de la subasta</h4>
+            <p>¿Cuánto debo pagar, cómo y hasta cuándo para detener la venta de mis cosas? Por favor confirmen la fecha, la hora y la zona horaria de la subasta. Envíenme el enlace o la dirección y las reglas para participar. ¿Puedo pujar por el contenido de la bodega que rento y recoger mis cosas si gano?</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">¿De verdad pueden subastar mis pertenencias?</summary>
-          <div class="faq-a">
-            <p>
-              Según la demanda de NYC, a clientes que se atrasaron en pagos
-              inflados los amenazaron con subastar su propiedad almacenada, y
-              algunos reportaron candados cambiados y unidades vaciadas. Los
-              gravámenes de almacenamiento se rigen por la ley estatal, así que
-              consulte las reglas de gravamen de autoalmacenamiento de su
-              estado y responda por escrito de inmediato a cualquier aviso.
-            </p>
+        <section class="faq-topic" id="faq-claims">
+          <h3>Daños y reclamos</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-damage" open>
+              <summary class="faq-q">Mis cosas sufrieron daños. ¿Qué debo guardar?</summary>
+              <div class="faq-a">
+                <p><strong>Tome fotos de la bodega y de los artículos dañados</strong> si puede hacerlo sin correr riesgos. Anote cuándo descubrió los daños. Haga una lista de los artículos y guarde los recibos o presupuestos de reparación.</p>
+                <p>Informe a la sucursal por escrito. Comuníquese cuanto antes con su aseguradora o con el proveedor del plan para preguntar por los plazos y qué debe conservar para la inspección.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-denied">
+              <summary class="faq-q">El seguro rechazó mi reclamo o me pagó de menos. ¿Qué hago?</summary>
+              <div class="faq-a">
+                <p><strong>Pida la decisión por escrito.</strong> Pregúntele al ajustador qué cláusula aplicó, cómo calculó el pago, qué pruebas revisó y qué plazo tiene usted para impugnar la decisión.</p>
+                <p>Por ejemplo, el <a href="{{cite.protectionPlan}}">Customer Protection Plan</a> exige que se haya forzado la entrada para cubrir un robo. Si cortaron el candado, envíe fotos del candado, el informe del incidente y el reporte policial si lo tiene. Guarde copias y solicite una revisión.</p>
+                <p>Si la aseguradora no resuelve el problema, <a href="{{cite.insuranceComplaint}}">comuníquese con el departamento de seguros de su estado</a>. Incluya la póliza, la carta con la decisión y un registro de las comunicaciones con sus fechas.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-complaint">
+              <summary class="faq-q">¿Dónde puedo presentar una queja?</summary>
+              <div class="faq-a">
+                <p>Empiece por la <a href="#filing">oficina de protección al consumidor del estado donde renta</a>. Incluya la dirección de la sucursal, los hechos en orden cronológico, copias de sus documentos y la solución que busca. La <a href="#action">guía para presentar quejas</a> también tiene enlaces a la FTC y al Better Business Bureau.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-settlement">
+              <summary class="faq-q">¿Podría recibir dinero del acuerdo de Nueva York?</summary>
+              <div class="faq-a">
+                <p>Si rentó una bodega de Extra Space en la ciudad de Nueva York entre el {{date.claimStart}} y el {{date.claimEnd}}, podría calificar por ciertos aumentos de renta, daños o subastas. La solicitud de compensación es un trámite aparte de la queja.</p>
+                <p><a href="{{cite.nycSettlement}}">Consulte los requisitos y descargue el formulario en español en NYC.gov</a>. El plazo vence el {{date.claimDeadline}} o cuando se agoten los fondos, lo que ocurra primero.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-court">
+              <summary class="faq-q">¿Puedo demandar a Extra Space?</summary>
+              <div class="faq-a">
+                <p>Revise la sección de su contrato sobre la resolución de disputas. Una cláusula de arbitraje podría exigir que presente su reclamo ante un árbitro privado. Busque si hay una excepción para el tribunal de reclamos menores. <a href="{{cite.lawHelp}}">Un servicio de asistencia legal de su zona</a> puede orientarle sobre sus opciones.</p>
+              </div>
+            </details>
           </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Informe de los daños</h4>
+            <p>Encontré daños en mis pertenencias en la bodega. Por favor confirmen que recibieron este aviso, envíenme una copia del informe del incidente e indíquenme dónde presentar fotos y recibos.</p>
+          </aside>
+        </section>
 
-        <details class="faq-item">
-          <summary class="faq-q">¿Por qué no puedo simplemente demandarlos?</summary>
-          <div class="faq-a">
-            <p>
-              A veces se puede, pero es una batalla cuesta arriba. La mayoría
-              de los contratos incluyen una cláusula de arbitraje obligatorio
-              que mantiene las disputas fuera de los tribunales públicos y
-              bloquea las demandas colectivas, que es lo que terminó con el
-              caso <em>Ionescu</em>. Incluso en un tribunal, un juez puede
-              negarse a certificar una demanda colectiva si considera que la
-              situación de cada cliente es "demasiado individual" para
-              agruparse, como en <em>Curtis</em>. Aun así, algunas demandas
-              prosperan: el caso <em>Gomes</em> terminó en un
-              <strong>acuerdo de {{fact.gomesMillions}} millones</strong> por pertenencias
-              subastadas indebidamente. Para la mayoría, presentar quejas ante
-              los reguladores es más rápido y barato, y una pila de quejas en
-              el registro es difícil de ignorar.
-            </p>
+        <section class="faq-topic" id="faq-renting">
+          <h3>Antes de rentar</h3>
+          <div class="faq-list">
+            <details class="faq-item" id="faq-price" open>
+              <summary class="faq-q">¿Me van a mantener el precio que vi en línea?</summary>
+              <div class="faq-a">
+                <p><strong>Pregunte cuándo podrían subirle la renta por primera vez.</strong> <a href="{{cite.rateGuarantee}}">Extra Space dice que la tarifa inicial puede cambiar</a>. Pida por escrito cuánto tiempo le garantizan el precio y guarde el anuncio junto con su contrato.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-lease">
+              <summary class="faq-q">¿Qué debo revisar antes de firmar?</summary>
+              <div class="faq-a">
+                <p>Pida un modelo del contrato y dos cifras por escrito. ¿Cuánto debe pagar hoy y cuánto le costará un mes normal con seguro y cargos incluidos? Revise cómo le avisarán de los aumentos, cómo se resuelven las disputas y con cuánta anticipación debe avisar para dejar la bodega.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-insurance">
+              <summary class="faq-q">¿Tengo que comprarle el seguro a Extra Space?</summary>
+              <div class="faq-a">
+                <p><a href="{{cite.storageInsurance}}">Extra Space exige cobertura</a>, pero puede que acepte su seguro de inquilino o de propietario. Consulte con su aseguradora qué cubre fuera de casa, los deducibles, los límites y las exclusiones por agua, moho o roedores. Pregunte en la sucursal qué comprobante aceptan.</p>
+                <p>Uno de los <a href="{{cite.insuranceRates}}">planes anunciados</a> cuesta {{fact.insuranceMonthly}} al mes, o {{fact.insuranceAnnual}} al año, y cubre hasta {{fact.insuranceLimit}} sin deducible. Los precios varían según el estado. Pregunte cuánto le costaría cubrir los mismos artículos con su póliza actual.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-insurance-profit">
+              <summary class="faq-q">¿Por qué es tan rentable para Extra Space el seguro de las bodegas?</summary>
+              <div class="faq-a">
+                <p>En 2025, <strong>Extra Space se quedó con unos {{fact.insuranceMargin}} centavos de cada dólar que recibió por el reaseguro de inquilinos.</strong> Los otros {{fact.insuranceExpenseShare}} centavos cubrieron los reclamos y otros gastos operativos.</p>
+                <p>Extra Space es dueña de la compañía que asume el riesgo y recibe casi toda la prima mensual. Al cierre del año, el programa tenía unos {{fact.insurancePoliciesMillions}} millones de pólizas. Cada póliza limita lo que paga la aseguradora por reclamo.</p>
+                <p><a href="{{cite.reinsurance2025}}">Extra Space reportó {{fact.insurancePremiumsMillions}} millones en ingresos por reaseguro</a> y {{fact.insuranceExpensesMillions}} millones en gastos. Le quedaron <strong>{{fact.insuranceNetMillions}} millones de ganancia operativa</strong> antes de gastos generales e impuestos.</p>
+                <p>El informe no indica cuánto recibieron los inquilinos por sus reclamos. <a href="how-it-works.html#insurance">Vea qué pasó con dos clientas</a>. Una recibió el pago máximo y a la otra le rechazaron el reclamo a pesar de que, según ella, le habían cortado el candado.</p>
+              </div>
+            </details>
+
+            <details class="faq-item" id="faq-compare">
+              <summary class="faq-q">¿Cómo comparo dos bodegas de la zona?</summary>
+              <div class="faq-a">
+                <p>Pida cotizaciones con todos los cargos para bodegas del mismo tamaño y tipo, en el mismo piso. Pregunte quién administra cada sucursal y fija la renta. <a href="how-it-works.html#platform">Distintos dueños pueden contratar al mismo administrador</a>. Compare por cuánto tiempo le garantizan el precio en cada lugar.</p>
+              </div>
+            </details>
           </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">¿Vale la pena su seguro o "plan de protección"?</summary>
-          <div class="faq-a">
-            <p>
-              Tenga cuidado. La queja del Departamento de Protección al
-              Consumidor y al Trabajador de la Ciudad de Nueva York (DCWP)
-              describe a clientes que
-              presentaron reclamos por propiedad dañada o destruida y fueron
-              remitidos a cláusulas de limitación de responsabilidad, incluidos
-              reportes de más de {{fact.nycDamage}} en daños por ratas y agua con poca o
-              ninguna recuperación. El plan también es muy rentable para
-              ellos: según las presentaciones de la empresa ante la SEC de
-              2025, el seguro de inquilinos generó {{fact.insurancePremiumsMillions}} millones y retuvo
-              {{fact.insuranceNetMillions}} millones como ingreso neto, un margen de
-              aproximadamente {{fact.insuranceMargin}}%. Verifique si su póliza de inquilino o de
-              propietario ya cubre las pertenencias almacenadas antes de pagar
-              por la de ellos.
-            </p>
-          </div>
-        </details>
-
-        <span class="recourse-label faq-group-label">Si Apenas Está Cotizando</span>
-
-        <details class="faq-item">
-          <summary class="faq-q">Encontré una tarifa muy baja en internet. ¿Es una trampa?</summary>
-          <div class="faq-a">
-            <p>
-              La tarifa suele ser real, pero temporal. El precio anunciado "sin
-              contrato a largo plazo" puede subir en cualquier momento, y tanto
-              las quejas como la demanda de NYC describen aumentos que
-              comenzaron a los pocos meses de la mudanza. Tome la tarifa
-              introductoria como un punto de partida, no como el precio que
-              seguirá pagando.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">Antes de rentar, ¿qué debo revisar?</summary>
-          <div class="faq-a">
-            <p>
-              Pregunte directamente si la instalación es propiedad de Extra
-              Space o está administrada por ellos, ya que las ubicaciones
-              "competidoras" cercanas pueden ser la misma empresa: también
-              opera las marcas Life Storage y Storage Express, y fija los
-              precios de tiendas "independientes" que administra. Lea las
-              cláusulas de aumento de tarifa y de arbitraje del contrato, y
-              pida un compromiso por escrito sobre la estabilidad de la
-              tarifa. Si no lo ponen por escrito, tome eso como su respuesta.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary class="faq-q">¿Las demás empresas de almacenamiento son mejores?</summary>
-          <div class="faq-a">
-            <p>
-              Varios operadores grandes usan tácticas similares de precios
-              dinámicos y tarifas promocionales. Este sitio se enfoca en Extra
-              Space porque es el operador más grande y el que enfrenta más
-              acciones legales. Donde sea que rente, pregunte quién es el dueño
-              de la instalación, pregunte quién la administra y fija las
-              tarifas, y obtenga los términos por escrito.
-            </p>
-          </div>
-        </details>
+          <aside class="faq-note">
+            <h4>Pida una cotización</h4>
+            <p>Antes de reservar una bodega, ¿me pueden enviar el total que debo pagar al entrar, el costo mensual con seguro y cargos incluidos y la primera fecha en que podrían subirme la renta? Por favor incluyan una copia del contrato.</p>
+          </aside>
+        </section>
       </div>
     </div>
+    <script src="/faq.js" defer></script>
   </section>
 
   <!-- ─── TOMAR ACCIÓN: LAS TRES QUEJAS ─── -->
   <section id="action" class="section band-alt">
     <div class="container">
-      <span class="section-label">Tomar Acción</span>
-      <h2>Presente Tres Quejas. Es Gratis.</h2>
-      <p class="section-intro">
-        El caso de NYC no empezó con abogados. Empezó con {{fact.nycComplaints}} quejas de
-        consumidores ante una agencia de la ciudad. Los reguladores
-        actúan según el volumen, presentar quejas no cuesta nada, y
-        ningún otro uso de su tiempo les genera más presión. Hágalas en este
-        orden.
-      </p>
+      <span class="section-label">Tome medidas</span>
+      <h2>Dónde presentar una queja</h2>
+      <p class="section-intro">La Ciudad de Nueva York citó {{fact.nycComplaints}} quejas de consumidores en su demanda. Encuentre dónde presentar su queja, prepárela y reporte su experiencia gratis.</p>
 
-      <div class="prep-note">
-        <h3>Tenga esto a la mano antes de empezar</h3>
-        <ul>
-          <li>La tarifa anunciada original (una captura de pantalla o el anuncio mismo)</li>
-          <li>Cada aviso de aumento de tarifa, con fechas</li>
-          <li>Su contrato, en especial las cláusulas de aumento de tarifa y de arbitraje</li>
-          <li>Fotos del estado de la unidad y de cualquier daño</li>
-          <li>¿Lo amenazan con una subasta? Consulte también la Ley de Instalaciones de Autoalmacenamiento de su estado. Vender antes de tiempo o con avisos defectuosos es, por lo general, una violación de la ley estatal</li>
-        </ul>
-      </div>
+      {{filingGuide}}
 
       <div class="complaint-grid">
-        <div class="complaint-card complaint-card--featured case-card">
-          <span class="recourse-label">Paso 1 &middot; Mayor Impacto</span>
-          <h3>El Fiscal General de Su Estado</h3>
-          <p>
-            Es la autoridad de protección al consumidor de su estado. La
-            mayoría de las fiscalías reenvían su queja a la empresa y exigen
-            una respuesta por escrito, y suficientes quejas detonan
-            investigaciones. Así fue exactamente como empezó el caso de Nueva
-            York.
-          </p>
-          <a href="{{cite.attorneyGeneral}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Encuentre a Su Fiscal General &rarr;</a>
-        </div>
-
         <div class="complaint-card case-card">
-          <span class="recourse-label">Paso 2 &middot; Registro Federal</span>
+          <span class="recourse-label">Paso 2 &middot; Registro federal</span>
           <h3>Comisión Federal de Comercio (FTC)</h3>
           <p>
-            Cada reporte queda en una base de datos federal que reguladores,
-            fiscales estatales y periodistas analizan en busca de patrones.
-            Cinco minutos, sin necesidad de crear una cuenta, y su caso queda
-            permanentemente en el registro nacional.
+            Sume su experiencia al registro federal. Las autoridades usan
+            reportes como el suyo para detectar patrones en distintas empresas y estados.
           </p>
-          <a href="{{cite.reportFraud}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Reporte en ReporteFraude.ftc.gov &rarr;</a>
+          <a href="{{cite.reportFraud}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Reporte ante la FTC &rarr;</a>
         </div>
 
         <div class="complaint-card case-card">
-          <span class="recourse-label">Paso 3 &middot; Presión Pública</span>
+          <span class="recourse-label">Paso 3 &middot; Presión pública</span>
           <h3>Better Business Bureau</h3>
           <p>
-            Público y en el registro, y se espera que la empresa responda por
-            escrito. Su queja se suma a las más de {{fact.bbbComplaints}} ya presentadas contra
-            Extra Space en los últimos tres años.
+            Pida a Extra Space una respuesta por escrito. En los últimos tres años,
+            los clientes han presentado más de {{fact.bbbComplaints}} quejas contra la empresa ante el BBB.
           </p>
-          <a href="{{cite.bbbComplaints}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Presente ante el BBB &rarr;</a>
+          <a href="{{cite.bbbComplaints}}" class="cta-btn cta-btn--green" target="_blank" rel="noopener">Presente su queja al BBB &rarr;</a>
         </div>
-      </div>
-
-      <div class="bbb-note">
-        <h3>Funcionó en Nueva York.</h3>
-        <p>
-          El Departamento de Protección al Consumidor y al Trabajador de la
-          Ciudad de Nueva York (DCWP) citó {{fact.nycComplaints}} quejas de consumidores en
-          su demanda contra Extra Space. El caso se resolvió en {{date.settled.month}} por {{fact.settlementMillions}} millones. Las quejas funcionan como
-          los votos: ninguna decide el resultado por sí sola, pero solo cuentan
-          si se emiten, y el volumen lo es todo. Si usted está en NYC,
-          presente también su queja directamente ante el
-          <a href="{{cite.nycFileComplaint}}" target="_blank" rel="noopener">DCWP</a>,
-          y revise si califica para el fondo de restitución en
-          <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener">página de reclamos del acuerdo del DCWP</a>
-          (fecha límite {{date.claimDeadline.short}}, o antes si se agota el fondo). Viva
-          donde viva, su queja acerca a su propio estado a actuar, y cuando
-          varios estados se mueven, los reguladores federales toman nota.
-        </p>
-        <p>
-          Cada queja también reconstruye el registro público que el arbitraje
-          forzoso está diseñado para borrar. Sus contratos mantienen las
-          disputas selladas en procedimientos privados. Las quejas quedan
-          públicas.
-        </p>
       </div>
 
       <div class="story-cta">
         <div class="story-cta-text">
-          <h3>¿Tiene Su Propia Historia con Extra Space?</h3>
-          <p>Si le pasó a usted, es evidencia.</p>
+          <h3>¿Qué le pasó a usted?</h3>
+          <p>Solo publicamos con su permiso. Puede mantener el anonimato.</p>
         </div>
         <div class="story-cta-actions">
-          <a href="#escalate" class="cta-btn cta-btn--green">¿Quiere Ir Más Lejos? &darr;</a>
-          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Comparta Su Historia &rarr;</a>
+          <a href="stories.html" class="cta-btn cta-btn--outline">Leer historias →</a>
+          <a href="mailto:stories@extraspacescam.com" class="cta-btn">Comparta su historia ↗</a>
         </div>
       </div>
 
       <details class="escalate-collapse" id="escalate">
         <summary>
-          <span class="escalate-title">¿Tiene un Caso Real? Dos Formas de Escalar</span>
+          <span class="escalate-intro">¿Quiere ir más allá?</span> <strong class="escalate-title">¿Tiene un Caso Real? Dos Formas de Escalar</strong>
           <span class="escalate-sub">Si le mintieron, le cobraron de más o violaron el contrato y usted puede probarlo, el arbitraje y el tribunal de reclamos menores ponen dinero real en juego.</span>
         </summary>
 
@@ -578,48 +654,41 @@
   </section>
 
   <!-- ─── SECCIÓN 6: PROTÉJASE ─── -->
-  <section id="protect" class="section band-green">
+  <section id="protect" class="section">
     <div class="container">
       <span class="section-label">Defiéndase</span>
       <h2>Cómo Protegerse</h2>
-      <p class="section-intro">
-        El modelo solo funciona con quienes no lo ven venir. Ya sea que esté
-        apenas cotizando o ya esté atrapado, así se le gana.
-      </p>
 
       <div class="protect-grid">
-        <div class="protect-card">
-          <span class="recourse-label">Si Está por Rentar</span>
-          <h3>No Caiga en la Trampa</h3>
+        <div class="protect-card shopping">
+          <h3>Antes de rentar</h3>
           <ul>
-            <li>Lea primero <a href="how-it-works.html#model">El Manual del Gancho y Cambio</a>, para que la tarifa gancho se vea como la jugada de apertura que es</li>
-            <li>Pregunte explícitamente: "¿Esta instalación es propiedad de Extra Space Storage o está administrada por ellos?" Todavía existen instalaciones independientes</li>
-            <li>Pida un compromiso por escrito sobre la estabilidad de la tarifa. Si no se lo dan, retírese</li>
-            <li>Lea las cláusulas de arbitraje y de aumento de tarifa del contrato antes de firmar</li>
-            <li>Presupueste el precio real: las quejas describen una y otra vez tarifas que se duplican en un año</li>
+            <li>Calcule <a href="how-it-works.html#moving-costs">cuánto le costaría cambiar de bodega</a> si sube la renta</li>
+            <li>Pregunte quién es el dueño de la bodega y si Extra Space la administra</li>
+            <li>Pida por escrito cuánto tiempo le garantizan la misma tarifa</li>
+            <li>Lea las cláusulas de arbitraje y de aumento de tarifa antes de firmar</li>
+            <li>Revise su presupuesto. ¿Podría pagar la renta si se duplicara?</li>
           </ul>
         </div>
 
-        <div class="protect-card">
-          <span class="recourse-label">Si Ya Está Atrapado</span>
-          <h3>Que Les Cueste</h3>
+        <div class="protect-card renting">
+          <h3>¿Ya renta una bodega?</h3>
           <ul>
-            <li>Presente las tres quejas gratuitas: Fiscal General del estado, FTC y luego BBB. <a href="#action">Tomar Acción</a> le guía por cada una</li>
-            <li>Documente cada aumento con fechas y capturas de pantalla. Su expediente es su palanca</li>
-            <li>Saque las cuentas de mudarse. Aun con la molestia, suele ser más barato que pagar meses la tarifa inflada</li>
-            <li>¿Tiene una pérdida demostrable? El <a href="#escalate">arbitraje y los reclamos menores</a> ponen dinero real en juego</li>
+            <li>Guarde cada aviso de aumento con fechas y capturas de pantalla</li>
+            <li><a href="#action">Presente tres quejas gratuitas</a> ante la oficina de protección al consumidor de su estado, la FTC y el BBB</li>
+            <li>Compare el costo de mudarse con <a href="#calculator">lo que pagaría de más en un año</a></li>
+            <li>Si puede demostrar una pérdida, infórmese sobre <a href="#escalate">el arbitraje y los reclamos menores</a></li>
           </ul>
         </div>
 
-        <div class="protect-card">
-          <span class="recourse-label">Si Quiere Ayudar</span>
-          <h3>Haga el Patrón Imposible de Ignorar</h3>
+        <div class="protect-card helping">
+          <h3>Ayude a otros clientes</h3>
           <ul>
-            <li>Comparta este sitio con cualquiera que esté cotizando almacenamiento</li>
-            <li>Deje reseñas honestas y detalladas en Google, Yelp y el Better Business Bureau, y <a href="mailto:stories@extraspacescam.com">comparta su historia con nosotros</a></li>
-            <li>Contacte a su noticiero local. Los reporteros de consumo cubren estas historias</li>
-            <li>Publique en redes sociales con <strong>#ExtraSpaceScam</strong> para que otros encuentren esta información</li>
-            <li>Apoye leyes que exijan transparencia de precios en el autoalmacenamiento</li>
+            <li>Comparta este sitio con quien esté buscando una bodega</li>
+            <li>Deje reseñas detalladas en Google, Yelp o el BBB y <a href="mailto:stories@extraspacescam.com">comparta su historia con nosotros</a></li>
+            <li>Contacte a un reportero de temas de consumo de su noticiero local</li>
+            <li>Cuente su experiencia en redes con <strong>#ExtraSpaceScam</strong></li>
+            <li>Apoye leyes que exijan precios transparentes en el sector</li>
           </ul>
         </div>
       </div>
@@ -628,64 +697,55 @@
 
   <section id="deep-dive" class="section page-return band-alt">
     <div class="container">
-      <span class="section-label">A Fondo</span>
-      <h2>Cómo Funciona el Modelo de Negocio</h2>
-      <p class="section-intro">"Estafa" es una palabra fuerte, así que mostramos la evidencia. Cómo Funciona es un desglose completo del modelo de negocio detrás de las bodegas, en seis capítulos.</p>
-
-      <details class="escalate-collapse chapter-collapse">
-        <summary>
-          <span class="escalate-title">Explore los Seis Capítulos</span>
-          <span class="escalate-sub">Un mapa capítulo por capítulo: el manual, el negocio de seguros, el algoritmo, la plataforma detrás del letrero, la estrategia de consolidación y la defensa de la propia empresa.</span>
-        </summary>
-
-      <div class="action-matrix chapter-matrix">
-        <a href="how-it-works.html#model" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 01</span>
-          <h3>El Manual del Gancho y Cambio</h3>
-          <p>La tarifa anunciada mete sus pertenencias por la puerta. Los aumentos que siguen son el modelo de negocio.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
-
-        <a href="how-it-works.html#insurance" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 02</span>
-          <h3>El Seguro También Es de Ellos</h3>
-          <p>La prima del "plan de protección" regresa a Extra Space: {{fact.insurancePremiumsMillions}}M cobrados en 2025, {{fact.insuranceNetMillions}}M retenidos.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
-
-        <a href="how-it-works.html#algorithm" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 03</span>
-          <h3>El Algoritmo de Precios</h3>
-          <p>El software de precios dinámicos que decide cuánto vale su resistencia a mudarse.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
-
-        <a href="how-it-works.html#platform" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 04</span>
-          <h3>La Plataforma Detrás del Letrero</h3>
-          <p>{{fact.managedStores}} tiendas "independientes", un solo algoritmo nocturno de precios.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
-
-        <a href="how-it-works.html#monopoly" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 05</span>
-          <h3>Comprar la Competencia, Controlar el Precio</h3>
-          <p>Por qué el "competidor" de la otra cuadra suele ser la misma empresa, sea dueña del edificio o solo quien fija sus precios.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
-
-        <a href="how-it-works.html#response" class="action-cell case-card">
-          <span class="recourse-label">Capítulo 06</span>
-          <h3>Lo Que Extra Space Ha Dicho</h3>
-          <p>La versión de la empresa, en citas directas, y por qué no se sostiene frente al registro.</p>
-          <span class="action-cell-link">Leer el capítulo &rarr;</span>
-        </a>
+      <div class="moving-feature">
+        <div>
+          <span class="section-label">Cómo funciona</span>
+          <h2>¿Cuánto le costaría volver a mudarse?</h2>
+          <p class="section-intro">Ve una oferta mejor en otra bodega. Pero ya devolvió el camión, su amigo trabaja este fin de semana y la cómoda sigue pesando lo mismo. ¿Le conviene cambiarse?</p>
+          <div class="page-return-actions">
+            <a href="how-it-works.html" class="cta-btn cta-btn--green">Empezar por la mudanza →</a>
+            <p class="cta-note">¿Tiene su propia historia? <a href="mailto:stories@extraspacescam.com">Compártala con nosotros</a></p>
+          </div>
+        </div>
+        <img src="/img/moving-truck-600.webp" srcset="/img/moving-truck-600.webp 600w, /img/moving-truck-1100.webp 1100w"
+          sizes="(max-width: 760px) min(80vw, 360px), min(36vw, 500px)"
+          width="1100" height="880" loading="lazy" alt="">
       </div>
+
+      <details>
+        <summary>Explorar por tema</summary>
+        <div class="action-matrix topic-grid">
+          <a href="how-it-works.html#model" class="action-cell case-card">
+            <span class="recourse-label">Tarifas iniciales</span>
+            <h3>¿Por qué sube la renta cuando mis cosas ya están dentro?</h3>
+            <p>El camión, los recargos y otro sábado de mudanza. Haga cuentas para saber cuándo recuperaría el gasto.</p>
+          </a>
+          <a href="how-it-works.html#insurance" class="action-cell case-card">
+            <span class="recourse-label">Seguro</span>
+            <h3>¿A dónde va el dinero que pago por el seguro?</h3>
+            <p>Por qué el negocio de seguros de Extra Space fue tan rentable en 2025 y qué puede limitar el pago que usted reciba.</p>
+          </a>
+          <a href="how-it-works.html#algorithm" class="action-cell case-card">
+            <span class="recourse-label">Aumentos de renta</span>
+            <h3>¿Por qué pago más de lo que anuncian en línea?</h3>
+            <p>La tarifa inicial en línea es para clientes nuevos. Vea cómo explica Extra Space a sus inversionistas los aumentos a quienes ya rentan.</p>
+          </a>
+          <a href="how-it-works.html#platform" class="action-cell case-card">
+            <span class="recourse-label">Administración</span>
+            <h3>¿Quién administra realmente mi bodega?</h3>
+            <p>El dueño puede ser una empresa local y quien fija la renta, Extra Space.</p>
+          </a>
+          <a href="how-it-works.html#monopoly" class="action-cell case-card">
+            <span class="recourse-label">Otras opciones</span>
+            <h3>¿Estoy comparando precios de empresas distintas?</h3>
+            <p>Tres bodegas en el mapa pueden tener el mismo administrador.</p>
+          </a>
+          <a href="how-it-works.html#response" class="action-cell case-card">
+            <span class="recourse-label">Demanda de Nueva York</span>
+            <h3>¿Cómo respondió Extra Space a las acusaciones de la ciudad?</h3>
+            <p>Vea qué alegaciones rechazó la empresa y qué cambió con el acuerdo de Nueva York.</p>
+          </a>
+        </div>
       </details>
-
-      <div class="page-return-actions">
-        <a href="how-it-works.html" class="cta-btn cta-btn--green">Lea el Desglose Completo &rarr;</a>
-        <p class="cta-note">¿Tiene su propia historia? <a href="mailto:stories@extraspacescam.com">Compártala con nosotros</a></p>
-      </div>
     </div>
   </section>

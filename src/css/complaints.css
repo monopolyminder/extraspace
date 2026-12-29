@@ -1,0 +1,133 @@
+/* State filing guide */
+.filing-guide {
+  padding: clamp(18px, 3vw, 40px);
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+.filing-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
+.filing-labels .recourse-label { margin-bottom: 0; }
+.impact-label {
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.filing-guide h3 { margin-bottom: 26px; }
+.filing-guide fieldset { border: 0; min-inline-size: 0; }
+.filing-guide legend, #filing-search > div > label, #draft-tool label {
+  display: block;
+  font-weight: 700;
+}
+.filing-guide legend { padding: 0; }
+.filing-guide legend span, .filing-hint, .office small {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.filing-hint { margin-top: 14px; }
+.filing-guide :is(input:not([type=checkbox]), textarea, select) {
+  display: block;
+  font: 400 16px/1.5 'DM Sans', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--text-muted);
+  border-radius: 4px;
+}
+.filing-guide textarea { resize: vertical; }
+.filing-guide ::placeholder { color: var(--text-muted); opacity: 1; }
+
+#filing-search {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  align-items: start;
+  gap: 18px 5%;
+  margin-bottom: 26px;
+}
+#filing-search fieldset { grid-column: 2; grid-row: 1 / 3; }
+#filing-search .cta-btn { width: 100%; }
+.issue-list, .draft-fields, .office-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.issue-list { margin-top: 6px; }
+.issue-list label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 1.35;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  min-height: 46px;
+  cursor: pointer;
+}
+.issue-list label:hover, .issue-list label:has(:checked) { border-color: var(--accent); background: var(--surface); }
+.issue-list input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
+#auction-help, #nyc-option {
+  background: var(--surface);
+  padding: 18px 20px;
+  margin-block: 20px;
+  border-left: 4px solid var(--accent);
+}
+#auction-help { border-color: var(--signal); }
+#auction-help strong { display: block; font-size: 1.15em; }
+#filing-match { border-top: 2px solid; padding-block: 24px; }
+#nyc-option h4 { font-size: 20px; }
+.office h4 { margin-bottom: 10px; }
+.office p { max-width: 76ch; margin-block: 8px 16px; }
+.office small { display: block; margin-top: 14px; font-size: 14px; }
+.office-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-weight: 700; }
+#filing-match .office-links a:first-child {
+  background: var(--lime);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 5px;
+}
+#filing-match .office-links a:first-child:hover { background: var(--text); color: var(--paper); }
+.office-list { gap: 24px 4%; }
+.office-list .office { padding-top: 18px; border-top: 1px solid var(--rule); }
+.office-list h4 { font-size: 21px; }
+#filing-result .prep-note { margin-bottom: 20px; }
+#draft-tool { border-bottom: 0; }
+#draft-form, #draft-review { margin-block: 24px; max-width: 90ch; }
+#draft-form { display: grid; gap: 22px; justify-items: start; }
+#draft-form > :not(button) { width: 100%; }
+#draft-form fieldset { border-bottom: 1px dashed var(--rule); padding-bottom: 22px; }
+#draft-form legend { font-size: 19px; margin-bottom: 10px; }
+#draft-form fieldset > label { margin-top: 16px; }
+#draft-form .issue-list label { font-weight: 500; }
+#requests p { color: var(--text-muted); }
+.draft-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); align-items: end; }
+.use-rates, .clear-draft, .draft-actions button { font-weight: 600; text-decoration: underline; text-underline-offset: .21em; }
+.use-rates { margin-bottom: 16px; color: var(--accent); }
+#draft-review { padding-top: 20px; border-top: 1px solid var(--rule); }
+#draft-review p { margin-block: 12px; }
+.draft-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; margin-bottom: 16px; }
+.draft-actions button { color: var(--accent); padding-block: 10px; }
+.draft-actions span { color: var(--text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+#draft-changed { font-weight: 700; }
+#copy-draft { margin-inline-end: 20px; }
+#draft-review a { display: inline-block; margin-block: 12px; }
+#copy-status { display: block; color: var(--accent); font-weight: 600; }
+
+@media (max-width: 920px) {
+  #filing-search { grid-template-columns: 1fr; }
+  #filing-search fieldset { grid-area: auto; }
+}
+@media (max-width: 680px) {
+  .issue-list, .draft-fields, .office-list { grid-template-columns: 1fr; }
+  .filing-guide .cta-btn { width: 100%; }
+  #copy-draft { margin-inline-end: 0; }
+  .filing-guide legend span { display: block; }
+  .filing-guide .prep-note { padding: 16px; }
+  .office-links { gap: 14px; }
+}

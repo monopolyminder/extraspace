@@ -1,173 +1,316 @@
   <!-- include nav -->
 
-  <header class="page-head page-head--green">
-    <div class="container">
-      <span class="section-label">On the Record</span>
-      <h1>Sources &amp; Standards</h1>
+  <header class="hero sources">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="section-label">Check my work</span>
+        <h1><span>Sources &amp;</span> <mark>standards</mark></h1>
+        <p>My rent increase notice left me wondering how Extra Space set my rate. I read what the company told investors and what renters told New York City.</p>
+      </div>
+      <a class="source-excerpt" href="{{cite.nycComplaint}}#page=17" target="_blank" rel="noopener">
+        <span>“Extra Space raised her rate from <strong>{{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}}</strong>”
+          <b>NYC complaint · p. 17, ¶ 57 (PDF) ↗</b>
+        </span>
+      </a>
     </div>
   </header>
 
-  <!-- ─── EDITORIAL STANDARDS ─── -->
-  <section id="standards" class="section">
+  <nav class="page-links" aria-label="On this page">
     <div class="container">
-      <h2>Editorial Standards</h2>
+      <a href="#sources">Browse sources</a>
+      <a href="#standards">Editorial standards</a>
+      <a href="#corrections">Corrections &amp; reuse</a>
+    </div>
+  </nav>
 
-      <div class="two-col">
-        <div class="case-card">
-          <h3>What We Cite</h3>
-          <ul>
-            <li>Court filings, dockets, and settlement records</li>
-            <li>Government agency press releases and complaint portals</li>
-            <li>The company's own public statements, SEC filings, and investor materials</li>
-            <li>Peer-reviewed or academic publications describing company practices</li>
-            <li>Consumer complaint databases with public profiles</li>
-            <li>News reporting from established outlets and trade press</li>
-          </ul>
+  <section id="sources" class="section container">
+    <div class="source-index">
+      <h2 id="source-heading">Find a source</h2>
+      <nav aria-labelledby="source-heading">
+        <div class="source-search" hidden>
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+            <input type="search" aria-label="Search sources" placeholder="Try “rent” or “SEC”" autocomplete="off">
+          </label>
+          <div class="search-feedback">
+            <span role="status"></span>
+            <button type="button" hidden>Clear search</button>
+          </div>
         </div>
-
-        <div class="case-card">
-          <h3>Our Standards</h3>
-          <ul>
-            <li>Major factual claims link to a source. First-person testimony is clearly labeled.</li>
-            <li>Allegations are labeled. Where a case settled, we say so, including when the company admitted nothing</li>
-            <li>Words like "trap" and "scam" are our opinion of what the record shows</li>
-          </ul>
+        <div class="source-topics">
+          <a href="#nyc">NYC lawsuit</a>
+          <a href="#rates">Rent increases</a>
+          <a href="#cases">Cases &amp; complaints</a>
+          <a href="#auctions">Storage auctions</a>
+          <a href="#insurance">Insurance</a>
+          <a href="#management">Store management</a>
+          <a href="#acquisitions">Acquisitions</a>
+          <a href="#pricing">Pricing laws</a>
         </div>
+      </nav>
+    </div>
+
+    <div class="source-list">
+      <section id="nyc">
+        <h3>New York City’s lawsuit</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.nycComplaint}}" target="_blank" rel="noopener">NYC DCWP v. Extra Space Storage (PDF)</a>
+            <p>New York Supreme Court · Complaint dated February 9, 2026. Paragraph 57 describes a Harlem renter’s monthly bill going from {{fact.nycOriginalRent}} to {{fact.nycIncreasedRent}} within a year.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycPress}}" target="_blank" rel="noopener">What the city alleged</a>
+            <p>NYC Department of Consumer and Worker Protection (DCWP) · The agency’s account of bait-and-switch pricing, junk fees and pest infestations.</p>
+          </li>
+          <li>
+            <a href="{{cite.ksl}}" target="_blank" rel="noopener">Extra Space’s response to the lawsuit</a>
+            <p>KSL · Extra Space disputed the allegations. It said the locations behind the {{fact.nycComplaints}} complaints had served over {{fact.nycCustomers}} customers.</p>
+          </li>
+          <li>
+            <a href="{{cite.modernStorage}}" target="_blank" rel="noopener">What the CEO said about online discounts</a>
+            <p>Modern Storage Media · Coverage of the lawsuit and Joe Margolis’s comments on telling renters that the price can change.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycSettlementNews}}" target="_blank" rel="noopener">The {{fact.settlementMillions}} million settlement</a>
+            <p>NYC Mayor’s Office · The city’s {{date.settled.month}} announcement explains the restitution fund, penalties and changes to business practices.</p>
+          </li>
+          <li>
+            <a href="{{cite.nycSettlement}}" target="_blank" rel="noopener">Who can file a claim and how</a>
+            <p>NYC DCWP · Eligibility, deadline and claim forms in English, Spanish and Chinese.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="rates">
+        <h3>Rent increases</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.onlineMoveIn}}" target="_blank" rel="noopener">Online move-in offers for new customers</a>
+            <p>Extra Space · The Lorton, Virginia, facility FAQ lists web-only deals among the move-in offers for new customers.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ12025}}" target="_blank" rel="noopener">How Extra Space tracks move-outs after a rent increase</a>
+            <p>Insider Monkey · Q1 2025 earnings call. Search the transcript for “ECRI” (Existing Customer Rate Increase) to find how Extra Space tracks move-outs each month.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ22025}}" target="_blank" rel="noopener">How renters respond to higher rates</a>
+            <p>The Motley Fool · Q2 2025 earnings call. Executives discuss whether existing customers have grown more reluctant to accept rent increases.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ12026}}" target="_blank" rel="noopener">How Extra Space prices {{fact.unitsMillions}} million units each night</a>
+            <p>The Motley Fool · Q1 2026 earnings call. CEO Joe Margolis explains how algorithms set prices by building and unit type.</p>
+          </li>
+          <li>
+            <a href="{{cite.pricingPaper}}" target="_blank" rel="noopener">Revenue Management at Extra Space Storage LLC</a>
+            <p>Chen &amp; Sondhi · <em>International Journal of Revenue Management</em>, 2009. The authors describe how the company adjusted discounts based on store performance.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="cases">
+        <h3>Other cases &amp; complaints</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.bbbComplaints}}" target="_blank" rel="noopener">Customer complaints and company replies</a>
+            <p>Better Business Bureau · The BBB profile lists more than {{fact.bbbComplaints}} complaints over three years. Each describes one customer’s experience.</p>
+          </li>
+          <li>
+            <a href="{{cite.reyes}}" target="_blank" rel="noopener">Reyes v. Extra Space Storage, Inc.</a>
+            <p>Justia · W.D.N.Y. 6:26-cv-06494. The proposed class action concerns auctions of servicemembers’ belongings under the Servicemembers Civil Relief Act. See the amended complaint (ECF 20) and motion to dismiss (ECF 40) on PACER.</p>
+          </li>
+          <li>
+            <a href="{{cite.gomes}}" target="_blank" rel="noopener">Gomes v. Extra Space Storage Inc.</a>
+            <p>Inside Self-Storage · Reporting on the {{fact.gomesMillions}} million class settlement over an alleged early auction.</p>
+          </li>
+          <li>
+            <a href="{{cite.ionescu}}" target="_blank" rel="noopener">Ionescu v. Extra Space Storage Inc.</a>
+            <p>CourtListener · Northern District of California docket for a pricing dispute sent to arbitration.</p>
+          </li>
+          <li>
+            <a href="{{cite.curtis}}" target="_blank" rel="noopener">Curtis v. Extra Space Storage</a>
+            <p>Top Class Actions · Why the court denied class certification in a dispute over auction notices.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="auctions">
+        <h3>Storage auctions &amp; bidder rules</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.auctionProcess}}" target="_blank" rel="noopener">Can renters bid on their own belongings?</a>
+            <p>Extra Space · The company describes notice, bidding, pickup and the return of personal items. It says local law and facility rules can affect who may bid.</p>
+          </li>
+          <li>
+            <a href="{{cite.auctionPartner}}" target="_blank" rel="noopener">How Extra Space chose StorageTreasures</a>
+            <p>OpenTech Alliance · The 2019 announcement names its platform as Extra Space’s exclusive online auction partner. Extra Space said it would keep some in-person sales.</p>
+          </li>
+          <li>
+            <a href="{{cite.auctionSearch}}" target="_blank" rel="noopener">Find a listing and check the time zone</a>
+            <p>StorageTreasures · How to search by facility or ZIP code. The site shows Arizona time to visitors who haven’t signed in.</p>
+          </li>
+          <li>
+            <a href="{{cite.auctionBuyers}}" target="_blank" rel="noopener">What happens if the renter wins?</a>
+            <p>StorageTreasures · Buyer FAQ 33 covers tenant bids, backup bidders and the outstanding balance. The guide also explains registration, fees and cleaning deposits.</p>
+          </li>
+          <li>
+            <a href="{{cite.auctionFacilities}}" target="_blank" rel="noopener">When the facility refuses to sell to the renter</a>
+            <p>StorageTreasures · Facility FAQ 31 tells managers to cancel that auction if they refuse to sell to the winning renter.</p>
+          </li>
+          <li>
+            <a href="{{cite.auctionProceeds}}" target="_blank" rel="noopener">Where the auction money goes</a>
+            <p>Extra Space · How sale proceeds reduce the balance, when the company sends a refund and when it sends the account to collections.</p>
+          </li>
+          <li>
+            <a href="{{cite.txStorageLien}}" target="_blank" rel="noopener">Texas Property Code §§ 59.008 and 59.045</a>
+            <p>Texas Legislature · Section 59.008 covers paying the lien and reasonable expenses before the sale to recover belongings. Section 59.045 requires a public sale and allows online auctions.</p>
+          </li>
+          <li>
+            <a href="{{cite.nyStorageLien}}" target="_blank" rel="noopener">New York Lien Law § 182</a>
+            <p>New York State Senate · Subsection 7 allows public or private sales. The notice must give the sale time and place and explain the 10-day window from service of the notice to challenge the lien or amount in court.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="insurance">
+        <h3>Tenant insurance &amp; claims</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.reinsurance2025}}" target="_blank" rel="noopener">How much does Extra Space earn on tenant insurance?</a>
+            <p>SEC · Extra Space’s 2025 Form 10-K explains who takes the risk, how policy limits cap each claim and which expenses count toward the {{fact.insuranceNetMillions}} million in net operating income.</p>
+          </li>
+          <li>
+            <a href="{{cite.earningsQ22026}}" target="_blank" rel="noopener">Why insurance income beat the company’s forecast</a>
+            <p>MarketBeat · In the second-quarter 2026 earnings call, CFO Jeff Norman said a larger share of renters bought coverage and claims volume was lower than expected.</p>
+          </li>
+          <li>
+            <a href="{{cite.storageInsurance}}" target="_blank" rel="noopener">Can I use my own insurance?</a>
+            <p>Extra Space · Insurance requirements and when a homeowners or renters policy may qualify.</p>
+          </li>
+          <li>
+            <a href="{{cite.insuranceRates}}" target="_blank" rel="noopener">Monthly prices and coverage limits</a>
+            <p>Extra Space · The advertised {{fact.insuranceMonthly}} monthly plan covers up to {{fact.insuranceLimit}} with no deductible. Prices and options vary by state.</p>
+          </li>
+          <li>
+            <a href="{{cite.protectionPlan}}" target="_blank" rel="noopener">Customer Protection Plan · Coverage and claims</a>
+            <p>Plan FAQ · Identifies the insurer and claims administrator and explains the rules for burglary, rodent damage and excluded property.</p>
+          </li>
+          <li>
+            <a href="{{cite.jones}}" target="_blank" rel="noopener">Jones v. Extra Space Storage · New York, 2026</a>
+            <p>Justia · A renter received the full {{fact.jonesPayout}} policy limit after rodent damage. The court separately considered whether the facility was negligent.</p>
+          </li>
+          <li>
+            <a href="{{cite.milwaukeeClaim}}" target="_blank" rel="noopener">A disputed burglary claim in Milwaukee</a>
+            <p>WTMJ · The station reviewed a denial letter citing lack of evidence of forced entry and records of a separate claim paid after the renter supplied photos and receipts.</p>
+          </li>
+          <li>
+            <a href="{{cite.insuranceComplaint}}" target="_blank" rel="noopener">How to file an insurance complaint</a>
+            <p>National Association of Insurance Commissioners · What to document and how to contact your state insurance department.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="management">
+        <h3>Who runs the stores?</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.filingQ32026}}" target="_blank" rel="noopener">Owned and managed stores · Q3 2026 Form 10-Q</a>
+            <p>SEC · The breakdown of {{fact.stores}} locations as of {{date.storeReport}}, including {{fact.managedStores}} managed for other owners.</p>
+          </li>
+          <li>
+            <a href="{{cite.annualReport2025}}" target="_blank" rel="noopener">2025 annual report and Form 10-K (PDF)</a>
+            <p>SEC · Month-to-month leases, management fees, bridge loans and the income Extra Space earns from tenant reinsurance.</p>
+          </li>
+          <li>
+            <a href="{{cite.managementPlus}}" target="_blank" rel="noopener">Why ManagementPlus</a>
+            <p>Extra Space · What the company offers to do for owners who hire it to run their stores.</p>
+          </li>
+          <li>
+            <a href="{{cite.managementBenefits}}" target="_blank" rel="noopener">Who sets prices at a store owned by someone else?</a>
+            <p>Extra Space · A vice president describes the pricing models the company uses across owned and managed locations.</p>
+          </li>
+          <li>
+            <a href="{{cite.kirkInterview}}" target="_blank" rel="noopener">What the Extra Space sign tells you</a>
+            <p>Inside Self-Storage · Former CEO Spencer Kirk explains how the company branded stores it managed for others.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="acquisitions">
+        <h3>Acquisitions &amp; mergers</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.storageUSA}}" target="_blank" rel="noopener">Storage USA · 2005</a>
+            <p>SEC filing · Extra Space and a partner agreed to buy a chain operating 458 properties.</p>
+          </li>
+          <li>
+            <a href="{{cite.smartStop}}" target="_blank" rel="noopener">SmartStop · 2015</a>
+            <p>SEC filing · The purchase added 122 owned stores and 43 managed stores.</p>
+          </li>
+          <li>
+            <a href="{{cite.lifeStorage}}" target="_blank" rel="noopener">Life Storage · 2023</a>
+            <p>Extra Space · The merger announcement names the brands that came under one company.</p>
+          </li>
+          <li>
+            <a href="{{cite.companyHistory}}" target="_blank" rel="noopener">What Extra Space paid for Life Storage</a>
+            <p>Extra Space · The 2023 annual report puts the purchase price at about {{fact.lifeStorageBillions}} billion, including debt.</p>
+          </li>
+          <li>
+            <a href="{{cite.results2025}}" target="_blank" rel="noopener">2025 year-end results</a>
+            <p>Extra Space · The company reported buying {{fact.acquisitions2025}} stores for {{fact.acquisitionCost2025Millions}} million.</p>
+          </li>
+          <li>
+            <a href="{{cite.resultsQ32026}}" target="_blank" rel="noopener">Third-quarter 2026 results</a>
+            <p>Extra Space · Purchases through September included {{fact.acquisitions2026}} stores and a partner’s stake in a joint venture.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="pricing">
+        <h3>Pricing laws &amp; enforcement</h3>
+        <ul role="list">
+          <li>
+            <a href="{{cite.nyPricingLaw}}" target="_blank" rel="noopener">New York General Business Law § 349-a</a>
+            <p>New York State Senate · The November 2025 disclosure rule for personalized prices set by an algorithm using a consumer’s personal data.</p>
+          </li>
+          <li>
+            <a href="{{cite.realPage}}" target="_blank" rel="noopener">U.S. and plaintiff states v. RealPage, Inc.</a>
+            <p>U.S. Department of Justice · Background on shared pricing software in apartment rentals. Extra Space was not a defendant in this case.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+  <script src="/sources.js" defer></script>
+
+  <section id="standards" class="section band-alt">
+    <div class="container">
+      <header>
+        <span class="section-label">Editorial standards</span>
+        <h2>How I use these sources</h2>
+        <a class="source-link" href="about.html#questions">Who runs and funds this site →</a>
+      </header>
+      <div>
+        <h3>What a document can tell you</h3>
+        <p>I link major factual claims to the records behind them. For example, an <a href="{{cite.earningsQ12026}}">earnings call</a> explains how Extra Space sets prices each night. It leaves open how the company calculated your particular increase.</p>
+        <h3>What happened in court</h3>
+        <p>I label allegations and report how cases end. New York City accused Extra Space of bait-and-switch pricing. The company <a href="how-it-works.html#response">disputed the claims</a> and settled without admitting liability.</p>
+        <h3>Whose voice you’re hearing</h3>
+        <p>I identify <a href="stories.html">renters’ accounts</a> as personal experiences. You can also read <a href="about.html#story">my own story</a>. When I use words like “trap” or “scam,” I’m giving you my opinion.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─── PRIMARY SOURCES ─── -->
-  <section id="sources" class="section band-alt">
-    <div class="container">
-      <h2>Sources</h2>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Government &amp; Court Records</h3>
-        <ul>
-          <li>
-            <a href="{{cite.nycPress}}" class="source-link" target="_blank" rel="noopener">NYC Department of Consumer and Worker Protection (DCWP) press release — lawsuit over bait-and-switch pricing, vermin-infested units, and junk fees (Feb. 2026) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.nycComplaint}}" class="source-link" target="_blank" rel="noopener">Verified complaint in <em>NYC DCWP v. Extra Space Storage</em> (PDF, filed Feb. 9, 2026, N.Y. Sup. Ct.) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.gomes}}" class="source-link" target="_blank" rel="noopener"><em>Gomes v. Extra Space Storage Inc.</em> — {{fact.gomesMillions}}M class-action settlement (Inside Self-Storage) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.ionescu}}" class="source-link" target="_blank" rel="noopener"><em>Ionescu v. Extra Space Storage Inc.</em> — CourtListener docket (N.D. Cal.) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.curtis}}" class="source-link" target="_blank" rel="noopener"><em>Curtis v. Extra Space Storage</em> — class certification denied (Top Class Actions) &rarr;</a>
-          </li>
-          <li>
-            <span class="source-link"><em>Reyes v. Extra Space Storage, Inc.</em> — pending Servicemembers Civil Relief Act class action (W.D.N.Y., 6:26-cv-06494): amended complaint (ECF No. 20) and Extra Space's motion to dismiss (ECF No. 40), via PACER</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Company Records &amp; Academic Work</h3>
-        <ul>
-          <li>
-            <a href="{{cite.pricingPaper}}" class="source-link" target="_blank" rel="noopener">Chen &amp; Sondhi, "Revenue Management at Extra Space Storage LLC," <em>International Journal of Revenue Management</em> (2009) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.storageUSA}}" class="source-link" target="_blank" rel="noopener">Storage USA acquisition — SEC filing (2005) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.smartStop}}" class="source-link" target="_blank" rel="noopener">SmartStop acquisition close — SEC filing (2015) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.lifeStorage}}" class="source-link" target="_blank" rel="noopener">Life Storage merger close — Extra Space press release (2023) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.results2025}}" class="source-link" target="_blank" rel="noopener">2025 year-end results — Extra Space press release (2026) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.annualReport2025}}" class="source-link" target="_blank" rel="noopener">2025 annual report &amp; Form 10-K — SEC (third-party management, bridge loans, tenant-reinsurance structure &amp; segment results, month-to-month leases) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.filingQ32026}}" class="source-link" target="_blank" rel="noopener">Q3 2026 Form 10-Q — SEC (store ownership breakdown &amp; third-party managed store count as of Sept. 30, 2026) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.managementPlus}}" class="source-link" target="_blank" rel="noopener">"Why ManagementPlus" — Extra Space third-party management recruitment page &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.managementBenefits}}" class="source-link" target="_blank" rel="noopener">Third-party management benefits — Extra Space (VP on shared pricing models) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ12026}}" class="source-link" target="_blank" rel="noopener">Q1 2026 earnings call transcript — The Motley Fool (nightly pricing of {{fact.unitsMillions}}M units) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ12025}}" class="source-link" target="_blank" rel="noopener">Q1 2025 earnings call transcript — Insider Monkey (ECRI program &amp; monthly move-out tracking) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.earningsQ22025}}" class="source-link" target="_blank" rel="noopener">Q2 2025 earnings call transcript — The Motley Fool (ECRI acceptance by existing customers) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.kirkInterview}}" class="source-link" target="_blank" rel="noopener">Inside Self-Storage interview with then-CEO Spencer Kirk (managed-store branding) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>Regulatory Context</h3>
-        <ul>
-          <li>
-            <a href="{{cite.realPage}}" class="source-link" target="_blank" rel="noopener">DOJ, <em>U.S. v. RealPage</em> — consent decree and final judgment (entered May 2026; cited as context, not a case against Extra Space) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.nyPricingLaw}}" class="source-link" target="_blank" rel="noopener">N.Y. General Business Law &sect; 349-a — algorithmic pricing disclosure requirement (effective Nov. 2025) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted" style="margin-bottom: 20px;">
-        <h3>News Reporting</h3>
-        <ul>
-          <li>
-            <a href="{{cite.ksl}}" class="source-link" target="_blank" rel="noopener">KSL.com — NYC lawsuit coverage, including company statements (2026) &rarr;</a>
-          </li>
-          <li>
-            <a href="{{cite.modernStorage}}" class="source-link" target="_blank" rel="noopener">Modern Storage Media — NYC lawsuit and company response (2026) &rarr;</a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="case-card case-card--muted">
-        <h3>Consumer Complaints</h3>
-        <ul>
-          <li>
-            <a href="{{cite.bbbComplaints}}" class="source-link" target="_blank" rel="noopener">Better Business Bureau complaint profile — {{fact.bbbComplaints}}+ complaints in the last three years &rarr;</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── LICENSE ─── -->
-  <section id="license" class="section band-alt">
-    <div class="container">
-      <span class="section-label">Sharing</span>
-      <h2>Reuse</h2>
-      <p class="section-intro" style="margin-bottom: 0;">
-        Original writing on this site is licensed under
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution-NonCommercial 4.0</a>:
-        share and adapt freely with credit, including for news and advocacy; commercial reuse (such as repackaging this content for sale) is not permitted.
-      </p>
-    </div>
-  </section>
-
-  <!-- ─── CORRECTIONS ─── -->
-  <section id="corrections" class="section">
-    <div class="container">
+  <div class="section container source-notes">
+    <section id="corrections">
       <span class="section-label">Corrections</span>
-      <h2>Found an Error?</h2>
-      <p class="section-intro" style="margin-bottom: 0;">
-        Send corrections to
-        <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>.
-        We'll review them promptly.
-      </p>
-    </div>
-  </section>
+      <h2>Did I get something wrong?</h2>
+      <p>Send me the page link, the passage you’re questioning and any document that helps explain the error. I’ll review it promptly.</p>
+      <a class="cta-btn" href="mailto:editor@extraspacescam.com">editor@extraspacescam.com ↗</a>
+    </section>
+    <section id="license">
+      <span class="section-label">Reuse</span>
+      <h2>Sharing this work</h2>
+      <p>You can share and adapt the original writing on this site for noncommercial purposes. Credit ExtraSpaceScam.com, link to the license and say what you changed.</p>
+      <a class="source-link" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution-NonCommercial 4.0 ↗</a>
+    </section>
+  </div>

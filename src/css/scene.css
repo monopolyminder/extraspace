@@ -1,0 +1,98 @@
+.hero-art { position: relative; width: 103%; margin-left: 1%; }
+.scene { position: relative; isolation: isolate; }
+.scene img { width: 100%; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+:is([data-theme=dark], :root:has(#themeDark:checked)) .scene {
+  filter: drop-shadow(0 0 1px #fffd) drop-shadow(0 0 6px #fff5);
+}
+/* The labels share a line above the segments. The scene description
+   supplies the same story to screen readers without repeated announcements. */
+.scene-journey {
+  display: none;
+  position: relative;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: clamp(4px, .47vw, 8px);
+  margin: 12px 2% 0 1%;
+  padding-top: 1.8em;
+  list-style: none;
+  font-size: clamp(14px, 1.16vw, 17px);
+  line-height: 1.25;
+}
+.scene.staged + .scene-journey { display: grid; }
+.scene-journey li {
+  margin: 0;
+  height: 4px;
+  background: var(--rule);
+}
+.scene-journey span {
+  visibility: hidden;
+  position: absolute;
+  inset: 0 0 auto;
+  font-weight: 700;
+}
+.hero-art figcaption {
+  position: absolute;
+  inset: calc(100% + 6px) 2% auto 1%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 11px/1.35 var(--mono);
+  text-align: right;
+  letter-spacing: .025em;
+  color: var(--text-muted);
+}
+.hero-art figcaption > span { margin-left: auto; text-wrap: balance; }
+.hero-art figcaption strong { font-weight: 700; color: var(--text); }
+.hero-art .rent-source { display: block; }
+.hero-art a { color: var(--text); text-transform: uppercase; }
+.hero-art a:hover { color: var(--accent); }
+.scene-control {
+  display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.scene-control:hover { color: var(--accent); }
+.scene-control svg { width: 17px; }
+.scene-control path { display: none; }
+.scene-control[data-state=pause] .pause,
+.scene-control[data-state=begin] .play,
+.scene-control[data-state=play] .play { display: block; }
+
+/* Keep the later lettering out of the first paint while the script loads. */
+.js .scene:not(.staged) .increase { visibility: hidden; }
+.js .scene:not(.staged) .monthly { opacity: 1; visibility: visible; }
+.scene .offer-price { --advertised-price: scaleY(1.25); }
+.js .scene:not(.staged) .offer-price { transform: var(--advertised-price); }
+.scene.staged .roller { opacity: 1; }
+
+/* Let clicks pass through the paper grain and marker strokes to the printed strip. */
+.scene :is(.price, .sorting) { pointer-events: none; }
+.scene .rent-today[role=button] { pointer-events: visiblePainted; cursor: pointer; user-select: none; }
+.scene .rent-today:is(:hover, :focus-visible) { fill: #131410; }
+.scene .rent-today:is(:hover, :focus-visible) .rent-strip { fill: #c6ff32; }
+
+.scene text, .scene .payment { font-family: var(--display); }
+:lang(es) .scene .due text { font-size: 80px; transform: translateY(-6px); }
+:lang(es) .scene .auction > text { font-size: 71px; transform: translateY(-4px); }
+.scene .marker { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.scene .pivot { transform-box: fill-box; transform-origin: center; }
+.scene :is(.renter-lock, .padlock) { transform-box: fill-box; transform-origin: 50% 10%; }
+.scene :is(.notice, .price) { transform-box: fill-box; transform-origin: top center; }
+.scene .corner { transform-box: fill-box; transform-origin: bottom right; }
+.scene .stack { transform-box: fill-box; transform-origin: bottom center; }
+@media (max-width: 950px) {
+  .hero-art figcaption { font-size: 10px; }
+  /* Keep the notices inside the rails and clear of the price. */
+  .scene .due-sheet { transform: translate(417px, 432px) rotate(4.5deg) scale(1.13); }
+  .scene .auction-sheet { transform: translate(444px, 704px) rotate(-8.5deg) scale(1.086, 1.12); }
+}

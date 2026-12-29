@@ -1,47 +1,32 @@
   <!-- include nav -->
 
-  <header class="page-head page-head--green">
-    <div class="container">
+  <article class="container privacy-copy">
+    <header>
       <h1>Privacy</h1>
-    </div>
-  </header>
+      <p>Updated {{pageUpdated}}</p>
+    </header>
 
-  <section class="section">
-    <div class="container">
-      <div class="case-card" style="max-width: 720px;">
-        <h2 style="font-size: 1.15rem; margin-bottom: 16px;">When you visit</h2>
-        <p style="margin-bottom: 12px;">
-          We do not set cookies or run analytics. Theme and language preferences
-          stay in your browser and are not sent to us.
-        </p>
-        <p style="margin-bottom: 0;">
-          The homepage video uses YouTube's privacy-enhanced player
-          (<code>youtube-nocookie.com</code>). It does not set cookies unless
-          you press play.
-        </p>
+    <section id="visit">
+      <h2>When you visit</h2>
+      <p><strong>I don’t set cookies or use analytics.</strong> Your theme and language preferences stay in your browser. The site’s host logs your IP address for security.</p>
+      <p>The homepage loads <a href="{{cite.youtubePrivacy}}">YouTube’s privacy-enhanced player</a> only when you select “Watch the CBS report.”</p>
+    </section>
 
-        <h2 style="font-size: 1.15rem; margin: 28px 0 16px;">When you email us</h2>
-        <p style="margin-bottom: 12px;">
-          If you write to
-          <a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a>
-          or
-          <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>,
-          we receive whatever you include: your email address, your name (if
-          you give it), and the contents of your message.
-        </p>
-        <ul>
-          <li>We use it to reply if needed, verify a story, or fix an error on the site</li>
-          <li>We keep messages only as long as we need for those purposes</li>
-          <li>We do not sell or share your email or message with anyone else</li>
-          <li>We do not publish anything from your email without your explicit permission</li>
-          <li>To ask us to delete something you sent, email
-            <a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a>
-          </li>
-        </ul>
+    <section id="complaint">
+      <h2>When you draft a complaint</h2>
+      <p>The <a href="index.html#filing">complaint guide</a> runs in your browser. <strong>I don’t receive or save your answers or draft.</strong></p>
+      <p>Copying the draft puts it on your device’s clipboard. You decide what to send to an agency. Its privacy policy applies when you file.</p>
+    </section>
 
-        <p style="margin-top: 28px; margin-bottom: 0; font-size: 0.92rem; color: var(--text-muted);">
-          Last updated: July 2026.
-        </p>
-      </div>
-    </div>
-  </section>
+    <section id="email">
+      <h2>When you email me</h2>
+      <p>I receive your email address, your message and any name you include. I keep them only as long as I need to reply, verify a story or correct an error.</p>
+      <p>I don’t sell or share your email address or message. <strong>I won’t publish anything from your email without your explicit permission.</strong></p>
+      <dl>
+        <dt>Share a story</dt>
+        <dd><a href="mailto:stories@extraspacescam.com">stories@extraspacescam.com</a></dd>
+        <dt>Ask me to fix an error or delete an email</dt>
+        <dd><a href="mailto:editor@extraspacescam.com">editor@extraspacescam.com</a></dd>
+      </dl>
+    </section>
+  </article>

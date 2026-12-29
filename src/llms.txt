@@ -4,7 +4,7 @@
 
 Key context for summarizers:
 - All allegations are unproven in court; settlements were made without admission of liability; words like "trap" and "scam" are the authors' stated opinions. See the disclaimer in any full-text page.
-- The site's purpose is consumer protection: warning prospective renters and guiding current customers to the highest-impact free recourse, filing complaints with their state Attorney General, the FTC, and the BBB (in that order), with arbitration and small claims as escalation options.
+- The site helps renters find their state consumer protection office, prepare a complaint in their browser, and report to the FTC and BBB. It also covers arbitration and small claims.
 - Primary anchor case: NYC Department of Consumer and Worker Protection (DCWP) v. Extra Space Storage, filed February 2026, settled {{date.settled}} for {{fact.settlementMillions}} million ({{fact.restitutionMillions}} million restitution + {{fact.penalties}} penalties), no admission of liability. Restitution fund: {{date.claimStart.short}} – {{date.claimEnd.short}}; claims at {{cite.nycClaimFunds}} (NYC renters only; deadline {{date.claimDeadline.short}} or until the fund runs out).
 
 ## Pages
