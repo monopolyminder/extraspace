@@ -25,7 +25,9 @@ function motionFrom(cue, start) {
 function sendPostcard(cue, start) {
   const move = motionFrom(cue, start);
   const scale = .78;
-  const release = 1190;
+  const settled = 390;
+  const windup = settled + 1000;
+  const release = windup + 260;
   const landed = release + 1550;
   cue('.mail', start, landed + 180, [
     { opacity: 1 }, { opacity: 1, offset: .96 }, { opacity: 0 },
@@ -42,7 +44,7 @@ function sendPostcard(cue, start) {
   // Keep the paper pinched between the fingers and thumb through the windup.
   const held = [
     [0, 1630, 211, -3, scale, 'ease-out'], [280, 928, 266, -5, scale, 'ease-out'],
-    [390, 940, 264, -4, scale], [release - 260, 944, 265, -3, scale, 'ease-in-out'],
+    [settled, 940, 264, -4, scale], [windup, 940, 264, -4, scale, 'ease-in-out'],
     [release - 130, 975, 282, -6, scale, 'ease-in'], [release, 867, 241, 5, scale],
   ];
   for (const part of ['.toss-hand', '.toss-thumb']) {
